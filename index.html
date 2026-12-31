@@ -59,7 +59,7 @@
       </div>
       <h2>What you can do in Korean</h2>
       <div id="goals"></div>
-      <p class="hint">Each phrase fills in three steps: you’ve seen it, you still remember it days later, and you’ve produced it yourself in Practice. These are the first skills for the trip. More phases will add to them.</p>
+      <p class="hint">Each phrase fills in three steps: you’ve seen it, you still remember it days later, and you’ve produced it yourself from English in Practice or Review. These are the first skills for the trip. More phases will add to them.</p>
       <h2>Extras</h2>
       <p class="hint">Your optional modules. Up to 3 of their cards join your new cards each day.</p>
       <div id="extras"></div>
@@ -125,12 +125,24 @@
       <div id="review-start" class="panel">
         <p id="due-summary" class="summary">Loading…</p>
         <button id="start-btn" class="primary big" type="button">Start review</button>
-        <p class="hint">Show the Korean, say it out loud, then reveal the answer and rate how well you knew it.</p>
+        <p class="hint">Some cards show Korean: read it out loud and recall the meaning. Others show English: say it in Korean out loud. Then reveal the answer and rate how well you knew it.</p>
       </div>
 
       <div id="review-pick" class="panel">
         <label class="pick">Or study one section <select id="review-section"></select></label>
         <button id="study-section" class="ghost big" type="button" disabled>Study this section</button>
+      </div>
+
+      <div id="review-direction" class="panel">
+        <label class="pick">English to Korean
+          <select id="reverse-share">
+            <option value="0">Off</option>
+            <option value="3">A little (3 of 10 new a day)</option>
+            <option value="5">About half (5 of 10 new a day)</option>
+            <option value="7">Mostly (7 of 10 new a day)</option>
+          </select>
+        </label>
+        <p class="hint">A card you’ve remembered comes back a day or more later from English, with its own schedule. Signs, curse words and questions people will ask you stay Korean to English.</p>
       </div>
 
       <div id="review-session" class="panel" hidden>
@@ -140,13 +152,16 @@
         </div>
         <div class="card tip-host">
           <p id="card-unit" class="unit-tag"></p>
+          <p id="card-task" class="muted"></p>
+          <p id="card-prompt" class="prompt" hidden></p>
           <p id="card-korean" class="korean" lang="ko"></p>
-          <div class="row">
+          <div id="card-audio" class="row">
             <button class="ghost speak" data-speed="slow" type="button">▶ Slow</button>
             <button class="ghost speak" data-speed="normal" type="button">▶ Speak</button>
           </div>
           <div id="card-back" hidden>
             <p id="card-roman" class="roman"></p>
+            <p id="card-also" class="muted" hidden></p>
             <p id="card-english" class="english"></p>
             <p id="card-note" class="note" hidden></p>
             <div id="card-parts"></div>

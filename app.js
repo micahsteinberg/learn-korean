@@ -7,6 +7,7 @@
   var STORAGE_KEY = 'korean-phase1-progress-v1';
   var NEW_PER_DAY = 10;
   var ADD_CARDS = 5; // new cards added to a round per tap; few, because each one brings later reviews
+  var REVERSE_PER_DAY = 5; // of those, how many are known cards starting English to Korean, unless changed in Review
   var RATING_NAMES = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -17,8 +18,8 @@
   var app = {
     cards: [],        // flattened course cards, in lesson order
     byId: {},         // id -> card
-    progress: null,   // { version, cards: { id: { card, reviews, lastRating, lastReview } }, daily: { date, newCount } }
-    session: null,    // { queue: [ids], revealed: bool, unit: section it came from or null, added: last number added }
+    progress: null,   // { version, cards: { id: { card, reviews, lastRating, lastReview } }, reverse: same shape, for English to Korean, daily: { date, newCount, reverseCount } }
+    session: null,    // { queue: [keys, see "two directions"], revealed: bool, unit: section it came from or null, added: last number added }
     goals: [],        // { title, cards: [ids] }
     practice: null,   // { mode, queue, total, right, fresh, met, intro, answered, picked, tiles }
     practiceFrom: 'new', // what Practice draws on: 'new' (started words plus new ones), 'mine', or a unit id
@@ -69,7 +70,9 @@
 
   function emptyProgress() {
     return {
-      version: 1, cards: {}, daily: { date: '', newCount: 0 },
+      version: 1, cards: {}, daily: { date: '', newCount: 0, reverseCount: 0 },
+      reverse: {},               // card id -> its own schedule for English to Korean, separate from cards
+      reversePerDay: REVERSE_PER_DAY, // 0 pauses English to Korean but keeps its progress
       produced: {},              // card id -> times answered correctly in Practice
       days: {},                  // 'YYYY-MM-DD' -> true, for each day with any study
       extras: {},                // optional unit id -> true when switched on
@@ -78,28 +81,36 @@
     };
   }
 
-  // Turn stored JSON back into a usable progress object. Returns null if the shape is wrong.
-  function normalizeProgress(raw) {
-    if (!raw || typeof raw !== 'object' || !raw.cards || typeof raw.cards !== 'object') return null;
-    var out = emptyProgress();
-    Object.keys(raw.cards).forEach(function (id) {
+  function readEntries(raw) {
+    var out = {};
+    Object.keys(raw || {}).forEach(function (id) {
       if (!app.byId[id]) return; // ignore cards that are not in this course
-      var entry = raw.cards[id];
+      var entry = raw[id];
       if (!entry || !entry.card) return;
       var c = entry.card;
       var due = new Date(c.due);
       if (isNaN(due.getTime()) || typeof c.state !== 'number') return;
       c.due = due;
       if (c.last_review) c.last_review = new Date(c.last_review);
-      out.cards[id] = {
+      out[id] = {
         card: c,
         reviews: Number(entry.reviews) || 0,
         lastRating: entry.lastRating || '',
         lastReview: entry.lastReview || ''
       };
     });
+    return out;
+  }
+
+  // Turn stored JSON back into a usable progress object. Returns null if the shape is wrong.
+  function normalizeProgress(raw) {
+    if (!raw || typeof raw !== 'object' || !raw.cards || typeof raw.cards !== 'object') return null;
+    var out = emptyProgress();
+    out.cards = readEntries(raw.cards);
+    out.reverse = readEntries(raw.reverse); // missing in progress saved before version 16
+    if ([0, 3, 5, 7].indexOf(raw.reversePerDay) >= 0) out.reversePerDay = raw.reversePerDay;
     if (raw.daily && typeof raw.daily === 'object') {
-      out.daily = { date: String(raw.daily.date || ''), newCount: Number(raw.daily.newCount) || 0 };
+      out.daily = { date: String(raw.daily.date || ''), newCount: Number(raw.daily.newCount) || 0, reverseCount: Number(raw.daily.reverseCount) || 0 };
     }
     Object.keys(raw.produced || {}).forEach(function (id) {
       if (app.byId[id]) out.produced[id] = Number(raw.produced[id]) || 0;
@@ -133,7 +144,7 @@
 
   function dailyState() {
     var k = todayKey();
-    if (app.progress.daily.date !== k) app.progress.daily = { date: k, newCount: 0 };
+    if (app.progress.daily.date !== k) app.progress.daily = { date: k, newCount: 0, reverseCount: 0 };
     return app.progress.daily;
   }
 
@@ -380,22 +391,74 @@
   // Extras that are switched off are paused: no new cards and no reviews, but progress is kept.
   function isActive(card) { return !card.optional || !!app.progress.extras[card.unitId]; }
 
+  /* Two directions. A queue holds keys: "u2-01" is Korean to English, "u2-01>ko" is the same card English to Korean.
+   * Each direction has its own schedule, in progress.cards and progress.reverse.
+   */
+  function reverseKey(id) { return id + '>ko'; }
+  function isReverse(key) { return key.slice(-3) === '>ko'; }
+  function cardId(key) { return key.replace('>ko', ''); }
+  function entryFor(key) { return isReverse(key) ? app.progress.reverse[cardId(key)] : app.progress.cards[key]; }
+
+  // Cards marked understandOnly (signs, questions the family will ask, curse words) never come up English to Korean.
+  function canReverse(card) { return !card.understandOnly && app.progress.reversePerDay > 0; }
+
+  function startedKeys() {
+    return Object.keys(app.progress.cards).concat(Object.keys(app.progress.reverse)
+      .filter(function (id) { return canReverse(app.byId[id]); }).map(reverseKey))
+      .filter(function (key) { return isActive(app.byId[cardId(key)]); });
+  }
+
+  // One direction gives away the other, so English to Korean waits for a day without the Korean to English side.
+  function isHeldToday(key, now) {
+    var other = isReverse(key) && app.progress.cards[cardId(key)];
+    return !!other && (other.card.due.getTime() <= endOfToday(now).getTime() ||
+      (!!other.card.last_review && todayKey(other.card.last_review) === todayKey(now)));
+  }
+
+  function isDue(key, now) {
+    return entryFor(key).card.due.getTime() <= endOfToday(now).getTime() && !isHeldToday(key, now);
+  }
+
   function dueReviewIds(now) {
-    var limit = endOfToday(now).getTime();
-    return Object.keys(app.progress.cards)
-      .filter(function (id) { return isActive(app.byId[id]) && app.progress.cards[id].card.due.getTime() <= limit; })
-      .sort(function (a, b) {
-        return app.progress.cards[a].card.due - app.progress.cards[b].card.due;
-      });
+    return startedKeys().filter(function (key) { return isDue(key, now); }).sort(soonestFirst);
+  }
+
+  // Cards ready to start English to Korean: remembered well enough to be past their first same-day steps.
+  function readyReverseKeys(cards) {
+    var now = new Date();
+    return cards.filter(function (c) {
+      var entry = app.progress.cards[c.id];
+      return entry && entry.card.state === FSRS.State.Review && !app.progress.reverse[c.id] &&
+        canReverse(c) && isActive(c) && !isHeldToday(reverseKey(c.id), now);
+    }).map(function (c) { return reverseKey(c.id); });
   }
 
   function unseenIds() {
     return app.cards.filter(function (c) { return isActive(c) && !app.progress.cards[c.id]; }).map(function (c) { return c.id; });
   }
 
-  // Today's new cards: the core course, with up to 3 from extras mixed in while core cards remain.
-  function newIds() { return pickNew(newAllowance()); }
+  // Today's new cards: new words, plus known ones starting English to Korean. The second kind keeps its share
+  // even when extra new words were added today, or it would never catch up.
+  function newIds() {
+    var room = newAllowance();
+    return mixNew(room, Math.min(NEW_PER_DAY, Math.max(0, app.progress.reversePerDay - dailyState().reverseCount)),
+      readyReverseKeys(app.cards), pickNew);
+  }
 
+  // Fill room with up to share of the reverse keys and the rest from pick(count), or more reverse keys if pick runs out.
+  function mixNew(room, share, reverse, pick) {
+    var count = Math.min(share, reverse.length);
+    var fresh = pick(Math.max(0, room - count));
+    var turned = reverse.slice(0, Math.max(count, room - fresh.length));
+    var out = [];
+    for (var i = 0; i < Math.max(fresh.length, turned.length); i++) {
+      if (fresh[i]) out.push(fresh[i]);
+      if (turned[i]) out.push(turned[i]);
+    }
+    return out;
+  }
+
+  // New words: the core course, with up to 3 from extras mixed in while core cards remain.
   // keep(id), if given, narrows which unseen cards may be picked.
   function pickNew(room, keep) {
     var ids = unseenIds().filter(function (id) { return !keep || keep(id); });
@@ -410,33 +473,41 @@
   }
 
   // Ratings preview: what each button would schedule, computed from the card's current state.
-  function previewFor(id, now) {
-    var entry = app.progress.cards[id];
+  function previewFor(key, now) {
+    var entry = entryFor(key);
     var base = entry ? entry.card : FSRS.createEmptyCard(now);
     return scheduler.repeat(base, now);
   }
 
   function todayIds() { return dueReviewIds(new Date()).concat(newIds()); }
 
-  function soonestFirst(a, b) { return app.progress.cards[a].card.due - app.progress.cards[b].card.due; }
+  function soonestFirst(a, b) { return entryFor(a).card.due - entryFor(b).card.due; }
+
+  // Early reviews, soonest first, never both directions of one card.
+  function earlyKeys(keys) {
+    var used = {};
+    return keys.slice().sort(soonestFirst).filter(function (key) {
+      var id = cardId(key), first = !used[id];
+      used[id] = true;
+      return first;
+    }).slice(0, NEW_PER_DAY);
+  }
 
   // Beyond today's plan: more new cards, or the reviews coming up soonest once none are left.
   function moreIds() {
-    var fresh = pickNew(NEW_PER_DAY);
-    if (fresh.length) return fresh;
-    return Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); })
-      .sort(soonestFirst).slice(0, NEW_PER_DAY);
+    var fresh = mixNew(NEW_PER_DAY, app.progress.reversePerDay, readyReverseKeys(app.cards), pickNew);
+    return fresh.length ? fresh : earlyKeys(startedKeys());
   }
 
   // One section: its due cards, then its new ones, or early reviews if it has neither.
   function unitIds(unit) {
-    var limit = endOfToday(new Date()).getTime();
-    var ids = unit.cards.map(function (c) { return c.id; });
-    var seen = ids.filter(function (id) { return app.progress.cards[id]; }).sort(soonestFirst);
-    var due = seen.filter(function (id) { return app.progress.cards[id].card.due.getTime() <= limit; });
-    var fresh = ids.filter(function (id) { return !app.progress.cards[id]; });
-    var queue = due.concat(fresh).slice(0, NEW_PER_DAY);
-    return queue.length ? queue : seen.slice(0, NEW_PER_DAY);
+    var now = new Date();
+    var started = startedKeys().filter(function (key) { return app.byId[cardId(key)].unitId === unit.id; });
+    var due = started.filter(function (key) { return isDue(key, now); }).sort(soonestFirst).slice(0, NEW_PER_DAY);
+    var fresh = unit.cards.map(function (c) { return c.id; }).filter(function (id) { return !app.progress.cards[id]; });
+    var queue = due.concat(mixNew(NEW_PER_DAY - due.length, app.progress.reversePerDay, readyReverseKeys(unit.cards),
+      function (count) { return fresh.slice(0, count); }).slice(0, NEW_PER_DAY - due.length));
+    return queue.length ? queue : earlyKeys(started);
   }
 
   function startSession(ids, unit) {
@@ -476,30 +547,33 @@
   }
 
   function moreLabel() {
-    return 'Keep going: ' + moreIds().length + (unseenIds().length ? ' more new cards' : ' early reviews');
+    var keys = moreIds();
+    return 'Keep going: ' + keys.length + (keys.some(function (k) { return !entryFor(k); }) ? ' more new card' : ' early review') +
+      (keys.length === 1 ? '' : 's');
   }
 
   function rate(rating) {
     var sess = app.session;
     if (!sess || sess.queue.length === 0 || !sess.revealed) return;
-    var id = sess.queue[0];
+    var key = sess.queue[0];
     var now = new Date();
-    var existing = app.progress.cards[id];
-    var isNew = !existing;
-    var record = previewFor(id, now);
-    var next = record[rating].card;
+    var existing = entryFor(key);
+    var next = previewFor(key, now)[rating].card;
 
-    app.progress.cards[id] = {
+    app.progress[isReverse(key) ? 'reverse' : 'cards'][cardId(key)] = {
       card: next,
       reviews: (existing ? existing.reviews : 0) + 1,
       lastRating: RATING_NAMES[rating],
       lastReview: now.toISOString()
     };
-    if (isNew) dailyState().newCount += 1;
+    if (!existing) {
+      dailyState().newCount += 1;
+      if (isReverse(key)) dailyState().reverseCount += 1;
+    }
     app.progress.days[todayKey()] = true;
 
     sess.queue.shift();
-    if (rating === 1) sess.queue.push(id); // "Again" comes back later in this session
+    if (rating === 1) sess.queue.push(key); // "Again" comes back later in this session
     sess.revealed = false;
     sess.added = 0;
     saveProgress();
@@ -513,11 +587,12 @@
     closeTip();
     var now = new Date();
     var dueCount = dueReviewIds(now).length;
-    var newCount = newIds().length;
+    var fresh = newIds(), newCount = fresh.length;
+    var turned = fresh.filter(isReverse).length, words = newCount - turned;
     var start = $('#review-start');
     var sessionBox = $('#review-session');
     var doneBox = $('#review-done');
-    $('#review-pick').hidden = !!(app.session && app.session.queue.length);
+    $('#review-pick').hidden = $('#review-direction').hidden = !!(app.session && app.session.queue.length);
 
     if (app.session && app.session.queue.length > 0) {
       start.hidden = true;
@@ -531,8 +606,9 @@
     app.session = null;
     start.hidden = false;
     setText('#due-summary',
-      'Due today: ' + dueCount + ' review' + (dueCount === 1 ? '' : 's') + ', ' +
-      newCount + ' new (up to ' + NEW_PER_DAY + ' new a day).');
+      'Today: ' + dueCount + ' review' + (dueCount === 1 ? '' : 's') + ', ' + words + ' new card' + (words === 1 ? '' : 's') +
+      (turned ? ', and ' + turned + ' known card' + (turned === 1 ? '' : 's') + ' to say from English' : '') + '.');
+    $('#reverse-share').value = String(app.progress.reversePerDay);
     fillSections($('#review-section'), 'Choose a section', function (unit) {
       var fresh = unit.cards.filter(function (c) { return !app.progress.cards[c.id]; }).length;
       return fresh ? fresh + ' new' : 'all started';
@@ -540,11 +616,12 @@
     $('#study-section').disabled = !$('#review-section').value;
     $('#start-btn').textContent = dueCount + newCount === 0 ? moreLabel() : 'Start review';
 
-    var studying = Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); });
+    var studying = startedKeys();
     if (studying.length > 0 && dueCount + newCount === 0) {
-      var nextDue = studying
-        .map(function (id) { return app.progress.cards[id].card.due; })
-        .sort(function (a, b) { return a - b; })[0];
+      var tomorrow = endOfToday(now).getTime() + 1; // anything still due today is being held until then
+      var nextDue = new Date(Math.min.apply(null, studying.map(function (key) {
+        return Math.max(tomorrow, entryFor(key).card.due.getTime());
+      })));
       doneBox.hidden = false;
       setText('#next-due', 'Next review due: ' + formatDateTime(nextDue) + '. You can keep going now, or pick a section in Lessons.');
     } else {
@@ -573,24 +650,44 @@
 
   function unitById(id) { return app.units.filter(function (u) { return u.id === id; })[0]; }
 
+  // How polite an English to Korean answer should be, since the English alone can't show it.
+  function toneOf(card) {
+    var m = /^(very formal|formal|polite with honorific|polite|casual)/i.exec(card.level);
+    var tone = m ? m[1].toLowerCase() : '';
+    return tone === 'polite with honorific' ? 'respectful' : tone;
+  }
+
   function renderCard(now) {
     var sess = app.session;
-    var id = sess.queue[0];
-    var card = app.byId[id];
-    var seen = app.progress.cards[id];
+    var key = sess.queue[0], reverse = isReverse(key);
+    var card = app.byId[cardId(key)];
+    var seen = entryFor(key);
+    var korean = reverse ? card.speak : card.korean; // speak has the pattern cards' blanks filled in
 
     [false, true].forEach(function (slow) { loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ }); });
-    setText('#session-left', sess.queue.length + ' left' + (seen ? '' : ' · new'));
+    setText('#session-left', sess.queue.length + ' left' + (seen ? '' : reverse ? ' · new from English' : ' · new'));
     setText('#card-unit', (card.optional ? 'Extra' : 'Unit ' + card.unitNumber) + ' · ' + card.unitTitle);
     closeTip();
+    // English to Korean: nothing that shows or plays the Korean until the answer is out.
+    var tone = toneOf(card), hideKorean = reverse && !sess.revealed;
+    setText('#card-task', reverse ? 'Say this in Korean' + (tone ? ' (' + tone + ')' : '') : 'What does this mean?');
+    setText('#card-prompt', reverse ? card.practice || card.english : '');
+    $('#card-prompt').hidden = !reverse;
+    $('#card-korean').hidden = hideKorean;
+    $('#card-audio').hidden = hideKorean;
     // Tapping a part shows its meaning, so parts are tappable only after the answer is.
-    if (sess.revealed) fillTappable($('#card-korean'), card.korean, card);
-    else setText('#card-korean', card.korean);
+    if (sess.revealed) fillTappable($('#card-korean'), korean, card);
+    else setText('#card-korean', hideKorean ? '' : korean);
+    var also = reverse && sess.revealed && card.accept ? card.accept.join(', ') : '';
+    $('#card-also').hidden = !also;
+    setText('#card-also', also ? 'Also right: ' + also : '');
     var parts = $('#card-parts'), list = sess.revealed && breakdownList(card);
     parts.innerHTML = '';
     if (list) parts.appendChild(list);
-    setText('#card-roman', card.roman);
+    setText('#card-roman', !reverse ? card.roman : hideKorean ? '' :
+      card.roman.indexOf('___') < 0 ? card.roman : 'Pattern: ' + card.korean);
     setText('#card-english', card.english);
+    $('#card-english').hidden = reverse && !card.practice; // already on the front
     setText('#card-level', card.level);
     var note = $('#card-note');
     note.textContent = card.note || '';
@@ -605,7 +702,7 @@
     setText('#add-note', sess.added ? 'Added ' + sess.added + ' to the end of this round.' : '');
 
     if (sess.revealed) {
-      var record = previewFor(id, now);
+      var record = previewFor(key, now);
       $$('.rate-btn').forEach(function (btn) {
         var r = Number(btn.getAttribute('data-rating'));
         var wait = record[r].card.due - now;
@@ -616,14 +713,19 @@
 
   /* ---------- rendering: home ---------- */
 
-  // One point each: seen, remembered (expected to stick for 5+ days), produced in Practice.
+  // One point each: seen, remembered (expected to stick for 5+ days), produced from English in Practice or Review.
   // Cards marked noType (sound drills, curse words) are never typed, so they only have the first two.
   function cardPoints(id) {
     var entry = app.progress.cards[id];
     var noType = app.byId[id].noType;
     var got = (entry ? 1 : 0) + (entry && entry.card.stability >= 5 ? 1 : 0) +
-      (!noType && app.progress.produced[id] ? 1 : 0);
+      (!noType && (app.progress.produced[id] || saidFromEnglish(id)) ? 1 : 0);
     return { got: got, max: noType ? 2 : 3 };
+  }
+
+  function saidFromEnglish(id) {
+    var entry = app.progress.reverse[id];
+    return !!entry && entry.lastRating !== 'Again';
   }
 
   function goalState(goal) {
@@ -1095,6 +1197,14 @@
     return { label: 'Next ' + formatDateTime(entry.card.due), cls: 'scheduled' };
   }
 
+  function reverseStatus(card, now) {
+    var entry = app.progress.reverse[card.id];
+    return 'English to Korean: ' + (card.understandOnly ? 'never, you only need to understand this one.' :
+      !app.progress.reversePerDay ? 'turned off in Review.' :
+        !entry ? 'starts in Review once you’ve remembered this card.' :
+          entry.card.due.getTime() <= endOfToday(now).getTime() ? 'due.' : 'next ' + formatDateTime(entry.card.due) + '.');
+  }
+
   var USE_NAMES = { 1: 'Essential', 2: 'Useful', 3: 'Just for fun' };
   var DIFFICULTY_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Harder' };
 
@@ -1191,6 +1301,7 @@
           row.appendChild(speakButton(card, true, '▶ Slow'));
           row.appendChild(speakButton(card, false, '▶ Speak'));
           body.appendChild(row);
+          body.appendChild(line('muted', reverseStatus(card, now)));
           wrap.appendChild(body);
         }
         details.appendChild(wrap);
@@ -1220,14 +1331,16 @@
   function renderStats() {
     var now = new Date();
     var seen = Object.keys(app.progress.cards).length;
-    var reviewsTotal = Object.keys(app.progress.cards).reduce(function (sum, id) {
-      return sum + app.progress.cards[id].reviews;
+    var turned = Object.keys(app.progress.reverse).length;
+    var reviewsTotal = [app.progress.cards, app.progress.reverse].reduce(function (sum, set) {
+      return Object.keys(set).reduce(function (n, id) { return n + set[id].reviews; }, sum);
     }, 0);
     var stats = [
       ['Cards in your course', app.cards.filter(isActive).length],
       ['Cards started', seen],
+      ['Started English to Korean', turned],
       ['Due today (review)', dueReviewIds(now).length],
-      ['New cards left today', newAllowance()],
+      ['New cards left today', newIds().length],
       ['Total reviews', reviewsTotal]
     ];
     var box = $('#stats');
@@ -1348,6 +1461,11 @@
 
     bindPractice();
     $('#start-btn').addEventListener('click', startToday);
+    $('#reverse-share').addEventListener('change', function () {
+      app.progress.reversePerDay = Number(this.value);
+      saveProgress();
+      renderReview();
+    });
     $('#add-cards').addEventListener('click', addCards);
     $('#review-section').addEventListener('change', function () { $('#study-section').disabled = !this.value; });
     $('#study-section').addEventListener('click', function () {
@@ -1358,7 +1476,11 @@
     $('#practice-change').addEventListener('click', function () { app.practice = null; renderPractice(); });
     $('#exit-btn').addEventListener('click', function () { app.session = null; renderReview(); });
     $('#reveal-btn').addEventListener('click', function () {
-      if (app.session) { app.session.revealed = true; renderCard(new Date()); }
+      if (!app.session) return;
+      app.session.revealed = true;
+      renderCard(new Date());
+      var key = app.session.queue[0];
+      if (isReverse(key)) playCard(app.byId[cardId(key)], false); // hear it right after saying it
     });
     $$('.rate-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { rate(Number(btn.getAttribute('data-rating'))); });
@@ -1366,7 +1488,7 @@
     $$('#review-session .speak').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (!app.session) return;
-        var card = app.byId[app.session.queue[0]];
+        var card = app.byId[cardId(app.session.queue[0])];
         playCard(card, btn.getAttribute('data-speed') === 'slow');
       });
     });
