@@ -9,7 +9,7 @@
   'use strict';
 
   // Must match the number in CACHE_NAME in sw.js. `npm test` checks this.
-  var VERSION = 'v16';
+  var VERSION = 'v17';
   var SHELL = 'korean-phase1-';
   var RECHECK_MS = 60 * 1000;  // at most one check a minute
   var WORKER_WAIT_MS = 20 * 1000; // then stop waiting for the service worker and refresh the files directly
