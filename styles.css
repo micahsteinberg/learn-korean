@@ -291,9 +291,9 @@ button.link {
 .part-kr { font-weight: 700; margin-right: 4px; }
 .part-how { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
 .part-form { font-weight: 600; color: var(--ink); }
-.result summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
-.result .parts { border-top: 0; margin: 0; padding: 0 0 6px; }
-.result .parts-title { display: none; }
+.fold summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.fold .parts { border-top: 0; margin: 0; padding: 0 0 6px; }
+.fold .parts-title { display: none; }
 
 /* Lessons */
 details.unit {
@@ -398,6 +398,15 @@ button.lesson-en { border: none; background: none; min-height: 0; padding: 0; te
 /* Practice */
 #practice-session[hidden], #type-area[hidden], #build-area[hidden], .result[hidden] { display: none; }
 .stack { display: grid; gap: 8px; }
+.pick { display: grid; gap: 6px; font-weight: 600; margin-bottom: 10px; }
+.pick select { width: 100%; font: inherit; font-weight: 400; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-overflow: ellipsis; }
+#review-pick[hidden], .intro[hidden] { display: none; }
+.intro { border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px dashed var(--line); }
+.intro p { margin: 4px 0; }
+.intro .kr { font-size: 1.8rem; font-weight: 700; word-break: keep-all; }
+.intro .roman { font-size: 1.1rem; }
+.add-row { margin-top: 18px; text-align: center; }
+.add-row p { margin: 6px 0 0; min-height: 1.5em; }
 .prompt { font-size: 1.35rem; font-weight: 600; margin: 4px 0 12px; }
 #type-input { width: 100%; font: inherit; font-size: 1.5rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
 .check { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 0.95rem; }
