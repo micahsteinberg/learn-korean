@@ -12,6 +12,21 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    // Set the theme before anything is drawn, so there is no flash of another color.
+    window.THEMES = {
+      celadon: ['Celadon', '#1f6f5c', '#f7f5ef'], hanji: ['Paper and ink', '#2e2b27', '#b3261e'],
+      dancheong: ['Temple paint', '#a3301c', '#12716b'], maple: ['Autumn maple', '#9a4510', '#e39a2d'],
+      night: ['Seoul night', '#4b57b8', '#f08bb4']
+    };
+    window.setTheme = function (id) {
+      if (!window.THEMES[id]) id = 'celadon';
+      document.documentElement.setAttribute('data-theme', id);
+      document.querySelector('meta[name="theme-color"]').content = window.THEMES[id][1];
+      return id;
+    };
+    try { window.setTheme(localStorage.getItem('korean-theme')); } catch (e) { window.setTheme(''); }
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,10 +52,15 @@
       <div id="goals"></div>
       <p class="hint">Each phrase fills in three steps: you’ve seen it, you still remember it days later, and you’ve produced it yourself in Practice. These are the first skills for the trip. More phases will add to them.</p>
       <h2>Extras</h2>
-      <p class="hint">Optional. Add one and up to 3 of its cards join your new cards each day. You can browse them all in Lessons without adding them.</p>
+      <p class="hint">Your optional modules. Up to 3 of their cards join your new cards each day.</p>
       <div id="extras"></div>
+      <button id="browse" class="ghost big" type="button">Browse all modules</button>
       <div class="panel">
         <label class="field">Trip date <input id="trip-date" type="date"></label>
+      </div>
+      <div class="panel">
+        Theme
+        <div id="themes" class="themes"></div>
       </div>
     </section>
 
@@ -128,7 +148,11 @@
     <!-- LESSONS -->
     <section id="view-lessons" class="view" aria-label="Lessons">
       <h2>Lessons</h2>
-      <p class="hint">Tap a card to see its meaning, romanization, and speech level. Tap ▶ to hear it. Use “Study this section” for flashcards from one section, any time.</p>
+      <p class="hint">Units are the main course, in order. Extras are optional: “Study this section” starts one any time and adds it to your reviews. Tap a card for details and audio.</p>
+      <div class="sort" role="group" aria-label="Sort modules">
+        <button data-sort="use" aria-pressed="true" type="button">Most useful</button>
+        <button data-sort="difficulty" aria-pressed="false" type="button">Easiest</button>
+      </div>
       <div id="unit-list"></div>
     </section>
 
@@ -138,6 +162,7 @@
       <div id="stats" class="stats"></div>
       <div class="panel">
         <p id="offline-state" class="muted">Offline status: checking…</p>
+        <p id="audio-state" class="muted"></p>
         <p class="muted">Progress is stored only on this device, in this browser.</p>
         <p class="muted">The Korean audio is an AI-generated voice (Supertonic 3), not a recording of a person.</p>
         <div class="row">

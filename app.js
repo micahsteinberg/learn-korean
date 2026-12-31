@@ -21,6 +21,7 @@
     goals: [],        // { title, cards: [ids] }
     practice: null,   // { mode, queue, total, right, answered, picked, tiles }
     openUnits: { u1: true }, // unit id -> true while expanded in Lessons
+    librarySort: 'use', // or 'difficulty'
     openCardId: null  // lesson detail currently open
   };
 
@@ -171,8 +172,40 @@
     });
   }
 
+  // Save every recording for offline use, a few at a time, in a cache that survives app updates.
+  // Bump AUDIO_CACHE here and in sw.js only when existing recordings change.
+  var AUDIO_CACHE = 'korean-audio-v1';
+  var saving = false;
+
+  function saveAudioOffline() {
+    if (!('caches' in window) || saving) return;
+    saving = true;
+    var names = [];
+    app.cards.slice().sort(function (a, b) { return isActive(b) - isActive(a); }).forEach(function (c) {
+      names.push(clipName(c, false), clipName(c, true));
+    });
+    var total = names.length, done = 0, failed = 0;
+    function report() {
+      setText('#audio-state', done + failed < total ? 'Saving audio for offline use: ' + done + ' of ' + total + '.' :
+        failed ? 'Audio saved for offline use: ' + done + ' of ' + total + '. The rest will be saved next time you open the app online.' :
+          'All audio is saved for offline use.');
+    }
+    caches.open(AUDIO_CACHE).then(function (cache) {
+      function next() {
+        var name = names.shift();
+        if (!name) return undefined;
+        return cache.match('audio/' + name).then(function (hit) { return hit || cache.add('audio/' + name); })
+          .then(function () { done++; }, function () { failed++; })
+          .then(function () { report(); return next(); });
+      }
+      return Promise.all([next(), next(), next(), next(), next(), next()]);
+    }).catch(function () { setText('#audio-state', 'This browser could not save audio for offline use.'); })
+      .then(function () { saving = false; });
+  }
+
+  // Keep recordings for cards being studied ready in memory, so they play at once.
   function preloadClips() {
-    app.cards.filter(isActive).forEach(function (card) {
+    app.cards.filter(function (c) { return isActive(c) && app.progress.cards[c.id]; }).forEach(function (card) {
       [false, true].forEach(function (slow) {
         loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ });
       });
@@ -373,6 +406,7 @@
     var card = app.byId[id];
     var seen = app.progress.cards[id];
 
+    [false, true].forEach(function (slow) { loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ }); });
     setText('#session-left', sess.queue.length + ' left' + (seen ? '' : ' · new'));
     setText('#card-unit', (card.optional ? 'Extra' : 'Unit ' + card.unitNumber) + ' · ' + card.unitTitle);
     setText('#card-korean', card.korean);
@@ -478,7 +512,11 @@
   function renderExtras() {
     var box = $('#extras');
     box.innerHTML = '';
-    app.units.filter(function (u) { return u.optional; }).forEach(function (u) {
+    var picked = app.units.filter(function (u) {
+      return u.optional && (app.progress.extras[u.id] || u.cards.some(function (c) { return app.progress.cards[c.id]; }));
+    });
+    if (!picked.length) box.appendChild(line('muted', 'None added yet.'));
+    picked.forEach(function (u) {
       var on = !!app.progress.extras[u.id];
       var started = u.cards.filter(function (c) { return app.progress.cards[c.id]; }).length;
       var el = document.createElement('div');
@@ -703,10 +741,52 @@
     playCard(card, false);
   }
 
+  function renderThemes() {
+    var box = $('#themes'), current = document.documentElement.getAttribute('data-theme');
+    box.innerHTML = '';
+    Object.keys(window.THEMES).forEach(function (id) {
+      var t = window.THEMES[id];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(id === current));
+      var dot = document.createElement('span');
+      dot.className = 'swatch';
+      dot.style.background = 'linear-gradient(135deg, ' + t[1] + ' 50%, ' + t[2] + ' 50%)';
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode(t[0]));
+      b.addEventListener('click', function () {
+        window.setTheme(id);
+        try { localStorage.setItem('korean-theme', id); } catch (e) { /* applies until closed */ }
+        renderThemes();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // Pulling past the top shows the header color; pulling past the bottom shows the page color.
+  function watchOverscroll() {
+    function update() {
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.classList.toggle('low', room > 0 && window.scrollY > room / 2);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   function bindPractice() {
+    renderThemes();
+    watchOverscroll();
     $('#home-review').addEventListener('click', function () {
       if (!app.session) startToday();
       showView('view-review');
+    });
+    $('#browse').addEventListener('click', function () { showView('view-lessons'); });
+    $$('[data-sort]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        app.librarySort = b.getAttribute('data-sort');
+        $$('[data-sort]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        renderLessons();
+      });
     });
     $('#home-practice').addEventListener('click', function () { showView('view-practice'); });
     $('#trip-date').addEventListener('change', function (e) {
@@ -742,17 +822,49 @@
     return { label: 'Next ' + formatDateTime(entry.card.due), cls: 'scheduled' };
   }
 
+  var USE_NAMES = { 1: 'Essential', 2: 'Useful', 3: 'Just for fun' };
+  var DIFFICULTY_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Harder' };
+
+  function sortedUnits() {
+    var first = app.librarySort, second = first === 'use' ? 'difficulty' : 'use';
+    return app.units.slice().sort(function (a, b) {
+      if (first === 'use' && a.use === b.use && a.optional !== b.optional) return a.optional - b.optional;
+      return a[first] - b[first] || a.optional - b.optional || (a.optional ? a[second] - b[second] : 0) || a.number - b.number;
+    });
+  }
+
   function renderLessons() {
     var list = $('#unit-list');
     list.innerHTML = '';
     var now = new Date();
-    app.units.forEach(function (unit) {
+    var lastGroup = 0;
+    sortedUnits().forEach(function (unit) {
+      var group = unit[app.librarySort];
+      if (group !== lastGroup) {
+        lastGroup = group;
+        var h = document.createElement('h3');
+        h.textContent = (app.librarySort === 'use' ? USE_NAMES : DIFFICULTY_NAMES)[group];
+        list.appendChild(h);
+      }
       var details = document.createElement('details');
       details.className = 'unit';
       details.open = !!app.openUnits[unit.id];
       details.addEventListener('toggle', function () { app.openUnits[unit.id] = details.open; });
       var summary = document.createElement('summary');
-      summary.textContent = (unit.optional ? 'Extra' : 'Unit ' + unit.number) + ' · ' + unit.title + ' (' + unit.cards.length + ')';
+      var name = document.createElement('span');
+      name.className = 'unit-name';
+      name.textContent = unit.title;
+      summary.appendChild(name);
+      var started = unit.cards.filter(function (c) { return app.progress.cards[c.id]; }).length;
+      [unit.optional ? 'Extra' : 'Unit ' + unit.number,
+        app.librarySort === 'use' ? DIFFICULTY_NAMES[unit.difficulty] : USE_NAMES[unit.use],
+        started ? started + ' of ' + unit.cards.length + ' started' : unit.cards.length + ' cards'
+      ].forEach(function (t) {
+        var tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = t;
+        summary.appendChild(tag);
+      });
       details.appendChild(summary);
       var study = document.createElement('button');
       study.type = 'button';
@@ -760,6 +872,8 @@
       study.textContent = 'Study this section';
       study.addEventListener('click', function () { startUnit(unit); });
       details.appendChild(study);
+      var blurb = line('muted unit-blurb', unit.blurb);
+      details.insertBefore(blurb, study);
 
       unit.cards.forEach(function (card) {
         var wrap = document.createElement('div');
@@ -1008,7 +1122,7 @@
       })
       .then(function (course) {
         app.units = course.units.map(function (u, i) {
-          return { id: u.id, number: i + 1, title: u.title, optional: !!u.optional, blurb: u.blurb, cards: [] };
+          return { id: u.id, number: i + 1, title: u.title, optional: !!u.optional, difficulty: u.difficulty, use: u.use, blurb: u.blurb, cards: [] };
         });
         app.units.forEach(function (unit, i) {
           course.units[i].cards.forEach(function (c) {
@@ -1028,6 +1142,7 @@
         preloadClips();
         renderAll();
         registerServiceWorker();
+        saveAudioOffline();
       })
       .catch(function (err) {
         showError('Could not load the lesson data (' + err.message + '). Open the app once while online.');

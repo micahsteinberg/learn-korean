@@ -1,7 +1,7 @@
 /* Service worker: precaches the app shell, data, and bundled scripts on first visit.
  * Bump CACHE_NAME whenever any precached file changes, so devices pick up the new version.
  */
-var CACHE_NAME = 'korean-phase1-v5';
+var CACHE_NAME = 'korean-phase1-v6';
 
 var PRECACHE_URLS = [
   './',
@@ -17,29 +17,14 @@ var PRECACHE_URLS = [
   './icons/apple-touch-icon.png'
 ];
 
-// Two recordings per card: audio/<card id>.mp3 and audio/<card id>-slow.mp3
-function audioUrls() {
-  return fetch('./data/phase1.json', { cache: 'reload' }).then(function (r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(function (course) {
-    var urls = [];
-    course.units.forEach(function (unit) {
-      unit.cards.forEach(function (card) {
-        urls.push('./audio/' + card.id + '.mp3', './audio/' + card.id + '-slow.mp3');
-      });
-    });
-    return urls;
-  });
-}
+// Recordings live in their own cache, filled by app.js, so app updates don't download them again.
+var AUDIO_CACHE = 'korean-audio-v1';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    Promise.all([caches.open(CACHE_NAME), audioUrls()]).then(function (r) {
+    caches.open(CACHE_NAME).then(function (cache) {
       // 'reload' skips the HTTP cache, so an update never stores old files.
-      return r[0].addAll(PRECACHE_URLS.concat(r[1]).map(function (url) {
-        return new Request(url, { cache: 'reload' });
-      }));
+      return cache.addAll(PRECACHE_URLS.map(function (url) { return new Request(url, { cache: 'reload' }); }));
     }).then(function () {
       return self.skipWaiting();
     })
@@ -71,7 +56,8 @@ self.addEventListener('fetch', function (event) {
       return fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+          caches.open(url.pathname.indexOf('/audio/') >= 0 ? AUDIO_CACHE : CACHE_NAME)
+            .then(function (cache) { cache.put(request, copy); });
         }
         return response;
       }).catch(function () {
