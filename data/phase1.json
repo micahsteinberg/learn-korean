@@ -12,7 +12,7 @@
           "roman": "bak",
           "english": "outside",
           "level": "Sound drill. No speech level.",
-          "note": "Batchim ㄱ at the end is a k sound that stops in the throat. Do not release it: no puff of air after it.",
+          "note": "The final ㄲ here sounds the same as final ㄱ: a k sound that stops in the throat. Do not release it: no puff of air after it.",
           "speak": "밖"
         },
         {
@@ -39,8 +39,9 @@
           "roman": "ga · ka · kka",
           "english": "plain g · breathy k · tense kk",
           "level": "Sound drill. No speech level.",
-          "note": "ㄱ plain: soft, between g and k, little air. ㅋ breathy: a clear puff of air. ㄲ tense: tight throat, no air.",
-          "speak": "가, 카, 까"
+          "note": "ㄱ plain: soft, between g and k, little air. ㅋ breathy: a clear puff of air. ㄲ tense: tight throat, no air. Spelled kk, but sounds closer to a tight “gga”. Pitch helps: the plain one starts lower, the other two higher.",
+          "speak": "가, 카, 까",
+          "drill": true
         },
         {
           "id": "u1-05",
@@ -48,8 +49,9 @@
           "roman": "da · ta · tta",
           "english": "plain d · breathy t · tense tt",
           "level": "Sound drill. No speech level.",
-          "note": "ㄷ plain: soft, between d and t. ㅌ breathy: a puff of air. ㄸ tense: tight, no air.",
-          "speak": "다, 타, 따"
+          "note": "ㄷ plain: soft, between d and t. ㅌ breathy: a puff of air. ㄸ tense: tight, no air. Spelled tt, but sounds closer to a tight “dda”. Pitch helps: the plain one starts lower, the other two higher.",
+          "speak": "다, 타, 따",
+          "drill": true
         },
         {
           "id": "u1-06",
@@ -57,8 +59,9 @@
           "roman": "ba · pa · ppa",
           "english": "plain b · breathy p · tense pp",
           "level": "Sound drill. No speech level.",
-          "note": "ㅂ plain: soft, between b and p. ㅍ breathy: a puff of air. ㅃ tense: tight lips, no air.",
-          "speak": "바, 파, 빠"
+          "note": "ㅂ plain: soft, between b and p. ㅍ breathy: a puff of air. ㅃ tense: tight lips, no air. Spelled pp, but sounds closer to a tight “bba”. Pitch helps: the plain one starts lower, the other two higher.",
+          "speak": "바, 파, 빠",
+          "drill": true
         },
         {
           "id": "u1-07",
@@ -66,8 +69,9 @@
           "roman": "ja · cha · jja",
           "english": "plain j · breathy ch · tense jj",
           "level": "Sound drill. No speech level.",
-          "note": "ㅈ plain: soft j. ㅊ breathy ch: a puff of air. ㅉ tense jj: tight, no air.",
-          "speak": "자, 차, 짜"
+          "note": "ㅈ plain: soft j. ㅊ breathy ch: a puff of air. ㅉ tense jj: tight, no air. Sounds like a tight “jja”, with none of the air in “cha”. Pitch helps: the plain one starts lower, the other two higher.",
+          "speak": "자, 차, 짜",
+          "drill": true
         },
         {
           "id": "u1-08",
@@ -76,7 +80,8 @@
           "english": "eo (open, relaxed lips) · o (round lips)",
           "level": "Sound drill. No speech level.",
           "note": "ㅓ: jaw open, lips relaxed and not rounded. ㅗ: lips small and round. Example: 어디 (eodi) = where.",
-          "speak": "어, 오"
+          "speak": "어, 오",
+          "drill": true
         },
         {
           "id": "u1-09",
@@ -85,7 +90,8 @@
           "english": "u (round, pushed lips) · eu (flat lips)",
           "level": "Sound drill. No speech level.",
           "note": "ㅜ: lips round and pushed forward. ㅡ: lips spread flat, tongue high and pulled back. Say ㅡ without rounding your lips.",
-          "speak": "우, 으"
+          "speak": "우, 으",
+          "drill": true
         },
         {
           "id": "u1-10",
@@ -94,7 +100,8 @@
           "english": "that (near you) · nine",
           "level": "Sound drill. No speech level.",
           "note": "Minimal pair: only the vowel changes. ㅡ (geu) vs ㅜ (gu). Get the difference between 으 and 우 first.",
-          "speak": "그, 구"
+          "speak": "그, 구",
+          "drill": true
         }
       ]
     },
@@ -118,7 +125,10 @@
           "english": "Thank you",
           "level": "Formal (합니다체). Use with customers, staff, strangers, and bosses.",
           "note": "",
-          "speak": "감사합니다"
+          "speak": "감사합니다",
+          "accept": [
+            "고맙습니다"
+          ]
         },
         {
           "id": "u2-03",
@@ -127,7 +137,10 @@
           "english": "Thank you",
           "level": "Formal (합니다체), same level as 감사합니다. Slightly warmer in tone.",
           "note": "",
-          "speak": "고맙습니다"
+          "speak": "고맙습니다",
+          "accept": [
+            "감사합니다"
+          ]
         },
         {
           "id": "u2-04",
@@ -205,7 +218,8 @@
           "english": "I am ___.",
           "level": "Polite (해요체). 예요 after a vowel ending (저는 미나예요). 이에요 after a consonant ending (저는 민준이에요).",
           "note": "Example: 저는 학생이에요 = I am a student.",
-          "speak": "저는 학생이에요"
+          "speak": "저는 학생이에요",
+          "practice": "I am a student."
         },
         {
           "id": "u3-02",
@@ -214,7 +228,8 @@
           "english": "My name is ___.",
           "level": "Polite (해요체). 제 is the humble form of 저의 (my).",
           "note": "Use with a new person when you give your name.",
-          "speak": "제 이름은 미나예요"
+          "speak": "제 이름은 미나예요",
+          "practice": "My name is Mina."
         },
         {
           "id": "u3-03",
@@ -232,7 +247,11 @@
           "english": "Nice to meet you (first time)",
           "level": "Very formal (합니다체). Say it at the start of a first meeting, especially with seniors or professionals.",
           "note": "",
-          "speak": "처음 뵙겠습니다"
+          "speak": "처음 뵙겠습니다",
+          "accept": [
+            "만나서 반갑습니다",
+            "만나서 반가워요"
+          ]
         },
         {
           "id": "u3-05",
@@ -241,7 +260,11 @@
           "english": "Nice to meet you",
           "level": "Formal (합니다체). Say it after 처음 뵙겠습니다, or on its own.",
           "note": "",
-          "speak": "만나서 반갑습니다"
+          "speak": "만나서 반갑습니다",
+          "accept": [
+            "처음 뵙겠습니다",
+            "만나서 반가워요"
+          ]
         },
         {
           "id": "u3-06",
@@ -250,7 +273,11 @@
           "english": "Nice to meet you",
           "level": "Polite (해요체). Lighter and friendlier than 반갑습니다.",
           "note": "",
-          "speak": "만나서 반가워요"
+          "speak": "만나서 반가워요",
+          "accept": [
+            "처음 뵙겠습니다",
+            "만나서 반갑습니다"
+          ]
         },
         {
           "id": "u3-07",
@@ -384,6 +411,83 @@
           "note": "",
           "speak": "여기 있어요"
         }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "title": "Say hello and goodbye",
+      "cards": [
+        "u2-01",
+        "u2-08",
+        "u2-09"
+      ]
+    },
+    {
+      "title": "Be polite: thank you, sorry, yes, no",
+      "cards": [
+        "u2-02",
+        "u2-03",
+        "u2-04",
+        "u2-05",
+        "u2-06",
+        "u2-07",
+        "u2-10"
+      ]
+    },
+    {
+      "title": "Introduce yourself to the family",
+      "cards": [
+        "u3-04",
+        "u3-01",
+        "u3-02",
+        "u3-05",
+        "u3-06",
+        "u3-07",
+        "u3-08"
+      ]
+    },
+    {
+      "title": "Make first small talk",
+      "cards": [
+        "u3-03",
+        "u3-09",
+        "u3-10"
+      ]
+    },
+    {
+      "title": "Keep going when you get lost",
+      "cards": [
+        "u4-01",
+        "u4-02",
+        "u4-09",
+        "u4-08",
+        "u4-03"
+      ]
+    },
+    {
+      "title": "Ask for things and get help",
+      "cards": [
+        "u4-04",
+        "u4-05",
+        "u4-06",
+        "u4-07",
+        "u4-10"
+      ]
+    },
+    {
+      "title": "Hear and make the tricky sounds",
+      "cards": [
+        "u1-01",
+        "u1-02",
+        "u1-03",
+        "u1-04",
+        "u1-05",
+        "u1-06",
+        "u1-07",
+        "u1-08",
+        "u1-09",
+        "u1-10"
       ]
     }
   ]

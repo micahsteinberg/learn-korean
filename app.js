@@ -7,10 +7,6 @@
   var STORAGE_KEY = 'korean-phase1-progress-v1';
   var NEW_PER_DAY = 10;
   var RATING_NAMES = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
-  var NO_VOICE_TEXT =
-    'No Korean (ko-KR) voice is installed on this device, so audio is off. ' +
-    'Add a Korean voice in your phone or computer text-to-speech / spoken-content settings, then reload.';
-
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
@@ -22,6 +18,9 @@
     byId: {},         // id -> card
     progress: null,   // { version, cards: { id: { card, reviews, lastRating, lastReview } }, daily: { date, newCount } }
     session: null,    // { queue: [ids], revealed: bool }
+    goals: [],        // { title, cards: [ids] }
+    practice: null,   // { mode, queue, total, right, answered, picked, tiles }
+    openUnits: {},    // unit id -> true while expanded in Lessons
     openCardId: null  // lesson detail currently open
   };
 
@@ -66,7 +65,13 @@
   /* ---------- storage ---------- */
 
   function emptyProgress() {
-    return { version: 1, cards: {}, daily: { date: '', newCount: 0 } };
+    return {
+      version: 1, cards: {}, daily: { date: '', newCount: 0 },
+      produced: {},              // card id -> times answered correctly in Practice
+      days: {},                  // 'YYYY-MM-DD' -> true, for each day with any study
+      tripDate: '2027-10-01',
+      appKeyboard: true
+    };
   }
 
   // Turn stored JSON back into a usable progress object. Returns null if the shape is wrong.
@@ -92,6 +97,12 @@
     if (raw.daily && typeof raw.daily === 'object') {
       out.daily = { date: String(raw.daily.date || ''), newCount: Number(raw.daily.newCount) || 0 };
     }
+    Object.keys(raw.produced || {}).forEach(function (id) {
+      if (app.byId[id]) out.produced[id] = Number(raw.produced[id]) || 0;
+    });
+    Object.keys(raw.days || {}).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k)) out.days[k] = true; });
+    if (/^\d{4}-\d\d-\d\d$/.test(raw.tripDate)) out.tripDate = raw.tripDate;
+    if (typeof raw.appKeyboard === 'boolean') out.appKeyboard = raw.appKeyboard;
     return out;
   }
 
@@ -132,31 +143,74 @@
     return null;
   }
 
-  function refreshVoiceNote() {
+  function audioNote(text) {
     var box = $('#voice-note');
-    if (!('speechSynthesis' in window)) {
-      box.textContent = 'This browser has no speech output, so audio is off.';
-      box.hidden = false;
-      return;
-    }
-    if (pickKoVoice()) {
-      box.hidden = true;
-    } else {
-      box.textContent = NO_VOICE_TEXT;
-      box.hidden = false;
-    }
+    box.textContent = text || '';
+    box.hidden = !text;
   }
 
-  function speakKorean(text, rate) {
-    if (!('speechSynthesis' in window)) { refreshVoiceNote(); return; }
+  // Recordings are bundled, so audio does not depend on the phone having a Korean voice.
+  // They are held as blobs: Safari will not play media that a service worker serves whole,
+  // and play() must run directly inside the tap.
+  var player = new Audio();
+  var clips = {};     // file name -> object URL
+  var lastTap = 0;
+
+  function clipName(card, slow) { return card.id + (slow ? '-slow' : '') + '.mp3'; }
+
+  function loadClip(name) {
+    if (clips[name]) return Promise.resolve(clips[name]);
+    return fetch('audio/' + name).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      if (!clips[name]) clips[name] = URL.createObjectURL(blob);
+      return clips[name];
+    });
+  }
+
+  function preloadClips() {
+    app.cards.forEach(function (card) {
+      [false, true].forEach(function (slow) {
+        loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ });
+      });
+    });
+  }
+
+  function playCard(card, slow) {
+    var name = clipName(card, slow);
+    var tap = ++lastTap;
+    audioNote('');
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+    function start(url) {
+      if (tap !== lastTap) return undefined; // a newer tap replaced this one
+      player.src = url;
+      return player.play();
+    }
+    function failed(err) {
+      if (tap !== lastTap || (err && err.name === 'AbortError')) return;
+      if (err && err.name === 'NotAllowedError') {
+        audioNote('Your browser blocked the sound. Tap the button again.');
+      } else if (!speakWithDevice(card.speak, slow ? 0.6 : 0.9)) {
+        audioNote('Could not play this recording. Check your connection, then tap again.');
+      }
+    }
+
+    if (clips[name]) Promise.resolve(start(clips[name])).catch(failed);
+    else loadClip(name).then(start).catch(failed);
+  }
+
+  // Fallback only. Returns false when the device has no Korean voice.
+  function speakWithDevice(text, rate) {
     var voice = pickKoVoice();
-    if (!voice) { refreshVoiceNote(); return; } // never fall back to a non-Korean voice
+    if (!voice) return false;
     var u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = 'ko-KR';
-    u.rate = rate || 0.9;
-    window.speechSynthesis.cancel();
+    u.rate = rate;
     window.speechSynthesis.speak(u);
+    return true;
   }
 
   /* ---------- scheduling ---------- */
@@ -211,6 +265,7 @@
       lastReview: now.toISOString()
     };
     if (isNew) dailyState().newCount += 1;
+    app.progress.days[todayKey()] = true;
 
     sess.queue.shift();
     if (rating === 1) sess.queue.push(id); // "Again" comes back later in this session
@@ -288,6 +343,311 @@
     }
   }
 
+  /* ---------- rendering: home ---------- */
+
+  // One point each: seen, remembered (expected to stick for 5+ days), produced in Practice.
+  // Sound drills cannot be typed as answers, so they only have the first two.
+  function cardPoints(id) {
+    var entry = app.progress.cards[id];
+    var drill = app.byId[id].drill;
+    var got = (entry ? 1 : 0) + (entry && entry.card.stability >= 5 ? 1 : 0) +
+      (!drill && app.progress.produced[id] ? 1 : 0);
+    return { got: got, max: drill ? 2 : 3 };
+  }
+
+  function goalState(goal) {
+    var got = 0, max = 0;
+    goal.cards.forEach(function (id) { var p = cardPoints(id); got += p.got; max += p.max; });
+    return { got: got, max: max, pct: Math.round(100 * got / max) };
+  }
+
+  function daysToTrip() {
+    var t = app.progress.tripDate.split('-').map(Number);
+    var now = new Date();
+    return Math.round((Date.UTC(t[0], t[1] - 1, t[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  }
+
+  function renderHome() {
+    var days = daysToTrip();
+    setText('#trip-days', days > 1 ? days + ' days until Korea' : days === 1 ? 'Korea is tomorrow!' :
+      days === 0 ? 'Today’s the day!' : 'Hope the trip was great');
+    $('#trip-date').value = app.progress.tripDate;
+
+    var states = app.goals.map(goalState);
+    var ready = app.goals.filter(function (g, i) { return states[i].pct === 100; });
+    var open = app.goals.map(function (g, i) { return { g: g, s: states[i] }; })
+      .filter(function (x) { return x.s.pct < 100; });
+    // Closest to done first; with nothing started this is simply the first goal.
+    var next = open.slice().sort(function (a, b) { return b.s.pct - a.s.pct; })[0];
+    var line;
+    if (!next) line = 'Every Phase 1 skill is ready. Keep reviewing so they stay that way.';
+    else if (next.s.got === 0) line = 'First goal: ' + next.g.title.toLowerCase() + '.';
+    else line = (ready.length ? ready.length + ' of ' + app.goals.length + ' skills ready. ' : '') +
+      'Closest next: ' + next.g.title.toLowerCase() + ' (' + next.s.pct + '%).';
+    setText('#can-do', line);
+
+    var now = new Date();
+    var due = dueReviewIds(now).length, fresh = Math.min(unseenIds().length, newAllowance());
+    var btn = $('#home-review');
+    btn.disabled = due + fresh === 0;
+    btn.textContent = app.session ? 'Continue review' :
+      due + fresh === 0 ? 'Done for today' : 'Start today’s ' + (due + fresh) + ' card' + (due + fresh === 1 ? '' : 's');
+
+    var studied = 0;
+    for (var i = 0; i < 7; i++) {
+      if (app.progress.days[todayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i))]) studied++;
+    }
+    setText('#week', studied ? 'You studied on ' + studied + ' of the last 7 days.' : 'A few minutes on the train counts.');
+
+    var box = $('#goals');
+    box.innerHTML = '';
+    app.goals.forEach(function (g, i) {
+      var s = states[i];
+      var el = document.createElement('div');
+      el.className = 'goal' + (s.pct === 100 ? ' ready' : '');
+      var top = document.createElement('div');
+      top.className = 'goal-top';
+      top.appendChild(document.createTextNode(g.title));
+      var label = document.createElement('span');
+      label.textContent = s.pct === 100 ? 'Ready' : s.got ? s.pct + '%' : 'Not started';
+      top.appendChild(label);
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      var fill = document.createElement('i');
+      fill.style.width = s.pct + '%';
+      bar.appendChild(fill);
+      el.appendChild(top);
+      el.appendChild(bar);
+      box.appendChild(el);
+    });
+  }
+
+  /* ---------- practice: typing and arranging ---------- */
+
+  var PRACTICE_LENGTH = 8;
+  var KEY_ROWS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'];
+  var SHIFTED = { 'ㅂ': 'ㅃ', 'ㅈ': 'ㅉ', 'ㄷ': 'ㄸ', 'ㄱ': 'ㄲ', 'ㅅ': 'ㅆ', 'ㅐ': 'ㅒ', 'ㅔ': 'ㅖ' };
+  var shift = false;
+
+  function practicePool(mode) {
+    var pool = app.cards.filter(function (c) {
+      return !c.drill && (mode !== 'build' || Hangul.words(c.speak).length > 1);
+    });
+    var seen = pool.filter(function (c) { return app.progress.cards[c.id]; });
+    return { cards: seen, all: pool };
+  }
+
+  function startPractice(mode) {
+    var cards = Hangul.shuffle(practicePool(mode).cards);
+    // Least-produced first, so practice moves the goals forward.
+    cards.sort(function (a, b) { return (app.progress.produced[a.id] || 0) - (app.progress.produced[b.id] || 0); });
+    cards = cards.slice(0, PRACTICE_LENGTH);
+    if (!cards.length) return;
+    app.practice = { mode: mode, total: cards.length, right: 0, queue: Hangul.shuffle(cards) };
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    var p = app.practice;
+    var card = p.queue[0];
+    p.answered = false;
+    p.kind = null;
+    if (card) {
+      var parts = Hangul.words(card.speak);
+      p.kind = p.mode === 'type' || parts.length < 2 ? 'type' :
+        p.mode === 'build' || Math.random() < 0.5 ? 'build' : 'type';
+      p.picked = [];
+      if (p.kind === 'build') {
+        var others = [];
+        app.cards.forEach(function (c) {
+          if (c.drill || c.id === card.id || (card.accept || []).indexOf(c.speak) >= 0) return;
+          Hangul.words(c.speak).forEach(function (w) {
+            if (parts.indexOf(w) < 0 && others.indexOf(w) < 0) others.push(w);
+          });
+        });
+        p.tiles = Hangul.shuffle(parts.concat(Hangul.shuffle(others).slice(0, 3)));
+      }
+      $('#type-input').value = '';
+      shift = false;
+    }
+    renderPractice();
+    window.scrollTo(0, 0);
+    if (p.kind === 'type' && !app.progress.appKeyboard) $('#type-input').focus();
+  }
+
+  function renderPractice() {
+    var p = app.practice;
+    var card = p && p.queue[0];
+    $('#practice-start').hidden = !!p;
+    $('#practice-session').hidden = !card;
+    $('#practice-done').hidden = !p || !!card;
+    if (!p) {
+      var pool = practicePool('mixed');
+      setText('#practice-info', pool.cards.length ?
+        'Produce the Korean yourself, using the ' + pool.cards.length + ' phrases you’ve started. It won’t change your review schedule.' :
+        'Do your first review to unlock practice. It uses only phrases you’ve already seen.');
+      $$('[data-practice]').forEach(function (b) {
+        b.disabled = !practicePool(b.getAttribute('data-practice')).cards.length;
+      });
+      return;
+    }
+    if (!card) {
+      setText('#practice-score', p.right + ' of ' + p.total + ' right the first time.');
+      return;
+    }
+    var typing = p.kind === 'type';
+    setText('#practice-left', p.queue.length + ' left');
+    setText('#practice-task', typing ? 'Type this in Korean' : 'Tap the words in order');
+    setText('#practice-prompt', card.practice || card.english);
+    $('#type-area').hidden = !typing;
+    $('#build-area').hidden = typing;
+    $('#practice-skip').hidden = p.answered;
+    $('#practice-check').textContent = p.answered ? 'Next' : 'Check';
+    if (!p.answered) $('#practice-result').hidden = true;
+    if (typing) {
+      var input = $('#type-input'), own = app.progress.appKeyboard;
+      $('#kbd-toggle').checked = own;
+      input.readOnly = p.answered || own;           // read-only keeps the phone's keyboard closed
+      input.inputMode = own ? 'none' : 'text';
+      $('#kbd').hidden = !own || p.answered;
+      renderKeyboard();
+    } else {
+      renderTiles();
+    }
+  }
+
+  function renderTiles() {
+    var p = app.practice;
+    function fill(box, list, onTap) {
+      box.innerHTML = '';
+      list.forEach(function (i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.lang = 'ko';
+        b.textContent = p.tiles[i];
+        b.disabled = p.answered;
+        b.addEventListener('click', function () { onTap(i); renderTiles(); });
+        box.appendChild(b);
+      });
+    }
+    fill($('#build-answer'), p.picked, function (i) { p.picked.splice(p.picked.indexOf(i), 1); });
+    fill($('#build-bank'), p.tiles.map(function (w, i) { return i; })
+      .filter(function (i) { return p.picked.indexOf(i) < 0; }), function (i) { p.picked.push(i); });
+  }
+
+  function renderKeyboard() {
+    var box = $('#kbd');
+    box.innerHTML = '';
+    function key(label, cls, name, onTap) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.className = cls;
+      if (name) b.setAttribute('aria-label', name);
+      b.addEventListener('click', onTap);
+      return b;
+    }
+    KEY_ROWS.forEach(function (row, r) {
+      var el = document.createElement('div');
+      if (r === 2) {
+        var s = key('⇧', 'wide' + (shift ? ' on' : ''), 'Shift', function () { shift = !shift; renderKeyboard(); });
+        s.setAttribute('aria-pressed', String(shift));
+        el.appendChild(s);
+      }
+      row.split('').forEach(function (k) {
+        var ch = shift && SHIFTED[k] || k;
+        el.appendChild(key(ch, '', '', function () { press(ch); }));
+      });
+      if (r === 2) el.appendChild(key('⌫', 'wide', 'Delete', function () { press(null); }));
+      box.appendChild(el);
+    });
+    var last = document.createElement('div');
+    last.appendChild(key('space', 'space', 'Space', function () { press(' '); }));
+    box.appendChild(last);
+  }
+
+  function press(k) {
+    var input = $('#type-input');
+    var keys = Hangul.decompose(input.value);
+    if (k === null) keys.pop(); else keys.push(k);
+    input.value = Hangul.compose(keys);
+    if (shift) { shift = false; renderKeyboard(); }
+  }
+
+  function checkAnswer(giveUp) {
+    var p = app.practice, card = p.queue[0];
+    if (p.answered) {
+      p.queue.shift();
+      if (!p.lastOk) p.queue.push(card);
+      nextQuestion();
+      return;
+    }
+    var given = p.kind === 'type' ? $('#type-input').value :
+      p.picked.map(function (i) { return p.tiles[i]; }).join(' ');
+    if (!giveUp && !Hangul.letters(given)) return;
+    var ok = !giveUp && [card.speak].concat(card.accept || []).some(function (a) {
+      return Hangul.letters(a) === Hangul.letters(given);
+    });
+    p.answered = true;
+    p.lastOk = ok;
+    p.missed = p.missed || {};
+    if (ok) {
+      if (!p.missed[card.id]) p.right += 1;
+      app.progress.produced[card.id] = (app.progress.produced[card.id] || 0) + 1;
+    } else {
+      p.missed[card.id] = true;
+    }
+    app.progress.days[todayKey()] = true;
+    saveProgress();
+
+    var box = $('#practice-result');
+    box.innerHTML = '';
+    box.className = 'result' + (ok ? ' ok' : '');
+    box.appendChild(line('verdict', ok ? 'Right!' : giveUp ? 'Here it is. You’ll see it again in a moment.' : 'Not quite. You’ll see it again in a moment.'));
+    var kr = line('kr', card.speak);
+    kr.lang = 'ko';
+    box.appendChild(kr);
+    box.appendChild(line('muted', card.roman.indexOf('___') < 0 ? card.roman : 'Pattern: ' + card.korean));
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.appendChild(speakButton(card, true, '▶ Slow'));
+    row.appendChild(speakButton(card, false, '▶ Speak'));
+    box.appendChild(row);
+    box.hidden = false;
+    renderPractice();
+    playCard(card, false);
+  }
+
+  function bindPractice() {
+    $('#home-review').addEventListener('click', function () {
+      if (!app.session) startSession();
+      showView('view-review');
+    });
+    $('#home-practice').addEventListener('click', function () { showView('view-practice'); });
+    $('#trip-date').addEventListener('change', function (e) {
+      if (!e.target.value) return;
+      app.progress.tripDate = e.target.value;
+      saveProgress();
+      renderHome();
+    });
+    $$('[data-practice]').forEach(function (b) {
+      b.addEventListener('click', function () { startPractice(b.getAttribute('data-practice')); });
+    });
+    $('#practice-check').addEventListener('click', function () { checkAnswer(false); });
+    $('#practice-skip').addEventListener('click', function () { checkAnswer(true); });
+    $('#practice-exit').addEventListener('click', function () { app.practice = null; renderPractice(); });
+    $('#practice-again').addEventListener('click', function () { startPractice(app.practice.mode); });
+    $('#kbd-toggle').addEventListener('change', function (e) {
+      app.progress.appKeyboard = e.target.checked;
+      saveProgress();
+      renderPractice();
+      if (!e.target.checked) $('#type-input').focus();
+    });
+    $('#type-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); checkAnswer(false); }
+    });
+  }
+
   /* ---------- rendering: lessons ---------- */
 
   function statusFor(id, now) {
@@ -304,6 +664,8 @@
     app.units.forEach(function (unit) {
       var details = document.createElement('details');
       details.className = 'unit';
+      details.open = !!app.openUnits[unit.id];
+      details.addEventListener('toggle', function () { app.openUnits[unit.id] = details.open; });
       var summary = document.createElement('summary');
       summary.textContent = 'Unit ' + unit.number + ' · ' + unit.title + ' (' + unit.cards.length + ')';
       details.appendChild(summary);
@@ -341,8 +703,8 @@
           if (card.note) body.appendChild(line('note', card.note));
           var row = document.createElement('div');
           row.className = 'row';
-          row.appendChild(speakButton(card, 0.6, '▶ Slow'));
-          row.appendChild(speakButton(card, 0.9, '▶ Speak'));
+          row.appendChild(speakButton(card, true, '▶ Slow'));
+          row.appendChild(speakButton(card, false, '▶ Speak'));
           body.appendChild(row);
           wrap.appendChild(body);
         }
@@ -360,12 +722,12 @@
     return p;
   }
 
-  function speakButton(card, rate, label) {
+  function speakButton(card, slow, label) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ghost speak';
     b.textContent = label;
-    b.addEventListener('click', function () { speakKorean(card.speak, rate); });
+    b.addEventListener('click', function () { playCard(card, slow); });
     return b;
   }
 
@@ -443,6 +805,7 @@
       app.progress = normalized;
       saveProgress();
       app.session = null;
+      app.practice = null;
       renderAll();
       setText('#progress-msg', 'Imported progress from ' + file.name + '.');
     };
@@ -450,6 +813,8 @@
   }
 
   function renderAll() {
+    renderHome();
+    renderPractice();
     renderReview();
     renderLessons();
     renderStats();
@@ -461,6 +826,8 @@
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === id); });
     $$('.tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-view') === id); });
     window.scrollTo(0, 0);
+    if (id === 'view-home') renderHome();
+    if (id === 'view-practice') renderPractice();
     if (id === 'view-review') renderReview();
     if (id === 'view-lessons') renderLessons();
     if (id === 'view-progress') renderStats();
@@ -471,6 +838,7 @@
       t.addEventListener('click', function () { showView(t.getAttribute('data-view')); });
     });
 
+    bindPractice();
     $('#start-btn').addEventListener('click', startSession);
     $('#exit-btn').addEventListener('click', function () { app.session = null; renderReview(); });
     $('#reveal-btn').addEventListener('click', function () {
@@ -483,7 +851,7 @@
       btn.addEventListener('click', function () {
         if (!app.session) return;
         var card = app.byId[app.session.queue[0]];
-        speakKorean(card.speak, Number(btn.getAttribute('data-rate')));
+        playCard(card, btn.getAttribute('data-speed') === 'slow');
       });
     });
 
@@ -511,15 +879,6 @@
     window.addEventListener('online', updateOnline);
     window.addEventListener('offline', updateOnline);
     updateOnline();
-  }
-
-  function setupSpeech() {
-    refreshVoiceNote();
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = refreshVoiceNote;
-      // Some browsers load voices late without firing the event.
-      setTimeout(refreshVoiceNote, 1500);
-    }
   }
 
   function registerServiceWorker() {
@@ -572,9 +931,10 @@
           });
         });
 
+        app.goals = course.goals;
         app.progress = loadProgress(); // runs after app.byId is filled, so unknown card ids are dropped
         bindEvents();
-        setupSpeech();
+        preloadClips();
         renderAll();
         registerServiceWorker();
       })

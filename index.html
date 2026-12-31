@@ -24,8 +24,64 @@
   <div id="app-error" class="notice error" hidden></div>
 
   <main>
+    <!-- HOME -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="panel hero">
+        <p id="trip-days" class="trip-days"></p>
+        <p id="can-do" class="can-do"></p>
+        <button id="home-review" class="primary big" type="button"></button>
+        <button id="home-practice" class="ghost big" type="button">Practice typing and building</button>
+        <p id="week" class="muted"></p>
+      </div>
+      <h2>What you can do in Korean</h2>
+      <div id="goals"></div>
+      <p class="hint">Each phrase fills in three steps: you’ve seen it, you still remember it days later, and you’ve produced it yourself in Practice. These are the first skills for the trip. More phases will add to them.</p>
+      <div class="panel">
+        <label class="field">Trip date <input id="trip-date" type="date"></label>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="view-practice" class="view" aria-label="Practice">
+      <div id="practice-start" class="panel">
+        <p class="summary">Practice</p>
+        <p id="practice-info" class="muted"></p>
+        <div class="stack">
+          <button class="primary big" data-practice="mixed" type="button">Mixed</button>
+          <button class="ghost big" data-practice="type" type="button">Type it</button>
+          <button class="ghost big" data-practice="build" type="button">Arrange the words</button>
+        </div>
+      </div>
+      <div id="practice-session" class="panel" hidden>
+        <div class="session-top">
+          <span id="practice-left" class="muted"></span>
+          <button id="practice-exit" class="link" type="button">End practice</button>
+        </div>
+        <p id="practice-task" class="muted"></p>
+        <p id="practice-prompt" class="prompt"></p>
+        <div id="type-area">
+          <input id="type-input" type="text" lang="ko" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Korean">
+          <label class="check"><input id="kbd-toggle" type="checkbox"> Use the app’s Korean keyboard</label>
+          <div id="kbd" class="kbd" aria-label="Korean keyboard"></div>
+        </div>
+        <div id="build-area">
+          <div id="build-answer" class="tiles answer" aria-label="Your answer"></div>
+          <div id="build-bank" class="tiles" aria-label="Words to use"></div>
+        </div>
+        <div id="practice-result" class="result" role="status" hidden></div>
+        <div class="row">
+          <button id="practice-skip" class="ghost" type="button">Show me</button>
+          <button id="practice-check" class="primary" type="button">Check</button>
+        </div>
+      </div>
+      <div id="practice-done" class="panel" hidden>
+        <p id="practice-score" class="summary"></p>
+        <button id="practice-again" class="primary big" type="button">Practice again</button>
+      </div>
+    </section>
+
     <!-- REVIEW -->
-    <section id="view-review" class="view active" aria-label="Review">
+    <section id="view-review" class="view" aria-label="Review">
       <div id="review-start" class="panel">
         <p id="due-summary" class="summary">Loading…</p>
         <button id="start-btn" class="primary big" type="button">Start review</button>
@@ -41,8 +97,8 @@
           <p id="card-unit" class="unit-tag"></p>
           <p id="card-korean" class="korean" lang="ko"></p>
           <div class="row">
-            <button class="ghost speak" data-speak="front" data-rate="0.6" type="button">▶ Slow</button>
-            <button class="ghost speak" data-speak="front" data-rate="0.9" type="button">▶ Speak</button>
+            <button class="ghost speak" data-speed="slow" type="button">▶ Slow</button>
+            <button class="ghost speak" data-speed="normal" type="button">▶ Speak</button>
           </div>
           <div id="card-back" hidden>
             <p id="card-roman" class="roman"></p>
@@ -80,6 +136,7 @@
       <div class="panel">
         <p id="offline-state" class="muted">Offline status: checking…</p>
         <p class="muted">Progress is stored only on this device, in this browser.</p>
+        <p class="muted">The Korean audio is an AI-generated voice (Supertonic 3), not a recording of a person.</p>
         <div class="row">
           <button id="export-btn" class="primary" type="button">Export progress</button>
           <button id="import-btn" class="ghost" type="button">Import progress</button>
@@ -91,13 +148,16 @@
   </main>
 
   <nav class="bottom" aria-label="Main">
-    <button class="tab active" data-view="view-review" type="button">Review</button>
+    <button class="tab active" data-view="view-home" type="button">Home</button>
+    <button class="tab" data-view="view-review" type="button">Review</button>
+    <button class="tab" data-view="view-practice" type="button">Practice</button>
     <button class="tab" data-view="view-lessons" type="button">Lessons</button>
     <button class="tab" data-view="view-progress" type="button">Progress</button>
   </nav>
 
   <!-- Bundled, no CDN: exposes window.FSRS (ts-fsrs, MIT license) -->
   <script src="vendor/ts-fsrs.umd.js"></script>
+  <script src="practice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
