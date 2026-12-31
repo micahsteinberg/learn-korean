@@ -973,14 +973,30 @@
       progress: app.progress
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var name = 'korean-phase1-progress-' + todayKey() + '.json';
+
+    // A download link in an iPhone home screen app opens a page with no way back, so use the share sheet there.
+    var installed = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    var file = installed && typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(function () {
+        setText('#progress-msg', 'Exported ' + name + '. If you chose Save to Files, check that it is there before you delete anything.');
+      }, function (err) {
+        setText('#progress-msg', err && err.name === 'AbortError' ? 'Export cancelled. Nothing was saved.' :
+          'Export did not work (' + (err && err.message) + '). Nothing was saved.');
+      });
+      return;
+    }
+
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'korean-phase1-progress-' + todayKey() + '.json';
+    a.download = name;
     document.body.appendChild(a);
     a.click();
-    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
-    setText('#progress-msg', 'Exported ' + a.download + '.');
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000); // the phone may still be asking where to save it
+    setText('#progress-msg', 'Export started. Check that ' + name + ' is in Files or Downloads before you delete anything.');
   }
 
   function importProgressFile(file) {
@@ -1076,6 +1092,24 @@
       if (file) importProgressFile(file);
     });
 
+    var updates = window.AppUpdate;
+    var versionText = 'App version ' + updates.version.slice(1) + '.';
+    updates.busy = function () {
+      return !!((app.session && app.session.queue.length) || (app.practice && app.practice.queue.length));
+    };
+    setText('#version-line', versionText);
+    $('#check-update').addEventListener('click', function () {
+      setText('#version-line', versionText + ' Checking…');
+      updates.check(true).then(function (result) {
+        setText('#version-line', versionText + ' ' + {
+          current: 'This is the latest.',
+          ready: 'A new version is ready. Tap Refresh at the top.',
+          offline: 'You are offline, so it could not check.',
+          failed: 'The check did not work. Try again in a minute.'
+        }[result]);
+      });
+    });
+
     function updateOnline() {
       var pill = $('#status-pill');
       pill.textContent = navigator.onLine ? 'Online' : 'Offline';
@@ -1092,7 +1126,7 @@
       line.textContent = 'Offline status: this browser cannot work offline (no service worker support).';
       return;
     }
-    navigator.serviceWorker.register('sw.js').then(function (reg) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
       line.textContent = 'Offline status: service worker registered (scope ' + reg.scope + ').';
       return navigator.serviceWorker.ready;
     }).then(function () {
