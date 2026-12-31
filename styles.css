@@ -184,6 +184,7 @@ details.unit > summary {
   list-style-position: inside;
   min-height: 48px;
 }
+.study-unit { display: block; width: calc(100% - 32px); margin: 0 16px 14px; }
 .lesson-card { border-top: 1px solid var(--line); }
 .lesson-head {
   width: 100%;

@@ -20,7 +20,7 @@
     session: null,    // { queue: [ids], revealed: bool }
     goals: [],        // { title, cards: [ids] }
     practice: null,   // { mode, queue, total, right, answered, picked, tiles }
-    openUnits: {},    // unit id -> true while expanded in Lessons
+    openUnits: { u1: true }, // unit id -> true while expanded in Lessons
     openCardId: null  // lesson detail currently open
   };
 
@@ -234,8 +234,10 @@
   }
 
   // Today's new cards: the core course, with up to 3 from extras mixed in while core cards remain.
-  function newIds() {
-    var room = newAllowance(), ids = unseenIds();
+  function newIds() { return pickNew(newAllowance()); }
+
+  function pickNew(room) {
+    var ids = unseenIds();
     var extra = ids.filter(function (id) { return app.byId[id].optional; });
     var core = ids.filter(function (id) { return !app.byId[id].optional; });
     var fromExtra = extra.slice(0, Math.max(Math.min(3, room), room - core.length));
@@ -253,13 +255,51 @@
     return scheduler.repeat(base, now);
   }
 
-  function startSession() {
-    var now = new Date();
-    var reviews = dueReviewIds(now);
-    var news = newIds();
-    app.session = { queue: reviews.concat(news), revealed: false, total: reviews.length + news.length };
-    if (app.session.queue.length === 0) app.session = null;
+  function todayIds() { return dueReviewIds(new Date()).concat(newIds()); }
+
+  function soonestFirst(a, b) { return app.progress.cards[a].card.due - app.progress.cards[b].card.due; }
+
+  // Beyond today's plan: more new cards, or the reviews coming up soonest once none are left.
+  function moreIds() {
+    var fresh = pickNew(NEW_PER_DAY);
+    if (fresh.length) return fresh;
+    return Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); })
+      .sort(soonestFirst).slice(0, NEW_PER_DAY);
+  }
+
+  // One section: its due cards, then its new ones, or early reviews if it has neither.
+  function unitIds(unit) {
+    var limit = endOfToday(new Date()).getTime();
+    var ids = unit.cards.map(function (c) { return c.id; });
+    var seen = ids.filter(function (id) { return app.progress.cards[id]; }).sort(soonestFirst);
+    var due = seen.filter(function (id) { return app.progress.cards[id].card.due.getTime() <= limit; });
+    var fresh = ids.filter(function (id) { return !app.progress.cards[id]; });
+    var queue = due.concat(fresh).slice(0, NEW_PER_DAY);
+    return queue.length ? queue : seen.slice(0, NEW_PER_DAY);
+  }
+
+  function startSession(ids) {
+    app.session = ids.length ? { queue: ids, revealed: false, total: ids.length } : null;
     renderReview();
+  }
+
+  function startToday() {
+    var ids = todayIds();
+    startSession(ids.length ? ids : moreIds());
+  }
+
+  function startUnit(unit) {
+    if (unit.optional && !app.progress.extras[unit.id]) {
+      app.progress.extras[unit.id] = true; // so its cards come back for review
+      saveProgress();
+      preloadClips();
+    }
+    startSession(unitIds(unit));
+    showView('view-review');
+  }
+
+  function moreLabel() {
+    return 'Keep going: ' + moreIds().length + (unseenIds().length ? ' more new cards' : ' early reviews');
   }
 
   function rate(rating) {
@@ -313,8 +353,7 @@
     setText('#due-summary',
       'Due today: ' + dueCount + ' review' + (dueCount === 1 ? '' : 's') + ', ' +
       newCount + ' new (up to ' + NEW_PER_DAY + ' new a day).');
-    $('#start-btn').disabled = dueCount + newCount === 0;
-    $('#start-btn').textContent = dueCount + newCount === 0 ? 'Nothing due right now' : 'Start review';
+    $('#start-btn').textContent = dueCount + newCount === 0 ? moreLabel() : 'Start review';
 
     var studying = Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); });
     if (studying.length > 0 && dueCount + newCount === 0) {
@@ -322,7 +361,7 @@
         .map(function (id) { return app.progress.cards[id].card.due; })
         .sort(function (a, b) { return a - b; })[0];
       doneBox.hidden = false;
-      setText('#next-due', 'Next card due: ' + formatDateTime(nextDue) + '.');
+      setText('#next-due', 'Next review due: ' + formatDateTime(nextDue) + '. You can keep going now, or pick a section in Lessons.');
     } else {
       doneBox.hidden = true;
     }
@@ -404,9 +443,8 @@
     var now = new Date();
     var due = dueReviewIds(now).length, fresh = newIds().length;
     var btn = $('#home-review');
-    btn.disabled = due + fresh === 0;
     btn.textContent = app.session ? 'Continue review' :
-      due + fresh === 0 ? 'Done for today' : 'Start today’s ' + (due + fresh) + ' card' + (due + fresh === 1 ? '' : 's');
+      due + fresh === 0 ? moreLabel() : 'Start today’s ' + (due + fresh) + ' card' + (due + fresh === 1 ? '' : 's');
 
     var studied = 0;
     for (var i = 0; i < 7; i++) {
@@ -667,7 +705,7 @@
 
   function bindPractice() {
     $('#home-review').addEventListener('click', function () {
-      if (!app.session) startSession();
+      if (!app.session) startToday();
       showView('view-review');
     });
     $('#home-practice').addEventListener('click', function () { showView('view-practice'); });
@@ -716,6 +754,12 @@
       var summary = document.createElement('summary');
       summary.textContent = (unit.optional ? 'Extra' : 'Unit ' + unit.number) + ' · ' + unit.title + ' (' + unit.cards.length + ')';
       details.appendChild(summary);
+      var study = document.createElement('button');
+      study.type = 'button';
+      study.className = 'primary study-unit';
+      study.textContent = 'Study this section';
+      study.addEventListener('click', function () { startUnit(unit); });
+      details.appendChild(study);
 
       unit.cards.forEach(function (card) {
         var wrap = document.createElement('div');
@@ -758,7 +802,6 @@
         details.appendChild(wrap);
       });
       list.appendChild(details);
-      if (unit.number === 1 || app.openUnit === unit.id) details.open = true;
     });
   }
 
@@ -887,7 +930,7 @@
     });
 
     bindPractice();
-    $('#start-btn').addEventListener('click', startSession);
+    $('#start-btn').addEventListener('click', startToday);
     $('#exit-btn').addEventListener('click', function () { app.session = null; renderReview(); });
     $('#reveal-btn').addEventListener('click', function () {
       if (app.session) { app.session.revealed = true; renderCard(new Date()); }
