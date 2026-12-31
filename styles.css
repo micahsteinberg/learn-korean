@@ -243,6 +243,10 @@ details.unit > summary {
 .goal-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
 .goal-top span { color: var(--muted); font-weight: 400; font-size: 0.9rem; white-space: nowrap; }
 .goal.ready .goal-top span { color: var(--good); font-weight: 600; }
+.goal.extra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.goal.extra p { margin: 0; }
+.goal.extra button { flex: 0 0 92px; }
+#extras { margin-top: 8px; }
 .bar { height: 8px; border-radius: 999px; background: #e9e5da; margin-top: 8px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

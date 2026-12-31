@@ -1,4 +1,4 @@
-/* Korean Phase 1 — lessons + FSRS flashcards. Plain browser JavaScript, no build step.
+/* Korean — lessons + FSRS flashcards. Plain browser JavaScript, no build step.
  * Scheduling: ts-fsrs (MIT), bundled locally as vendor/ts-fsrs.umd.js, global window.FSRS.
  */
 (function () {
@@ -69,6 +69,7 @@
       version: 1, cards: {}, daily: { date: '', newCount: 0 },
       produced: {},              // card id -> times answered correctly in Practice
       days: {},                  // 'YYYY-MM-DD' -> true, for each day with any study
+      extras: {},                // optional unit id -> true when switched on
       tripDate: '2027-10-01',
       appKeyboard: true
     };
@@ -100,6 +101,7 @@
     Object.keys(raw.produced || {}).forEach(function (id) {
       if (app.byId[id]) out.produced[id] = Number(raw.produced[id]) || 0;
     });
+    app.units.forEach(function (u) { if (u.optional && raw.extras && raw.extras[u.id]) out.extras[u.id] = true; });
     Object.keys(raw.days || {}).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k)) out.days[k] = true; });
     if (/^\d{4}-\d\d-\d\d$/.test(raw.tripDate)) out.tripDate = raw.tripDate;
     if (typeof raw.appKeyboard === 'boolean') out.appKeyboard = raw.appKeyboard;
@@ -170,7 +172,7 @@
   }
 
   function preloadClips() {
-    app.cards.forEach(function (card) {
+    app.cards.filter(isActive).forEach(function (card) {
       [false, true].forEach(function (slow) {
         loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ });
       });
@@ -215,17 +217,29 @@
 
   /* ---------- scheduling ---------- */
 
+  // Extras that are switched off are paused: no new cards and no reviews, but progress is kept.
+  function isActive(card) { return !card.optional || !!app.progress.extras[card.unitId]; }
+
   function dueReviewIds(now) {
     var limit = endOfToday(now).getTime();
     return Object.keys(app.progress.cards)
-      .filter(function (id) { return app.progress.cards[id].card.due.getTime() <= limit; })
+      .filter(function (id) { return isActive(app.byId[id]) && app.progress.cards[id].card.due.getTime() <= limit; })
       .sort(function (a, b) {
         return app.progress.cards[a].card.due - app.progress.cards[b].card.due;
       });
   }
 
   function unseenIds() {
-    return app.cards.filter(function (c) { return !app.progress.cards[c.id]; }).map(function (c) { return c.id; });
+    return app.cards.filter(function (c) { return isActive(c) && !app.progress.cards[c.id]; }).map(function (c) { return c.id; });
+  }
+
+  // Today's new cards: the core course, with up to 3 from extras mixed in while core cards remain.
+  function newIds() {
+    var room = newAllowance(), ids = unseenIds();
+    var extra = ids.filter(function (id) { return app.byId[id].optional; });
+    var core = ids.filter(function (id) { return !app.byId[id].optional; });
+    var fromExtra = extra.slice(0, Math.max(Math.min(3, room), room - core.length));
+    return core.slice(0, room - fromExtra.length).concat(fromExtra);
   }
 
   function newAllowance() {
@@ -242,7 +256,7 @@
   function startSession() {
     var now = new Date();
     var reviews = dueReviewIds(now);
-    var news = unseenIds().slice(0, newAllowance());
+    var news = newIds();
     app.session = { queue: reviews.concat(news), revealed: false, total: reviews.length + news.length };
     if (app.session.queue.length === 0) app.session = null;
     renderReview();
@@ -280,7 +294,7 @@
   function renderReview() {
     var now = new Date();
     var dueCount = dueReviewIds(now).length;
-    var newCount = Math.min(unseenIds().length, newAllowance());
+    var newCount = newIds().length;
     var start = $('#review-start');
     var sessionBox = $('#review-session');
     var doneBox = $('#review-done');
@@ -302,8 +316,9 @@
     $('#start-btn').disabled = dueCount + newCount === 0;
     $('#start-btn').textContent = dueCount + newCount === 0 ? 'Nothing due right now' : 'Start review';
 
-    if (app.progress && Object.keys(app.progress.cards).length > 0 && dueCount + newCount === 0) {
-      var nextDue = Object.keys(app.progress.cards)
+    var studying = Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); });
+    if (studying.length > 0 && dueCount + newCount === 0) {
+      var nextDue = studying
         .map(function (id) { return app.progress.cards[id].card.due; })
         .sort(function (a, b) { return a - b; })[0];
       doneBox.hidden = false;
@@ -320,7 +335,7 @@
     var seen = app.progress.cards[id];
 
     setText('#session-left', sess.queue.length + ' left' + (seen ? '' : ' · new'));
-    setText('#card-unit', 'Unit ' + card.unitNumber + ' · ' + card.unitTitle);
+    setText('#card-unit', (card.optional ? 'Extra' : 'Unit ' + card.unitNumber) + ' · ' + card.unitTitle);
     setText('#card-korean', card.korean);
     setText('#card-roman', card.roman);
     setText('#card-english', card.english);
@@ -346,13 +361,13 @@
   /* ---------- rendering: home ---------- */
 
   // One point each: seen, remembered (expected to stick for 5+ days), produced in Practice.
-  // Sound drills cannot be typed as answers, so they only have the first two.
+  // Cards marked noType (sound drills, curse words) are never typed, so they only have the first two.
   function cardPoints(id) {
     var entry = app.progress.cards[id];
-    var drill = app.byId[id].drill;
+    var noType = app.byId[id].noType;
     var got = (entry ? 1 : 0) + (entry && entry.card.stability >= 5 ? 1 : 0) +
-      (!drill && app.progress.produced[id] ? 1 : 0);
-    return { got: got, max: drill ? 2 : 3 };
+      (!noType && app.progress.produced[id] ? 1 : 0);
+    return { got: got, max: noType ? 2 : 3 };
   }
 
   function goalState(goal) {
@@ -380,14 +395,14 @@
     // Closest to done first; with nothing started this is simply the first goal.
     var next = open.slice().sort(function (a, b) { return b.s.pct - a.s.pct; })[0];
     var line;
-    if (!next) line = 'Every Phase 1 skill is ready. Keep reviewing so they stay that way.';
+    if (!next) line = 'Every skill so far is ready. Keep reviewing so they stay that way.';
     else if (next.s.got === 0) line = 'First goal: ' + next.g.title.toLowerCase() + '.';
     else line = (ready.length ? ready.length + ' of ' + app.goals.length + ' skills ready. ' : '') +
       'Closest next: ' + next.g.title.toLowerCase() + ' (' + next.s.pct + '%).';
     setText('#can-do', line);
 
     var now = new Date();
-    var due = dueReviewIds(now).length, fresh = Math.min(unseenIds().length, newAllowance());
+    var due = dueReviewIds(now).length, fresh = newIds().length;
     var btn = $('#home-review');
     btn.disabled = due + fresh === 0;
     btn.textContent = app.session ? 'Continue review' :
@@ -422,6 +437,38 @@
     });
   }
 
+  function renderExtras() {
+    var box = $('#extras');
+    box.innerHTML = '';
+    app.units.filter(function (u) { return u.optional; }).forEach(function (u) {
+      var on = !!app.progress.extras[u.id];
+      var started = u.cards.filter(function (c) { return app.progress.cards[c.id]; }).length;
+      var el = document.createElement('div');
+      el.className = 'goal extra';
+      var text = document.createElement('div');
+      var title = document.createElement('strong');
+      title.textContent = u.title;
+      text.appendChild(title);
+      text.appendChild(line('muted', u.blurb));
+      text.appendChild(line('muted', started ? started + ' of ' + u.cards.length + ' started' : u.cards.length + ' cards'));
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = on ? 'ghost' : 'primary';
+      btn.textContent = on ? 'Pause' : started ? 'Resume' : 'Add';
+      btn.setAttribute('aria-label', btn.textContent + ' ' + u.title);
+      btn.addEventListener('click', function () {
+        if (on) delete app.progress.extras[u.id]; else app.progress.extras[u.id] = true;
+        app.session = null; // rebuild today's queue with or without these cards
+        saveProgress();
+        preloadClips();
+        renderAll();
+      });
+      el.appendChild(text);
+      el.appendChild(btn);
+      box.appendChild(el);
+    });
+  }
+
   /* ---------- practice: typing and arranging ---------- */
 
   var PRACTICE_LENGTH = 8;
@@ -431,9 +478,9 @@
 
   function practicePool(mode) {
     var pool = app.cards.filter(function (c) {
-      return !c.drill && (mode !== 'build' || Hangul.words(c.speak).length > 1);
+      return !c.noType && (mode !== 'build' || Hangul.words(c.speak).length > 1);
     });
-    var seen = pool.filter(function (c) { return app.progress.cards[c.id]; });
+    var seen = pool.filter(function (c) { return app.progress.cards[c.id] && isActive(c); });
     return { cards: seen, all: pool };
   }
 
@@ -460,7 +507,7 @@
       if (p.kind === 'build') {
         var others = [];
         app.cards.forEach(function (c) {
-          if (c.drill || c.id === card.id || (card.accept || []).indexOf(c.speak) >= 0) return;
+          if (c.noType || c.id === card.id || (card.accept || []).indexOf(c.speak) >= 0) return;
           Hangul.words(c.speak).forEach(function (w) {
             if (parts.indexOf(w) < 0 && others.indexOf(w) < 0) others.push(w);
           });
@@ -667,7 +714,7 @@
       details.open = !!app.openUnits[unit.id];
       details.addEventListener('toggle', function () { app.openUnits[unit.id] = details.open; });
       var summary = document.createElement('summary');
-      summary.textContent = 'Unit ' + unit.number + ' · ' + unit.title + ' (' + unit.cards.length + ')';
+      summary.textContent = (unit.optional ? 'Extra' : 'Unit ' + unit.number) + ' · ' + unit.title + ' (' + unit.cards.length + ')';
       details.appendChild(summary);
 
       unit.cards.forEach(function (card) {
@@ -740,7 +787,7 @@
       return sum + app.progress.cards[id].reviews;
     }, 0);
     var stats = [
-      ['Cards in Phase 1', app.cards.length],
+      ['Cards in your course', app.cards.filter(isActive).length],
       ['Cards started', seen],
       ['Due today (review)', dueReviewIds(now).length],
       ['New cards left today', newAllowance()],
@@ -814,6 +861,7 @@
 
   function renderAll() {
     renderHome();
+    renderExtras();
     renderPractice();
     renderReview();
     renderLessons();
@@ -826,7 +874,7 @@
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === id); });
     $$('.tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-view') === id); });
     window.scrollTo(0, 0);
-    if (id === 'view-home') renderHome();
+    if (id === 'view-home') { renderHome(); renderExtras(); }
     if (id === 'view-practice') renderPractice();
     if (id === 'view-review') renderReview();
     if (id === 'view-lessons') renderLessons();
@@ -917,12 +965,12 @@
       })
       .then(function (course) {
         app.units = course.units.map(function (u, i) {
-          return { id: u.id, number: i + 1, title: u.title, cards: [] };
+          return { id: u.id, number: i + 1, title: u.title, optional: !!u.optional, blurb: u.blurb, cards: [] };
         });
         app.units.forEach(function (unit, i) {
           course.units[i].cards.forEach(function (c) {
             var card = Object.assign({}, c, {
-              unitId: unit.id, unitNumber: unit.number, unitTitle: unit.title
+              unitId: unit.id, unitNumber: unit.number, unitTitle: unit.title, optional: unit.optional
             });
             card.speak = card.speak || card.korean;
             unit.cards.push(card);

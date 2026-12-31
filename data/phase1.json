@@ -41,7 +41,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㄱ plain: soft, between g and k, little air. ㅋ breathy: a clear puff of air. ㄲ tense: tight throat, no air. Spelled kk, but sounds closer to a tight “gga”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "가, 카, 까",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-05",
@@ -51,7 +51,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㄷ plain: soft, between d and t. ㅌ breathy: a puff of air. ㄸ tense: tight, no air. Spelled tt, but sounds closer to a tight “dda”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "다, 타, 따",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-06",
@@ -61,7 +61,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅂ plain: soft, between b and p. ㅍ breathy: a puff of air. ㅃ tense: tight lips, no air. Spelled pp, but sounds closer to a tight “bba”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "바, 파, 빠",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-07",
@@ -71,7 +71,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅈ plain: soft j. ㅊ breathy ch: a puff of air. ㅉ tense jj: tight, no air. Sounds like a tight “jja”, with none of the air in “cha”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "자, 차, 짜",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-08",
@@ -81,7 +81,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅓ: jaw open, lips relaxed and not rounded. ㅗ: lips small and round. Example: 어디 (eodi) = where.",
           "speak": "어, 오",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-09",
@@ -91,7 +91,7 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅜ: lips round and pushed forward. ㅡ: lips spread flat, tongue high and pulled back. Say ㅡ without rounding your lips.",
           "speak": "우, 으",
-          "drill": true
+          "noType": true
         },
         {
           "id": "u1-10",
@@ -101,7 +101,7 @@
           "level": "Sound drill. No speech level.",
           "note": "Minimal pair: only the vowel changes. ㅡ (geu) vs ㅜ (gu). Get the difference between 으 and 우 first.",
           "speak": "그, 구",
-          "drill": true
+          "noType": true
         }
       ]
     },
@@ -243,7 +243,7 @@
         {
           "id": "u3-04",
           "korean": "처음 뵙겠습니다",
-          "roman": "cheoeum boepgesseumnida",
+          "roman": "cheoeum boepgetseumnida",
           "english": "Nice to meet you (first time)",
           "level": "Very formal (합니다체). Say it at the start of a first meeting, especially with seniors or professionals.",
           "note": "",
@@ -412,6 +412,869 @@
           "speak": "여기 있어요"
         }
       ]
+    },
+    {
+      "id": "u5",
+      "title": "Food and the family table",
+      "cards": [
+        {
+          "id": "u5-01",
+          "korean": "잘 먹겠습니다",
+          "roman": "jal meokgetseumnida",
+          "english": "Thank you for the food (said before eating)",
+          "level": "Formal polite. Good with elders.",
+          "note": "Literally “I will eat well”. Say it to whoever cooked or is paying, before your first bite. Wait for the eldest person to start.",
+          "speak": "잘 먹겠습니다"
+        },
+        {
+          "id": "u5-02",
+          "korean": "잘 먹었습니다",
+          "roman": "jal meogeotseumnida",
+          "english": "Thank you for the meal (said after eating)",
+          "level": "Formal polite. Good with elders.",
+          "note": "Literally “I ate well”. The matching line for when you finish.",
+          "speak": "잘 먹었습니다"
+        },
+        {
+          "id": "u5-03",
+          "korean": "맛있어요",
+          "roman": "masisseoyo",
+          "english": "It's delicious",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "The most useful compliment you can give at a family table.",
+          "speak": "맛있어요"
+        },
+        {
+          "id": "u5-04",
+          "korean": "정말 맛있어요",
+          "roman": "jeongmal masisseoyo",
+          "english": "It's really delicious",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "정말 = really.",
+          "speak": "정말 맛있어요"
+        },
+        {
+          "id": "u5-05",
+          "korean": "더 주세요",
+          "roman": "deo juseyo",
+          "english": "More, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "더 = more. Asking for more is a compliment to the cook.",
+          "speak": "더 주세요"
+        },
+        {
+          "id": "u5-06",
+          "korean": "배불러요",
+          "roman": "baebulleoyo",
+          "english": "I'm full",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "You may be offered more anyway. A smile and 괜찮아요 helps.",
+          "speak": "배불러요"
+        },
+        {
+          "id": "u5-07",
+          "korean": "많이 먹었어요",
+          "roman": "mani meogeosseoyo",
+          "english": "I ate a lot",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "많이 = a lot. Goes well with 배불러요 when turning down more.",
+          "speak": "많이 먹었어요"
+        },
+        {
+          "id": "u5-08",
+          "korean": "이거 매워요?",
+          "roman": "igeo maewoyo?",
+          "english": "Is this spicy?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "매워요 on its own means “it's spicy”.",
+          "speak": "이거 매워요?"
+        },
+        {
+          "id": "u5-09",
+          "korean": "저는 고기를 안 먹어요",
+          "roman": "jeoneun gogireul an meogeoyo",
+          "english": "I don't eat meat",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "고기 = meat. Swap in another food for anything you don't eat. 안 goes right before the verb to mean “not”.",
+          "speak": "저는 고기를 안 먹어요"
+        },
+        {
+          "id": "u5-10",
+          "korean": "물 좀 주세요",
+          "roman": "mul jom juseyo",
+          "english": "Some water, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "물 = water. 좀 softens a request.",
+          "speak": "물 좀 주세요"
+        },
+        {
+          "id": "u5-11",
+          "korean": "여기요",
+          "roman": "yeogiyo",
+          "english": "Excuse me! (calling a server)",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Literally “here!”. Calling out like this is normal in Korean restaurants, not rude.",
+          "speak": "여기요"
+        },
+        {
+          "id": "u5-12",
+          "korean": "메뉴판 주세요",
+          "roman": "menyupan juseyo",
+          "english": "A menu, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "메뉴판 = the physical menu.",
+          "speak": "메뉴판 주세요"
+        },
+        {
+          "id": "u5-13",
+          "korean": "이거 두 개 주세요",
+          "roman": "igeo du gae juseyo",
+          "english": "Two of these, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "개 counts things: 한 개 (one), 두 개 (two), 세 개 (three).",
+          "speak": "이거 두 개 주세요"
+        },
+        {
+          "id": "u5-14",
+          "korean": "계산할게요",
+          "roman": "gyesanhalgeyo",
+          "english": "I'd like to pay",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "You usually pay at the counter by the door. There is no tipping.",
+          "speak": "계산할게요"
+        },
+        {
+          "id": "u5-15",
+          "korean": "포장해 주세요",
+          "roman": "pojanghae juseyo",
+          "english": "To go, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "포장 = wrapping, takeout.",
+          "speak": "포장해 주세요"
+        }
+      ]
+    },
+    {
+      "id": "xb",
+      "title": "Baduk",
+      "optional": true,
+      "blurb": "Invite an elder to a game, and follow what they say.",
+      "cards": [
+        {
+          "id": "xb-01",
+          "korean": "바둑",
+          "roman": "baduk",
+          "english": "baduk (the board game Go)",
+          "level": "A word on its own. No speech level.",
+          "note": "You play it with the verb 두다: 바둑을 두다.",
+          "speak": "바둑"
+        },
+        {
+          "id": "xb-02",
+          "korean": "바둑 둘 줄 아세요?",
+          "roman": "baduk dul jul aseyo?",
+          "english": "Do you know how to play baduk?",
+          "level": "Polite with honorific. Good with elders.",
+          "note": "A good question for older relatives.",
+          "speak": "바둑 둘 줄 아세요?"
+        },
+        {
+          "id": "xb-03",
+          "korean": "한 판 두실래요?",
+          "roman": "han pan dusillaeyo?",
+          "english": "Would you like to play a game?",
+          "level": "Polite with honorific. Good with elders.",
+          "note": "판 counts games. This works for baduk and janggi (Korean chess), which both use 두다.",
+          "speak": "한 판 두실래요?"
+        },
+        {
+          "id": "xb-04",
+          "korean": "흑",
+          "roman": "heuk",
+          "english": "black (stones)",
+          "level": "A word on its own. No speech level.",
+          "note": "Black plays first.",
+          "speak": "흑"
+        },
+        {
+          "id": "xb-05",
+          "korean": "백",
+          "roman": "baek",
+          "english": "white (stones)",
+          "level": "A word on its own. No speech level.",
+          "note": "White gets extra points for going second. Those points are called 덤 (deom).",
+          "speak": "백"
+        },
+        {
+          "id": "xb-06",
+          "korean": "돌",
+          "roman": "dol",
+          "english": "stone",
+          "level": "A word on its own. No speech level.",
+          "note": "Also the everyday word for a stone or rock.",
+          "speak": "돌"
+        },
+        {
+          "id": "xb-07",
+          "korean": "집",
+          "roman": "jip",
+          "english": "a point of territory",
+          "level": "A word on its own. No speech level.",
+          "note": "The everyday word for “house”. You count your territory in houses.",
+          "speak": "집"
+        },
+        {
+          "id": "xb-08",
+          "korean": "단수",
+          "roman": "dansu",
+          "english": "atari (one move from capture)",
+          "level": "A word on its own. No speech level.",
+          "note": "Known to many English-speaking players by the Japanese word, atari.",
+          "speak": "단수"
+        },
+        {
+          "id": "xb-09",
+          "korean": "패",
+          "roman": "pae",
+          "english": "ko (a repeating capture)",
+          "level": "A word on its own. No speech level.",
+          "note": "A ko fight is 패싸움 (paessaum).",
+          "speak": "패"
+        },
+        {
+          "id": "xb-10",
+          "korean": "축",
+          "roman": "chuk",
+          "english": "ladder",
+          "level": "A word on its own. No speech level.",
+          "note": "The zigzag chase that runs across the board.",
+          "speak": "축"
+        },
+        {
+          "id": "xb-11",
+          "korean": "사활",
+          "roman": "sahwal",
+          "english": "life and death (of a group)",
+          "level": "A word on its own. No speech level.",
+          "note": "Life-and-death puzzles are 사활 문제.",
+          "speak": "사활"
+        },
+        {
+          "id": "xb-12",
+          "korean": "접바둑",
+          "roman": "jeopbaduk",
+          "english": "a handicap game",
+          "level": "A word on its own. No speech level.",
+          "note": "The weaker player starts with stones already on the board.",
+          "speak": "접바둑"
+        },
+        {
+          "id": "xb-13",
+          "korean": "기력이 어떻게 되세요?",
+          "roman": "giryeogi eotteoke doeseyo?",
+          "english": "How strong a player are you?",
+          "level": "Polite with honorific. Good with elders.",
+          "note": "기력 = playing strength. Expect an answer in 급 (kyu) or 단 (dan).",
+          "speak": "기력이 어떻게 되세요?"
+        },
+        {
+          "id": "xb-14",
+          "korean": "한 수 배웠습니다",
+          "roman": "han su baewotseumnida",
+          "english": "I learned something from you (after a game)",
+          "level": "Formal polite. Good with elders.",
+          "note": "A gracious line after playing someone stronger. 수 = a move.",
+          "speak": "한 수 배웠습니다"
+        },
+        {
+          "id": "xb-15",
+          "korean": "졌습니다",
+          "roman": "jyeotseumnida",
+          "english": "I lost / I resign",
+          "level": "Formal polite. Good with elders.",
+          "note": "Said when you resign.",
+          "speak": "졌습니다"
+        },
+        {
+          "id": "xb-16",
+          "korean": "잘 뒀습니다",
+          "roman": "jal dwotseumnida",
+          "english": "Good game (said after playing)",
+          "level": "Formal polite. Good with elders.",
+          "note": "Both players can say it at the end.",
+          "speak": "잘 뒀습니다"
+        }
+      ]
+    },
+    {
+      "id": "xl",
+      "title": "Love and flirting",
+      "optional": true,
+      "blurb": "From coffee to confession.",
+      "cards": [
+        {
+          "id": "xl-01",
+          "korean": "보고 싶어요",
+          "roman": "bogo sipeoyo",
+          "english": "I miss you",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Literally “I want to see you”. Fine for family and friends too.",
+          "speak": "보고 싶어요"
+        },
+        {
+          "id": "xl-02",
+          "korean": "좋아해요",
+          "roman": "joahaeyo",
+          "english": "I like you",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "This is how most confessions start. Korean usually leaves out “I” and “you”.",
+          "speak": "좋아해요"
+        },
+        {
+          "id": "xl-03",
+          "korean": "사랑해요",
+          "roman": "saranghaeyo",
+          "english": "I love you",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Stronger than 좋아해요. Couples who drop the 요 say 사랑해.",
+          "speak": "사랑해요"
+        },
+        {
+          "id": "xl-04",
+          "korean": "오늘 예뻐요",
+          "roman": "oneul yeppeoyo",
+          "english": "You look pretty today",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "오늘 = today.",
+          "speak": "오늘 예뻐요"
+        },
+        {
+          "id": "xl-05",
+          "korean": "멋있어요",
+          "roman": "meosisseoyo",
+          "english": "You look great / That's cool",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Often said to men, but it works for anyone, and for things.",
+          "speak": "멋있어요"
+        },
+        {
+          "id": "xl-06",
+          "korean": "웃는 모습이 예뻐요",
+          "roman": "unneun moseubi yeppeoyo",
+          "english": "You have a pretty smile",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "웃는 모습 = the way you look when you smile.",
+          "speak": "웃는 모습이 예뻐요"
+        },
+        {
+          "id": "xl-07",
+          "korean": "커피 한잔할래요?",
+          "roman": "keopi hanjanhallaeyo?",
+          "english": "Want to get a coffee?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "A low-pressure way to ask someone out.",
+          "speak": "커피 한잔할래요?"
+        },
+        {
+          "id": "xl-08",
+          "korean": "같이 영화 볼래요?",
+          "roman": "gachi yeonghwa bollaeyo?",
+          "english": "Want to see a movie together?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "같이 = together. It is pronounced “gachi”.",
+          "speak": "같이 영화 볼래요?"
+        },
+        {
+          "id": "xl-09",
+          "korean": "번호 좀 알려 주세요",
+          "roman": "beonho jom allyeo juseyo",
+          "english": "Could I have your number?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "번호 = number. Many people will offer KakaoTalk instead.",
+          "speak": "번호 좀 알려 주세요"
+        },
+        {
+          "id": "xl-10",
+          "korean": "만나는 사람 있어요?",
+          "roman": "mannaneun saram isseoyo?",
+          "english": "Are you seeing anyone?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Relatives may well ask you this one.",
+          "speak": "만나는 사람 있어요?"
+        },
+        {
+          "id": "xl-11",
+          "korean": "우리 사귈래요?",
+          "roman": "uri sagwillaeyo?",
+          "english": "Will you go out with me?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "사귀다 = to be a couple. Couples often count their days from this moment.",
+          "speak": "우리 사귈래요?"
+        },
+        {
+          "id": "xl-12",
+          "korean": "썸",
+          "roman": "sseom",
+          "english": "the “talking stage” before dating",
+          "level": "Slang. A word on its own.",
+          "note": "From English “something”. 썸 타다 = to be in that stage.",
+          "speak": "썸"
+        },
+        {
+          "id": "xl-13",
+          "korean": "자기야",
+          "roman": "jagiya",
+          "english": "honey, babe",
+          "level": "Casual (반말). Only with close friends. Only with a partner.",
+          "note": "For a partner you're already with, not for flirting with someone new.",
+          "speak": "자기야"
+        },
+        {
+          "id": "xl-14",
+          "korean": "심쿵",
+          "roman": "simkung",
+          "english": "heart-flutter",
+          "level": "Slang. A word on its own.",
+          "note": "심장 (heart) + 쿵 (thud).",
+          "speak": "심쿵"
+        }
+      ]
+    },
+    {
+      "id": "xn",
+      "title": "Nights out: drinks and karaoke",
+      "optional": true,
+      "blurb": "Toasts, pouring manners and noraebang.",
+      "cards": [
+        {
+          "id": "xn-01",
+          "korean": "건배",
+          "roman": "geonbae",
+          "english": "Cheers!",
+          "level": "Said by everyone. No speech level.",
+          "note": "The classic toast.",
+          "speak": "건배"
+        },
+        {
+          "id": "xn-02",
+          "korean": "짠",
+          "roman": "jjan",
+          "english": "Clink! (cheers)",
+          "level": "Casual (반말). Only with close friends. Common at relaxed tables.",
+          "note": "The sound of glasses touching.",
+          "speak": "짠"
+        },
+        {
+          "id": "xn-03",
+          "korean": "원샷",
+          "roman": "wonsyat",
+          "english": "Bottoms up!",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "From English “one shot”. You don't have to.",
+          "speak": "원샷"
+        },
+        {
+          "id": "xn-04",
+          "korean": "한 잔 받으세요",
+          "roman": "han jan badeuseyo",
+          "english": "Let me pour you a drink",
+          "level": "Polite with honorific. Good with elders.",
+          "note": "Pour with two hands for elders, and don't fill your own glass.",
+          "speak": "한 잔 받으세요"
+        },
+        {
+          "id": "xn-05",
+          "korean": "조금만 주세요",
+          "roman": "jogeumman juseyo",
+          "english": "Just a little, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Works for food too. Hold your glass with two hands when an elder pours.",
+          "speak": "조금만 주세요"
+        },
+        {
+          "id": "xn-06",
+          "korean": "저는 술을 못 마셔요",
+          "roman": "jeoneun sureul mon masyeoyo",
+          "english": "I can't drink alcohol",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "A normal, polite way to decline. 못 before ㅁ is pronounced “mon”.",
+          "speak": "저는 술을 못 마셔요"
+        },
+        {
+          "id": "xn-07",
+          "korean": "소주 한 병 주세요",
+          "roman": "soju han byeong juseyo",
+          "english": "One bottle of soju, please",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "병 counts bottles, 잔 counts glasses.",
+          "speak": "소주 한 병 주세요"
+        },
+        {
+          "id": "xn-08",
+          "korean": "노래방 갈래요?",
+          "roman": "noraebang gallaeyo?",
+          "english": "Want to go to karaoke?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "노래 (song) + 방 (room): you get a private room.",
+          "speak": "노래방 갈래요?"
+        },
+        {
+          "id": "xn-09",
+          "korean": "한 곡 불러 주세요",
+          "roman": "han gok bulleo juseyo",
+          "english": "Please sing us a song",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "곡 counts songs. Expect to hear this yourself.",
+          "speak": "한 곡 불러 주세요"
+        },
+        {
+          "id": "xn-10",
+          "korean": "노래 잘하시네요",
+          "roman": "norae jalhasineyo",
+          "english": "You sing really well!",
+          "level": "Polite with honorific. Good with elders.",
+          "note": "Say it no matter how it sounded.",
+          "speak": "노래 잘하시네요"
+        },
+        {
+          "id": "xn-11",
+          "korean": "이차 갈까요?",
+          "roman": "icha galkkayo?",
+          "english": "Shall we go for round two?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "이차 = the second place of the night. Usually written 2차.",
+          "speak": "이차 갈까요?"
+        }
+      ]
+    },
+    {
+      "id": "xs",
+      "title": "Slang and texting",
+      "optional": true,
+      "blurb": "What friends actually send each other.",
+      "cards": [
+        {
+          "id": "xs-01",
+          "korean": "ㅋㅋㅋ",
+          "roman": "kkk",
+          "english": "hahaha (in texts)",
+          "level": "Texting only. Casual.",
+          "note": "More ㅋ means funnier. A single ㅋ can look cold.",
+          "speak": "크크크",
+          "noType": true
+        },
+        {
+          "id": "xs-02",
+          "korean": "ㅠㅠ",
+          "roman": "(crying eyes)",
+          "english": "sad / crying (in texts)",
+          "level": "Texting only. Casual.",
+          "note": "The letters look like eyes with tears. ㅜㅜ is the same. People don't normally say it aloud.",
+          "speak": "유유",
+          "noType": true
+        },
+        {
+          "id": "xs-03",
+          "korean": "대박",
+          "roman": "daebak",
+          "english": "Wow! / Awesome!",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "Literally “a jackpot”. Works for good news and for shocking news.",
+          "speak": "대박"
+        },
+        {
+          "id": "xs-04",
+          "korean": "헐",
+          "roman": "heol",
+          "english": "Whoa / No way",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "Mild surprise or disbelief. A safe swap for a curse word.",
+          "speak": "헐"
+        },
+        {
+          "id": "xs-05",
+          "korean": "진짜요?",
+          "roman": "jinjjayo?",
+          "english": "Really?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "The easiest way to keep a conversation going. With close friends: 진짜?",
+          "speak": "진짜요?"
+        },
+        {
+          "id": "xs-06",
+          "korean": "아이고",
+          "roman": "aigo",
+          "english": "Oh dear / Oof",
+          "level": "Said by everyone. No speech level.",
+          "note": "You will hear this from older relatives constantly.",
+          "speak": "아이고"
+        },
+        {
+          "id": "xs-07",
+          "korean": "화이팅",
+          "roman": "hwaiting",
+          "english": "You can do it! / Good luck!",
+          "level": "Said by everyone. Informal.",
+          "note": "From English “fighting”. Also spelled 파이팅.",
+          "speak": "화이팅"
+        },
+        {
+          "id": "xs-08",
+          "korean": "인정",
+          "roman": "injeong",
+          "english": "True. / Agreed.",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "Literally “acknowledged”.",
+          "speak": "인정"
+        },
+        {
+          "id": "xs-09",
+          "korean": "꿀잼",
+          "roman": "kkuljaem",
+          "english": "super fun",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "꿀 (honey) + 재미 (fun). The opposite is 노잼.",
+          "speak": "꿀잼"
+        },
+        {
+          "id": "xs-10",
+          "korean": "치맥",
+          "roman": "chimaek",
+          "english": "fried chicken and beer",
+          "level": "Slang. A word on its own.",
+          "note": "치킨 + 맥주. A national pastime.",
+          "speak": "치맥"
+        }
+      ]
+    },
+    {
+      "id": "xd",
+      "title": "K-drama lines",
+      "optional": true,
+      "blurb": "Dramatic, and surprisingly useful.",
+      "cards": [
+        {
+          "id": "xd-01",
+          "korean": "말도 안 돼요",
+          "roman": "maldo an dwaeyo",
+          "english": "No way! / That makes no sense",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "The big reveal line.",
+          "speak": "말도 안 돼요"
+        },
+        {
+          "id": "xd-02",
+          "korean": "가지 마",
+          "roman": "gaji ma",
+          "english": "Don't go",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "Best said in the rain. Polite version: 가지 마세요.",
+          "speak": "가지 마"
+        },
+        {
+          "id": "xd-03",
+          "korean": "왜 이래요?",
+          "roman": "wae iraeyo?",
+          "english": "What's gotten into you?",
+          "level": "Polite ending, but confrontational.",
+          "note": "For arguments on screen, not at the family table.",
+          "speak": "왜 이래요?"
+        },
+        {
+          "id": "xd-04",
+          "korean": "무슨 일이에요?",
+          "roman": "museun irieyo?",
+          "english": "What's going on?",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "Often pronounced “museun nirieyo”.",
+          "speak": "무슨 일이에요?"
+        },
+        {
+          "id": "xd-05",
+          "korean": "걱정하지 마세요",
+          "roman": "geokjeonghaji maseyo",
+          "english": "Don't worry",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "-지 마세요 = please don't.",
+          "speak": "걱정하지 마세요"
+        },
+        {
+          "id": "xd-06",
+          "korean": "어떡해",
+          "roman": "eotteokae",
+          "english": "Oh no, what do I do?",
+          "level": "Casual (반말). Only with close friends.",
+          "note": "Often said to yourself. Polite version: 어떡해요?",
+          "speak": "어떡해"
+        },
+        {
+          "id": "xd-07",
+          "korean": "미안해요",
+          "roman": "mianhaeyo",
+          "english": "I'm sorry",
+          "level": "Polite (해요체). Fine with the family. With elders, 죄송합니다 is safer.",
+          "note": "Softer and more personal than 죄송합니다.",
+          "speak": "미안해요",
+          "accept": [
+            "죄송합니다"
+          ]
+        },
+        {
+          "id": "xd-08",
+          "korean": "믿어 주세요",
+          "roman": "mideo juseyo",
+          "english": "Please believe me",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "믿다 = to believe, to trust.",
+          "speak": "믿어 주세요"
+        },
+        {
+          "id": "xd-09",
+          "korean": "약속해요",
+          "roman": "yaksokaeyo",
+          "english": "I promise",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "약속 = a promise, and also plans to meet someone.",
+          "speak": "약속해요"
+        },
+        {
+          "id": "xd-10",
+          "korean": "배고파 죽겠어요",
+          "roman": "baegopa jukgesseoyo",
+          "english": "I'm starving to death",
+          "level": "Polite (해요체). Fine with the family.",
+          "note": "-아/어 죽겠어요 = so much I could die. Dramatic but completely normal.",
+          "speak": "배고파 죽겠어요"
+        }
+      ]
+    },
+    {
+      "id": "xc",
+      "title": "Curse words",
+      "optional": true,
+      "blurb": "To recognize, not to use. Strong language.",
+      "cards": [
+        {
+          "id": "xc-01",
+          "korean": "바보",
+          "roman": "babo",
+          "english": "fool, dummy",
+          "level": "Recognize, don't use. Rudeness: mild.",
+          "note": "Playful between close friends or couples. Still not for elders.",
+          "speak": "바보",
+          "noType": true
+        },
+        {
+          "id": "xc-02",
+          "korean": "아이씨",
+          "roman": "aissi",
+          "english": "argh, damn",
+          "level": "Recognize, don't use. Rudeness: medium.",
+          "note": "Often slips out in frustration. Rude in front of elders.",
+          "speak": "아이씨",
+          "noType": true
+        },
+        {
+          "id": "xc-03",
+          "korean": "젠장",
+          "roman": "jenjang",
+          "english": "damn it",
+          "level": "Recognize, don't use. Rudeness: medium.",
+          "note": "You'll hear it more in shows and dubbed films than in real life.",
+          "speak": "젠장",
+          "noType": true
+        },
+        {
+          "id": "xc-04",
+          "korean": "미쳤어?",
+          "roman": "michyeosseo?",
+          "english": "Are you crazy?",
+          "level": "Recognize, don't use. Rudeness: medium.",
+          "note": "Joking between close friends, an insult to anyone else.",
+          "speak": "미쳤어?",
+          "noType": true
+        },
+        {
+          "id": "xc-05",
+          "korean": "멍청이",
+          "roman": "meongcheongi",
+          "english": "idiot",
+          "level": "Recognize, don't use. Rudeness: medium.",
+          "note": "Harsher than 바보.",
+          "speak": "멍청이",
+          "noType": true
+        },
+        {
+          "id": "xc-06",
+          "korean": "닥쳐",
+          "roman": "dakchyeo",
+          "english": "Shut up!",
+          "level": "Recognize, don't use. Rudeness: strong.",
+          "note": "Hostile.",
+          "speak": "닥쳐",
+          "noType": true
+        },
+        {
+          "id": "xc-07",
+          "korean": "꺼져",
+          "roman": "kkeojyeo",
+          "english": "Get lost! / Piss off!",
+          "level": "Recognize, don't use. Rudeness: strong.",
+          "note": "Hostile.",
+          "speak": "꺼져",
+          "noType": true
+        },
+        {
+          "id": "xc-08",
+          "korean": "존나",
+          "roman": "jonna",
+          "english": "f***ing (as in “very”)",
+          "level": "Recognize, don't use. Rudeness: very strong.",
+          "note": "Common among young people with each other, and vulgar everywhere else.",
+          "speak": "존나",
+          "noType": true
+        },
+        {
+          "id": "xc-09",
+          "korean": "지랄",
+          "roman": "jiral",
+          "english": "bullshit, acting crazy",
+          "level": "Recognize, don't use. Rudeness: very strong.",
+          "note": "Comes from an old word for a seizure, which makes it extra offensive.",
+          "speak": "지랄",
+          "noType": true
+        },
+        {
+          "id": "xc-10",
+          "korean": "씨발",
+          "roman": "ssibal",
+          "english": "f***",
+          "level": "Recognize, don't use. Rudeness: very strong.",
+          "note": "The one you'll hear most in films. The number 18 (십팔, sippal) sounds a bit like it, so people joke about that.",
+          "speak": "씨발",
+          "noType": true
+        },
+        {
+          "id": "xc-11",
+          "korean": "개새끼",
+          "roman": "gaesaekki",
+          "english": "son of a bitch",
+          "level": "Recognize, don't use. Rudeness: very strong.",
+          "note": "Literally “dog's young”. Can start a fight.",
+          "speak": "개새끼",
+          "noType": true
+        },
+        {
+          "id": "xc-12",
+          "korean": "병신",
+          "roman": "byeongsin",
+          "english": "a slur used like “moron”",
+          "level": "Recognize, don't use. Rudeness: very strong. A slur.",
+          "note": "A slur against disabled people.",
+          "speak": "병신",
+          "noType": true
+        }
+      ]
     }
   ],
   "goals": [
@@ -453,6 +1316,26 @@
         "u3-03",
         "u3-09",
         "u3-10"
+      ]
+    },
+    {
+      "title": "Eat with the family",
+      "cards": [
+        "u5-01",
+        "u5-02",
+        "u5-03",
+        "u5-04",
+        "u5-05",
+        "u5-06",
+        "u5-07",
+        "u5-08",
+        "u5-09",
+        "u5-10",
+        "u5-11",
+        "u5-12",
+        "u5-13",
+        "u5-14",
+        "u5-15"
       ]
     },
     {

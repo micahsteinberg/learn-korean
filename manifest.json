@@ -1,7 +1,7 @@
 {
-  "name": "Korean Phase 1",
-  "short_name": "Korean 1",
-  "description": "Offline Korean flashcards and lessons for Phase 1 of a beginner course.",
+  "name": "Korean",
+  "short_name": "Korean",
+  "description": "Offline Korean flashcards and lessons for a trip to Korea.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

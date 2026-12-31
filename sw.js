@@ -1,7 +1,7 @@
 /* Service worker: precaches the app shell, data, and bundled scripts on first visit.
  * Bump CACHE_NAME whenever any precached file changes, so devices pick up the new version.
  */
-var CACHE_NAME = 'korean-phase1-v3';
+var CACHE_NAME = 'korean-phase1-v4';
 
 var PRECACHE_URLS = [
   './',
