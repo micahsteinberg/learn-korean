@@ -14,10 +14,14 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     // Set the theme before anything is drawn, so there is no flash of another color.
+    // id: [name, header color, second swatch color, group in the picker]
     window.THEMES = {
-      celadon: ['Celadon', '#1f6f5c', '#f7f5ef'], hanji: ['Paper and ink', '#2e2b27', '#b3261e'],
-      dancheong: ['Temple paint', '#a3301c', '#12716b'], maple: ['Autumn maple', '#9a4510', '#e39a2d'],
-      night: ['Seoul night', '#4b57b8', '#f08bb4']
+      celadon: ['Celadon', '#1f6f5c', '#f7f5ef', 'Light'], hanji: ['Paper and ink', '#2e2b27', '#b3261e', 'Light'],
+      dancheong: ['Temple paint', '#a3301c', '#12716b', 'Light'], maple: ['Autumn maple', '#9a4510', '#e39a2d', 'Light'],
+      mist: ['Morning mist', '#2c5f52', '#c2cdc4', 'In between'], clay: ['Clay pot', '#7a4427', '#cdbfa9', 'In between'],
+      rain: ['Rainy day', '#28607f', '#3b4450', 'In between'], dusk: ['Dusk', '#76507f', '#453f50', 'In between'],
+      night: ['Seoul night', '#4b57b8', '#f08bb4', 'Dark'], hearth: ['Warm hearth', '#9c4a26', '#231c18', 'Dark'],
+      pine: ['Pine forest', '#2a7058', '#17211d', 'Dark'], plum: ['Plum blossom', '#8d4370', '#241b26', 'Dark']
     };
     window.setTheme = function (id) {
       if (!window.THEMES[id]) id = 'celadon';

@@ -742,10 +742,16 @@
   }
 
   function renderThemes() {
-    var box = $('#themes'), current = document.documentElement.getAttribute('data-theme');
+    var box = $('#themes'), current = document.documentElement.getAttribute('data-theme'), group = '';
     box.innerHTML = '';
     Object.keys(window.THEMES).forEach(function (id) {
       var t = window.THEMES[id];
+      if (t[3] !== group) {
+        group = t[3];
+        var heading = document.createElement('h3');
+        heading.textContent = group;
+        box.appendChild(heading);
+      }
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-pressed', String(id === current));
