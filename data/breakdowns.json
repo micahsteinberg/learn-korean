@@ -274,7 +274,7 @@
     ],
     "u2-09": [
       "안녕히 | in peace, safely | 안녕 + -히",
-      "계세요 | please stay | 계시다 + -아/어요 | 계시 + 어요 becomes 계세요."
+      "계세요 | please stay | 계시다 + -아/어요 | Special case: the respectful 시 + 어요 becomes 세요 in everyday Korean, not the expected 셔요. In 마시다, 시 is just part of the verb, so it does become 마셔요."
     ],
     "u3-01": [
       "저는 | as for me, I | 저 + 는",
@@ -299,7 +299,7 @@
     ],
     "u3-06": [
       "만나서 | because we met | 만나다 + -아/어서",
-      "반가워요 | I’m glad | 반갑다 + -아/어요 | ㅂ changes to 우 before a vowel: 반갑 becomes 반가우, then 반가워요."
+      "반가워요 | I’m glad | 반갑다 + -아/어요 | Irregular: ㅂ changes to 우 before a vowel: 반갑 becomes 반가우, then 반가워요."
     ],
     "u3-07": [
       "잘 | well, kindly",
@@ -312,7 +312,7 @@
     "u3-09": [
       "한국어 | Korean (language)",
       "조금 | a little",
-      "해요 | I speak, I do | 하다 + -아/어요 | With a language, 하다 means “speak”. 하다 always becomes 해요."
+      "해요 | I speak, I do | 하다 + -아/어요 | With a language, 하다 means “speak”. Irregular: 하 + 아 becomes 해."
     ],
     "u3-10": [
       "잘 | well",
@@ -320,12 +320,12 @@
     ],
     "u4-01": [
       "천천히 | slowly",
-      "말해 주세요 | please speak | 말하다 + -아/어 주세요"
+      "말해 주세요 | please speak | 말하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "u4-02": [
       "다시 | again",
       "한번 | once | 한 + 번{time}",
-      "말해 주세요 | please say it | 말하다 + -아/어 주세요"
+      "말해 주세요 | please say it | 말하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "u4-03": [
       "영어 | English (language)",
@@ -365,7 +365,7 @@
     ],
     "u5-08": [
       "이거 | this one | 이{this} + 거",
-      "매워요 | is it spicy? | 맵다 + -아/어요 | ㅂ changes to 우 before a vowel: 맵 becomes 매우, then 매워요."
+      "매워요 | is it spicy? | 맵다 + -아/어요 | Irregular: ㅂ changes to 우 before a vowel: 맵 becomes 매우, then 매워요."
     ],
     "u5-09": [
       "저는 | as for me, I | 저 + 는",
@@ -388,7 +388,7 @@
       "주세요 | please give me | 주다 + -(으)세요{ask}"
     ],
     "u5-15": [
-      "포장해 주세요 | please pack it up | 포장하다 + -아/어 주세요"
+      "포장해 주세요 | please pack it up | 포장하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "u6-17": [
       "저는 | as for me, I | 저 + 는",
@@ -509,17 +509,17 @@
     "u8-11": [
       "아직 | yet, still",
       "안 | not",
-      "했어요 | did | 하다 + -았/었어요 | 하다 always becomes 했어요 in the past."
+      "했어요 | did | 하다 + -았/었어요 | Irregular: 하 + 았 becomes 했."
     ],
     "u8-12": [
       "한국 | Korean, Korea",
       "음식 | food",
-      "좋아해요 | do you like it? | 좋아하다 + -아/어요"
+      "좋아해요 | do you like it? | 좋아하다 + -아/어요 | Irregular: 하 + 아 becomes 해."
     ],
     "u8-13": [
       "네 | yes",
       "정말 | really",
-      "좋아해요 | I like it | 좋아하다 + -아/어요"
+      "좋아해요 | I like it | 좋아하다 + -아/어요 | Irregular: 하 + 아 becomes 해."
     ],
     "u8-14": [
       "한국어 | Korean (language)",
@@ -528,7 +528,7 @@
     ],
     "u8-15": [
       "혼자 | alone, by myself",
-      "공부했어요 | I studied | 공부하다 + -았/었어요"
+      "공부했어요 | I studied | 공부하다 + -았/었어요 | Irregular: 하 + 았 becomes 했."
     ],
     "u8-16": [
       "언제까지 | until when | 언제 + 까지",
@@ -541,7 +541,7 @@
     ],
     "u9-02": [
       "저도 | me too, I also | 저 + 도{too}",
-      "좋아해요 | like it | 좋아하다 + -아/어요"
+      "좋아해요 | like it | 좋아하다 + -아/어요 | Irregular: 하 + 아 becomes 해."
     ],
     "u9-03": [
       "집에 | to home | 집 + 에{place}",
@@ -578,7 +578,7 @@
       "할 수 있어요 | I can do it | 하다 + -(으)ㄹ 수 있어요"
     ],
     "u9-12": [
-      "매운 | spicy | 맵다 + -(으)ㄴ | ㅂ changes to 우: 맵 becomes 매우, then 매운.",
+      "매운 | spicy | 맵다 + -(으)ㄴ | Irregular: ㅂ changes to 우: 맵 becomes 매우, then 매운.",
       "음식을 | food (object) | 음식 + 을",
       "못 | can’t",
       "먹어요 | eat | 먹다 + -아/어요"
@@ -602,7 +602,7 @@
       "없어요 | there isn’t, I don’t have | 없다 + -아/어요"
     ],
     "u10-01": [
-      "초대해 주셔서 | because you kindly invited me | 초대하다 + -아/어 주다 + -(으)시- + -아/어서 | 주 + 시 + 어서 becomes 주셔서.",
+      "초대해 주셔서 | because you kindly invited me | 초대하다 + -아/어 주다 + -(으)시- + -아/어서 | 주 + 시 + 어서 shortens to 주셔서. Irregular: 하 + 아 becomes 해.",
       "감사합니다 | I’m thankful | 감사하다 + -ㅂ니다"
     ],
     "u10-02": [
@@ -619,11 +619,11 @@
     ],
     "u10-06": [
       "편하게 | comfortably | 편하다 + -게",
-      "계세요 | please stay | 계시다 + -아/어요 | 계시 + 어요 becomes 계세요."
+      "계세요 | please stay | 계시다 + -아/어요 | Special case: the respectful 시 + 어요 becomes 세요 in everyday Korean, not the expected 셔요. In 마시다, 시 is just part of the verb, so it does become 마셔요."
     ],
     "u10-07": [
       "많이 | a lot | 많다 + -이{adv}",
-      "드세요 | please eat (respectful) | 드시다 + -아/어요 | 드시 + 어요 becomes 드세요."
+      "드세요 | please eat (respectful) | 드시다 + -아/어요 | Special case: the respectful 시 + 어요 becomes 세요 in everyday Korean, not the expected 셔요. In 마시다, 시 is just part of the verb, so it does become 마셔요."
     ],
     "u10-08": [
       "집이 | home, house (subject) | 집 + 이{subj}",
@@ -631,7 +631,7 @@
       "예뻐요 | is pretty | 예쁘다 + -아/어요 | ㅡ drops before a vowel: 예쁘 + 어요 becomes 예뻐요."
     ],
     "u10-10": [
-      "제가 | I (subject) | 저 + 가{subj} | 저 changes to 제 before 가.",
+      "제가 | I (subject) | 저 + 가{subj} | Irregular: 저 changes to 제 before 가.",
       "할게요 | I’ll do it | 하다 + -(으)ㄹ게요"
     ],
     "u10-11": [
@@ -645,7 +645,7 @@
     ],
     "u10-13": [
       "정말 | really",
-      "즐거웠어요 | it was enjoyable | 즐겁다 + -았/었어요 | ㅂ changes to 우 before a vowel: 즐겁 becomes 즐거우, then 즐거웠어요."
+      "즐거웠어요 | it was enjoyable | 즐겁다 + -았/었어요 | Irregular: ㅂ changes to 우 before a vowel: 즐겁 becomes 즐거우, then 즐거웠어요."
     ],
     "u10-14": [
       "이제 | now, at this point",
@@ -657,7 +657,7 @@
     ],
     "u10-16": [
       "안녕히 | in peace, well | 안녕 + -히",
-      "주무세요 | please sleep (respectful) | 주무시다 + -아/어요 | 주무시 + 어요 becomes 주무세요."
+      "주무세요 | please sleep (respectful) | 주무시다 + -아/어요 | Special case: the respectful 시 + 어요 becomes 세요 in everyday Korean, not the expected 셔요. In 마시다, 시 is just part of the verb, so it does become 마셔요."
     ],
     "u11-01": [
       "지하철역이 | subway station (subject) | 지하철 + 역 + 이{subj}",
@@ -690,7 +690,7 @@
     ],
     "u11-13": [
       "교통카드 | transit card | 교통 + 카드",
-      "충전해 주세요 | please top it up | 충전하다 + -아/어 주세요"
+      "충전해 주세요 | please top it up | 충전하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "u11-14": [
       "서울역까지 | as far as Seoul Station | 서울 + 역 + 까지",
@@ -708,7 +708,7 @@
     "xr-14": [
       "이해 | understanding",
       "못 | couldn’t",
-      "했어요 | did | 하다 + -았/었어요 | 이해하다 means “to understand”. 못 goes in the middle, right before 하다."
+      "했어요 | did | 하다 + -았/었어요 | 이해하다 means “to understand”. 못 goes in the middle, right before 하다. Irregular: 하 + 았 becomes 했."
     ],
     "xg-07": [
       "영업 | business",
@@ -794,7 +794,7 @@
     "xy-07": [
       "주말에 | on the weekend | 주말 + 에{time}",
       "뭐 | what",
-      "해요 | do you do? | 하다 + -아/어요 | This ending also covers plans: “what are you doing?”."
+      "해요 | do you do? | 하다 + -아/어요 | This ending also covers plans: “what are you doing?”. Irregular: 하 + 아 becomes 해."
     ],
     "xy-08": [
       "시간 | time",
@@ -843,10 +843,10 @@
     "xe-06": [
       "덜 | less",
       "달게 | sweet, sweetly | 달다 + -게",
-      "해 주세요 | please make it | 하다 + -아/어 주세요"
+      "해 주세요 | please make it | 하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "xe-07": [
-      "추천해 주세요 | please recommend | 추천하다 + -아/어 주세요"
+      "추천해 주세요 | please recommend | 추천하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "xe-08": [
       "자리 | seat, spot",
@@ -913,7 +913,7 @@
       "주세요 | please give me | 주다 + -(으)세요{ask}"
     ],
     "xm-13": [
-      "환불해 주세요 | please refund it | 환불하다 + -아/어 주세요"
+      "환불해 주세요 | please refund it | 환불하다 + -아/어 주세요 | Irregular: 하 + 아 becomes 해."
     ],
     "xh-02": [
       "머리가 | head (subject) | 머리 + 가{subj}",
@@ -1061,7 +1061,7 @@
       "배고파 죽겠어요 | I’m so hungry I could die | 배고프다 + -아/어 죽겠어요 | ㅡ drops before a vowel: 배고프 + 아 becomes 배고파."
     ],
     "xj-03": [
-      "즐거운 | enjoyable, happy | 즐겁다 + -(으)ㄴ | ㅂ changes to 우: 즐겁 becomes 즐거우, then 즐거운.",
+      "즐거운 | enjoyable, happy | 즐겁다 + -(으)ㄴ | Irregular: ㅂ changes to 우: 즐겁 becomes 즐거우, then 즐거운.",
       "추석 | Chuseok",
       "보내세요 | please spend it | 보내다{spend} + -(으)세요{ask}"
     ],
@@ -1073,7 +1073,7 @@
     ],
     "xj-05": [
       "생일 | birthday",
-      "축하해요 | congratulations | 축하하다 + -아/어요"
+      "축하해요 | congratulations | 축하하다 + -아/어요 | Irregular: 하 + 아 becomes 해."
     ],
     "xo-01": [
       "취미가 | hobby (subject) | 취미 + 가{subj}",
@@ -1081,7 +1081,7 @@
     ],
     "xo-02": [
       "음악 | music",
-      "좋아해요 | I like it | 좋아하다 + -아/어요"
+      "좋아해요 | I like it | 좋아하다 + -아/어요 | Irregular: 하 + 아 becomes 해."
     ],
     "xo-04": [
       "제 | my |  | A shorter form of 저의.",
@@ -1145,7 +1145,7 @@
     "xp-07": [
       "가는 | going | 가다 + -는",
       "말이 | words (subject) | 말 + 이{subj}",
-      "고와야 | only if they’re kind | 곱다 + -아/어야 | ㅂ changes before a vowel: 곱 + 아야 becomes 고와야.",
+      "고와야 | only if they’re kind | 곱다 + -아/어야 | Irregular: ㅂ changes to 오 in 곱다 (most verbs like this use 우), so 곱 + 아야 becomes 고와야.",
       "오는 | coming | 오다 + -는",
       "말이 | words (subject) | 말 + 이{subj}",
       "곱다 | are kind, lovely |  | The dictionary form, used here as a plain statement."
@@ -1160,7 +1160,7 @@
     ],
     "xz-05": [
       "단디 | properly, carefully |  | Busan word. Standard Korean says 똑바로 or 단단히.",
-      "해라 | do it (blunt) | 하다 + -아/어라"
+      "해라 | do it (blunt) | 하다 + -아/어라 | Irregular: 하 + 아 becomes 해."
     ],
     "xz-07": [
       "밥 | rice, a meal",
