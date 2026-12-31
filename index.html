@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f5c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Korean 1">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Korean Phase 1</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Korean <span class="sub">Phase 1</span></h1>
+    <span id="status-pill" class="pill">Starting…</span>
+  </header>
+
+  <div id="voice-note" class="notice" hidden></div>
+  <div id="app-error" class="notice error" hidden></div>
+
+  <main>
+    <!-- REVIEW -->
+    <section id="view-review" class="view active" aria-label="Review">
+      <div id="review-start" class="panel">
+        <p id="due-summary" class="summary">Loading…</p>
+        <button id="start-btn" class="primary big" type="button">Start review</button>
+        <p class="hint">Show the Korean, say it out loud, then reveal the answer and rate how well you knew it.</p>
+      </div>
+
+      <div id="review-session" class="panel" hidden>
+        <div class="session-top">
+          <span id="session-left" class="muted"></span>
+          <button id="exit-btn" class="link" type="button">End session</button>
+        </div>
+        <div class="card">
+          <p id="card-unit" class="unit-tag"></p>
+          <p id="card-korean" class="korean" lang="ko"></p>
+          <div class="row">
+            <button class="ghost speak" data-speak="front" data-rate="0.6" type="button">▶ Slow</button>
+            <button class="ghost speak" data-speak="front" data-rate="0.9" type="button">▶ Speak</button>
+          </div>
+          <div id="card-back" hidden>
+            <p id="card-roman" class="roman"></p>
+            <p id="card-english" class="english"></p>
+            <p id="card-note" class="note" hidden></p>
+            <p id="card-level" class="level"></p>
+          </div>
+        </div>
+        <button id="reveal-btn" class="primary big" type="button">Show answer</button>
+        <div id="rate-row" class="rate" hidden>
+          <button class="rate-btn again" data-rating="1" type="button"><span>Again</span><small></small></button>
+          <button class="rate-btn hard" data-rating="2" type="button"><span>Hard</span><small></small></button>
+          <button class="rate-btn good" data-rating="3" type="button"><span>Good</span><small></small></button>
+          <button class="rate-btn easy" data-rating="4" type="button"><span>Easy</span><small></small></button>
+        </div>
+      </div>
+
+      <div id="review-done" class="panel" hidden>
+        <p class="summary">Session complete.</p>
+        <p id="next-due" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="view-lessons" class="view" aria-label="Lessons">
+      <h2>Lessons</h2>
+      <p class="hint">Tap a card to see its meaning, romanization, and speech level. Tap ▶ to hear it.</p>
+      <div id="unit-list"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="view-progress" class="view" aria-label="Progress">
+      <h2>Progress</h2>
+      <div id="stats" class="stats"></div>
+      <div class="panel">
+        <p id="offline-state" class="muted">Offline status: checking…</p>
+        <p class="muted">Progress is stored only on this device, in this browser.</p>
+        <div class="row">
+          <button id="export-btn" class="primary" type="button">Export progress</button>
+          <button id="import-btn" class="ghost" type="button">Import progress</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p id="progress-msg" class="muted" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom" aria-label="Main">
+    <button class="tab active" data-view="view-review" type="button">Review</button>
+    <button class="tab" data-view="view-lessons" type="button">Lessons</button>
+    <button class="tab" data-view="view-progress" type="button">Progress</button>
+  </nav>
+
+  <!-- Bundled, no CDN: exposes window.FSRS (ts-fsrs, MIT license) -->
+  <script src="vendor/ts-fsrs.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
