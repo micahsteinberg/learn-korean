@@ -23,6 +23,9 @@
   --info-bg: #e3efff;
   --info-ink: #1d4f91;
   --bad-ink: #8a1d16;
+  --note-bg: #fff4cc;           /* notices */
+  --note-ink: #2b2000;
+  --note-line: #e8c85a;
 }
 
 /* Themes. The browser bar color for each is in index.html. */
@@ -34,6 +37,49 @@
   --bg: #11131b; --panel: #1b1e2a; --ink: #ecebf3; --muted: #aaacbf; --line: #353a50; --soft: #262a3a; --track: #2e3347;
   --brand: #4b57b8; --accent: #f08bb4; --brand-text: #b3bcff;
   --good-text: #8fdcc0; --ok-bg: #17382f; --bad-bg: #4a2023; --info-bg: #22345a; --info-ink: #bcd3ff; --bad-ink: #ffc0ba;
+}
+/* Dark, with a warmer or softer color */
+:root[data-theme="hearth"] {
+  --bg: #231c18; --panel: #2f2621; --ink: #f4eadd; --muted: #c4b3a1; --line: #4e4037; --soft: #3a2f28; --track: #4a3d34;
+  --brand: #9c4a26; --accent: #f0a45c; --brand-text: #f6b98a;
+}
+:root[data-theme="pine"] {
+  --bg: #17211d; --panel: #212e28; --ink: #e9f1ea; --muted: #a9bcb1; --line: #3a4d44; --soft: #2a3932; --track: #35473f;
+  --brand: #2a7058; --accent: #e3bf6b; --brand-text: #97dcbc;
+}
+:root[data-theme="plum"] {
+  --bg: #241b26; --panel: #312534; --ink: #f4eaf2; --muted: #c2afc2; --line: #503f54; --soft: #3d2f41; --track: #4b3a4f;
+  --brand: #8d4370; --accent: #f3a6c0; --brand-text: #f5b5d0;
+}
+/* In between: gray-toned, light text */
+:root[data-theme="rain"] {
+  --bg: #3b4450; --panel: #47515f; --ink: #f4f6f9; --muted: #ced6e0; --line: #66727f; --soft: #525d6c; --track: #5d6878;
+  --brand: #28607f; --accent: #9ad5ea; --brand-text: #b5e1f1;
+}
+:root[data-theme="dusk"] {
+  --bg: #453f50; --panel: #514a5e; --ink: #f8f4f9; --muted: #d6cddb; --line: #71687e; --soft: #5d556b; --track: #685f77;
+  --brand: #76507f; --accent: #f2bf94; --brand-text: #f6d0b0;
+}
+/* In between: dimmed paper, dark text */
+:root[data-theme="mist"] {
+  --bg: #c2cdc4; --panel: #d2dbd3; --ink: #1b2420; --muted: #414e47; --line: #a3b1a6; --soft: #c5d0c7; --track: #b1beb4;
+  --brand: #2c5f52; --brand-text: #1f5145;
+}
+:root[data-theme="clay"] {
+  --bg: #cdbfa9; --panel: #dccfbb; --ink: #2a2119; --muted: #53463a; --line: #b3a48c; --soft: #cfc1ab; --track: #bfb097;
+  --brand: #7a4427; --brand-text: #6e3a1f;
+}
+/* Shared by the groups above */
+:root:is([data-theme="night"], [data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="rain"], [data-theme="dusk"]) {
+  color-scheme: dark;
+  --note-bg: #4a3d1c; --note-ink: #fbeecb; --note-line: #7d6a35;
+}
+:root:is([data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="rain"], [data-theme="dusk"]) {
+  --good-text: #9be3c8; --ok-bg: #1b4236; --bad-bg: #57282a; --info-bg: #263c63; --info-ink: #c6daff; --bad-ink: #ffc9c4;
+}
+:root:is([data-theme="mist"], [data-theme="clay"]) {
+  --good-text: #14503f; --ok-bg: #b3d3c4; --bad-bg: #e6bcb5; --info-bg: #b9cbe2; --info-ink: #163f77; --bad-ink: #74150f;
+  --note-bg: #e6d59c; --note-line: #bfa652;
 }
 
 * { box-sizing: border-box; }
@@ -137,11 +183,11 @@ button.link {
   margin: 10px 14px 0;
   padding: 12px 14px;
   border-radius: var(--radius);
-  background: #fff4cc; color: #2b2000;
-  border: 1px solid #e8c85a;
+  background: var(--note-bg); color: var(--note-ink);
+  border: 1px solid var(--note-line);
   font-size: 0.95rem;
 }
-.notice.error { background: var(--bad-bg); border-color: #e09a95; }
+.notice.error { background: var(--bad-bg); color: var(--ink); border-color: #e09a95; }
 .notice[hidden] { display: none; }
 
 /* Inside the sticky header, so an update offered mid-review stays in view. */
@@ -301,6 +347,7 @@ details.unit > summary {
 
 /* Theme picker */
 .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.themes h3 { grid-column: 1 / -1; margin: 8px 0 0; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
 .themes button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; font-size: 0.95rem; }
 .themes button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -1px; }
 .swatch { flex: 0 0 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); }
