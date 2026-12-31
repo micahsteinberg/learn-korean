@@ -33,6 +33,10 @@
   <header class="top">
     <h1>Korean</h1>
     <span id="status-pill" class="pill">Starting…</span>
+    <div id="update-bar" class="update-bar" role="status" hidden>
+      <span>A new version is ready.</span>
+      <button id="update-btn" class="primary" type="button">Refresh</button>
+    </div>
   </header>
 
   <div id="voice-note" class="notice" hidden></div>
@@ -163,6 +167,10 @@
       <div class="panel">
         <p id="offline-state" class="muted">Offline status: checking…</p>
         <p id="audio-state" class="muted"></p>
+        <div class="row">
+          <button id="check-update" class="ghost" type="button">Check for updates</button>
+        </div>
+        <p id="version-line" class="muted" role="status"></p>
         <p class="muted">Progress is stored only on this device, in this browser.</p>
         <p class="muted">The Korean audio is an AI-generated voice (Supertonic 3), not a recording of a person.</p>
         <div class="row">
@@ -184,6 +192,7 @@
   </nav>
 
   <!-- Bundled, no CDN: exposes window.FSRS (ts-fsrs, MIT license) -->
+  <script src="update.js"></script>
   <script src="vendor/ts-fsrs.umd.js"></script>
   <script src="practice.js"></script>
   <script src="app.js"></script>

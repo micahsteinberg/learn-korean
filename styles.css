@@ -140,6 +140,17 @@ button.link {
 .notice.error { background: var(--bad-bg); border-color: #e09a95; }
 .notice[hidden] { display: none; }
 
+/* Inside the sticky header, so an update offered mid-review stays in view. */
+.top { flex-wrap: wrap; }
+.update-bar {
+  flex: 1 0 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 10px; padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); color: var(--ink); font-weight: 600;
+}
+.update-bar[hidden] { display: none; }
+
 /* Review session */
 .session-top {
   display: flex;
