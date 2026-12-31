@@ -13,7 +13,8 @@
           "english": "outside",
           "level": "Sound drill. No speech level.",
           "note": "The final ㄲ here sounds the same as final ㄱ: a k sound that stops in the throat. Do not release it: no puff of air after it.",
-          "speak": "밖"
+          "speak": "밖",
+          "understandOnly": true
         },
         {
           "id": "u1-02",
@@ -22,7 +23,8 @@
           "english": "soon",
           "level": "Sound drill. No speech level.",
           "note": "Batchim ㄷ at the end is a t sound. The tongue touches the ridge behind your top teeth and stops. No release. (ㅅ, ㅈ, ㅊ, ㅌ at the end sound the same.)",
-          "speak": "곧"
+          "speak": "곧",
+          "understandOnly": true
         },
         {
           "id": "u1-03",
@@ -31,7 +33,8 @@
           "english": "rice; a meal",
           "level": "Sound drill. No speech level.",
           "note": "Batchim ㅂ at the end is a p sound. Lips close and stop. No release.",
-          "speak": "밥"
+          "speak": "밥",
+          "understandOnly": true
         },
         {
           "id": "u1-04",
@@ -41,7 +44,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㄱ plain: soft, between g and k, little air. ㅋ breathy: a clear puff of air. ㄲ tense: tight throat, no air. Spelled kk, but sounds closer to a tight “gga”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "가, 카, 까",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-05",
@@ -51,7 +55,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㄷ plain: soft, between d and t. ㅌ breathy: a puff of air. ㄸ tense: tight, no air. Spelled tt, but sounds closer to a tight “dda”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "다, 타, 따",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-06",
@@ -61,7 +66,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅂ plain: soft, between b and p. ㅍ breathy: a puff of air. ㅃ tense: tight lips, no air. Spelled pp, but sounds closer to a tight “bba”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "바, 파, 빠",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-07",
@@ -71,7 +77,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅈ plain: soft j. ㅊ breathy ch: a puff of air. ㅉ tense jj: tight, no air. Sounds like a tight “jja”, with none of the air in “cha”. Pitch helps: the plain one starts lower, the other two higher.",
           "speak": "자, 차, 짜",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-08",
@@ -81,7 +88,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅓ: jaw open, lips relaxed and not rounded. ㅗ: lips small and round. Example: 어디 (eodi) = where.",
           "speak": "어, 오",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-09",
@@ -91,7 +99,8 @@
           "level": "Sound drill. No speech level.",
           "note": "ㅜ: lips round and pushed forward. ㅡ: lips spread flat, tongue high and pulled back. Say ㅡ without rounding your lips.",
           "speak": "우, 으",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "u1-10",
@@ -101,7 +110,8 @@
           "level": "Sound drill. No speech level.",
           "note": "Minimal pair: only the vowel changes. ㅡ (geu) vs ㅜ (gu). Get the difference between 으 and 우 first.",
           "speak": "그, 구",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         }
       ],
       "difficulty": 1,
@@ -839,7 +849,8 @@
           "english": "How old are you? (respectful)",
           "level": "Polite with honorific. Good with elders.",
           "note": "People ask early on, to know how to speak to each other.",
-          "speak": "나이가 어떻게 되세요?"
+          "speak": "나이가 어떻게 되세요?",
+          "understandOnly": true
         },
         {
           "id": "u7-12",
@@ -894,7 +905,8 @@
           "roman": "eodieseo wasseoyo?",
           "english": "Where are you from?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "어디에서 왔어요?"
+          "speak": "어디에서 왔어요?",
+          "understandOnly": true
         },
         {
           "id": "u8-02",
@@ -911,7 +923,8 @@
           "roman": "hanguk cheoeumieyo?",
           "english": "Is this your first time in Korea?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "한국 처음이에요?"
+          "speak": "한국 처음이에요?",
+          "understandOnly": true
         },
         {
           "id": "u8-04",
@@ -928,7 +941,8 @@
           "english": "How do you like Korea?",
           "level": "Polite (해요체). Fine with the family.",
           "note": "어때요? = how is it?",
-          "speak": "한국 어때요?"
+          "speak": "한국 어때요?",
+          "understandOnly": true
         },
         {
           "id": "u8-06",
@@ -936,7 +950,8 @@
           "roman": "museun il haseyo?",
           "english": "What do you do for work?",
           "level": "Polite with honorific. Good with elders.",
-          "speak": "무슨 일 하세요?"
+          "speak": "무슨 일 하세요?",
+          "understandOnly": true
         },
         {
           "id": "u8-07",
@@ -953,7 +968,8 @@
           "roman": "eodie sarayo?",
           "english": "Where do you live?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "어디에 살아요?"
+          "speak": "어디에 살아요?",
+          "understandOnly": true
         },
         {
           "id": "u8-09",
@@ -971,7 +987,8 @@
           "english": "Are you married?",
           "level": "Polite (해요체). Fine with the family.",
           "note": "A normal question in Korea, not a rude one.",
-          "speak": "결혼했어요?"
+          "speak": "결혼했어요?",
+          "understandOnly": true
         },
         {
           "id": "u8-11",
@@ -987,7 +1004,8 @@
           "roman": "hanguk eumsik joahaeyo?",
           "english": "Do you like Korean food?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "한국 음식 좋아해요?"
+          "speak": "한국 음식 좋아해요?",
+          "understandOnly": true
         },
         {
           "id": "u8-13",
@@ -1003,7 +1021,8 @@
           "roman": "hangugeo eodiseo baewosseoyo?",
           "english": "Where did you learn Korean?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "한국어 어디서 배웠어요?"
+          "speak": "한국어 어디서 배웠어요?",
+          "understandOnly": true
         },
         {
           "id": "u8-15",
@@ -1020,7 +1039,8 @@
           "roman": "eonjekkaji isseoyo?",
           "english": "Until when are you here?",
           "level": "Polite (해요체). Fine with the family.",
-          "speak": "언제까지 있어요?"
+          "speak": "언제까지 있어요?",
+          "understandOnly": true
         }
       ]
     },
@@ -1235,7 +1255,8 @@
           "english": "Please sit down.",
           "level": "Polite with honorific. Good with elders.",
           "note": "You'll hear this one.",
-          "speak": "앉으세요"
+          "speak": "앉으세요",
+          "understandOnly": true
         },
         {
           "id": "u10-06",
@@ -1244,7 +1265,8 @@
           "english": "Make yourself comfortable.",
           "level": "Polite with honorific. Good with elders.",
           "note": "You'll hear this one.",
-          "speak": "편하게 계세요"
+          "speak": "편하게 계세요",
+          "understandOnly": true
         },
         {
           "id": "u10-07",
@@ -1253,7 +1275,8 @@
           "english": "Please eat a lot.",
           "level": "Polite with honorific. Good with elders.",
           "note": "What the host says. 드세요 is the respectful form of “eat”.",
-          "speak": "많이 드세요"
+          "speak": "많이 드세요",
+          "understandOnly": true
         },
         {
           "id": "u10-08",
@@ -1997,7 +2020,8 @@
           "roman": "ipgu",
           "english": "entrance",
           "level": "A word on its own. No speech level.",
-          "speak": "입구"
+          "speak": "입구",
+          "understandOnly": true
         },
         {
           "id": "xg-02",
@@ -2005,7 +2029,8 @@
           "roman": "chulgu",
           "english": "exit",
           "level": "A word on its own. No speech level.",
-          "speak": "출구"
+          "speak": "출구",
+          "understandOnly": true
         },
         {
           "id": "xg-03",
@@ -2014,7 +2039,8 @@
           "english": "push",
           "level": "Polite with honorific. Good with elders.",
           "note": "On doors.",
-          "speak": "미세요"
+          "speak": "미세요",
+          "understandOnly": true
         },
         {
           "id": "xg-04",
@@ -2023,7 +2049,8 @@
           "english": "pull",
           "level": "Polite with honorific. Good with elders.",
           "note": "On doors.",
-          "speak": "당기세요"
+          "speak": "당기세요",
+          "understandOnly": true
         },
         {
           "id": "xg-05",
@@ -2031,7 +2058,8 @@
           "roman": "namja",
           "english": "man, men",
           "level": "A word on its own. No speech level.",
-          "speak": "남자"
+          "speak": "남자",
+          "understandOnly": true
         },
         {
           "id": "xg-06",
@@ -2039,7 +2067,8 @@
           "roman": "yeoja",
           "english": "woman, women",
           "level": "A word on its own. No speech level.",
-          "speak": "여자"
+          "speak": "여자",
+          "understandOnly": true
         },
         {
           "id": "xg-07",
@@ -2047,7 +2076,8 @@
           "roman": "yeongeop jung",
           "english": "open for business",
           "level": "A word on its own. No speech level.",
-          "speak": "영업 중"
+          "speak": "영업 중",
+          "understandOnly": true
         },
         {
           "id": "xg-08",
@@ -2055,7 +2085,8 @@
           "roman": "hyumu",
           "english": "closed today",
           "level": "A word on its own. No speech level.",
-          "speak": "휴무"
+          "speak": "휴무",
+          "understandOnly": true
         },
         {
           "id": "xg-09",
@@ -2063,7 +2094,8 @@
           "roman": "geumyeon",
           "english": "no smoking",
           "level": "A word on its own. No speech level.",
-          "speak": "금연"
+          "speak": "금연",
+          "understandOnly": true
         },
         {
           "id": "xg-10",
@@ -2071,7 +2103,8 @@
           "roman": "juui",
           "english": "caution",
           "level": "A word on its own. No speech level.",
-          "speak": "주의"
+          "speak": "주의",
+          "understandOnly": true
         },
         {
           "id": "xg-11",
@@ -2079,7 +2112,8 @@
           "roman": "muryo",
           "english": "free of charge",
           "level": "A word on its own. No speech level.",
-          "speak": "무료"
+          "speak": "무료",
+          "understandOnly": true
         },
         {
           "id": "xg-12",
@@ -2087,7 +2121,8 @@
           "roman": "harin",
           "english": "discount",
           "level": "A word on its own. No speech level.",
-          "speak": "할인"
+          "speak": "할인",
+          "understandOnly": true
         },
         {
           "id": "xg-13",
@@ -2095,7 +2130,8 @@
           "roman": "maejin",
           "english": "sold out",
           "level": "A word on its own. No speech level.",
-          "speak": "매진"
+          "speak": "매진",
+          "understandOnly": true
         },
         {
           "id": "xg-14",
@@ -2103,7 +2139,8 @@
           "roman": "bisanggu",
           "english": "emergency exit",
           "level": "A word on its own. No speech level.",
-          "speak": "비상구"
+          "speak": "비상구",
+          "understandOnly": true
         },
         {
           "id": "xg-15",
@@ -2112,7 +2149,8 @@
           "english": "self-service",
           "level": "A word on its own. No speech level.",
           "note": "On water and side dishes: get it yourself.",
-          "speak": "셀프"
+          "speak": "셀프",
+          "understandOnly": true
         }
       ],
       "optional": true
@@ -3185,7 +3223,8 @@
           "level": "Texting only. Casual.",
           "note": "More ㅋ means funnier. A single ㅋ can look cold.",
           "speak": "크크크",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xs-02",
@@ -3195,7 +3234,8 @@
           "level": "Texting only. Casual.",
           "note": "The letters look like eyes with tears. ㅜㅜ is the same. People don't normally say it aloud.",
           "speak": "유유",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xs-03",
@@ -3287,7 +3327,8 @@
           "level": "Recognize, don't use. Rudeness: mild.",
           "note": "Playful between close friends or couples. Still not for elders.",
           "speak": "바보",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-02",
@@ -3297,7 +3338,8 @@
           "level": "Recognize, don't use. Rudeness: medium.",
           "note": "Often slips out in frustration. Rude in front of elders.",
           "speak": "아이씨",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-03",
@@ -3307,7 +3349,8 @@
           "level": "Recognize, don't use. Rudeness: medium.",
           "note": "You'll hear it more in shows and dubbed films than in real life.",
           "speak": "젠장",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-04",
@@ -3317,7 +3360,8 @@
           "level": "Recognize, don't use. Rudeness: medium.",
           "note": "Joking between close friends, an insult to anyone else.",
           "speak": "미쳤어?",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-05",
@@ -3327,7 +3371,8 @@
           "level": "Recognize, don't use. Rudeness: medium.",
           "note": "Harsher than 바보.",
           "speak": "멍청이",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-06",
@@ -3337,7 +3382,8 @@
           "level": "Recognize, don't use. Rudeness: strong.",
           "note": "Hostile.",
           "speak": "닥쳐",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-07",
@@ -3347,7 +3393,8 @@
           "level": "Recognize, don't use. Rudeness: strong.",
           "note": "Hostile.",
           "speak": "꺼져",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-08",
@@ -3357,7 +3404,8 @@
           "level": "Recognize, don't use. Rudeness: very strong.",
           "note": "Common among young people with each other, and vulgar everywhere else.",
           "speak": "존나",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-09",
@@ -3367,7 +3415,8 @@
           "level": "Recognize, don't use. Rudeness: very strong.",
           "note": "Comes from an old word for a seizure, which makes it extra offensive.",
           "speak": "지랄",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-10",
@@ -3377,7 +3426,8 @@
           "level": "Recognize, don't use. Rudeness: very strong.",
           "note": "The one you'll hear most in films. The number 18 (십팔, sippal) sounds a bit like it, so people joke about that.",
           "speak": "씨발",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-11",
@@ -3387,7 +3437,8 @@
           "level": "Recognize, don't use. Rudeness: very strong.",
           "note": "Literally “dog's young”. Can start a fight.",
           "speak": "개새끼",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xc-12",
@@ -3397,7 +3448,8 @@
           "level": "Recognize, don't use. Rudeness: very strong. A slur.",
           "note": "A slur against disabled people.",
           "speak": "병신",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         }
       ],
       "difficulty": 1,
@@ -3679,7 +3731,8 @@
           "english": "What's gotten into you?",
           "level": "Polite ending, but confrontational.",
           "note": "For arguments on screen, not at the family table.",
-          "speak": "왜 이래요?"
+          "speak": "왜 이래요?",
+          "understandOnly": true
         },
         {
           "id": "xd-04",
@@ -4140,7 +4193,8 @@
           "english": "Starting is half the job.",
           "level": "A saying. Quoted as is.",
           "note": "A good one for learning Korean.",
-          "speak": "시작이 반이다"
+          "speak": "시작이 반이다",
+          "understandOnly": true
         },
         {
           "id": "xp-02",
@@ -4148,7 +4202,8 @@
           "roman": "tikkeul moa taesan",
           "english": "Dust gathered becomes a mountain. (small things add up)",
           "level": "A saying. Quoted as is.",
-          "speak": "티끌 모아 태산"
+          "speak": "티끌 모아 태산",
+          "understandOnly": true
         },
         {
           "id": "xp-03",
@@ -4156,7 +4211,8 @@
           "roman": "gosaeng kkeute nagi onda",
           "english": "After hardship comes joy.",
           "level": "A saying. Quoted as is.",
-          "speak": "고생 끝에 낙이 온다"
+          "speak": "고생 끝에 낙이 온다",
+          "understandOnly": true
         },
         {
           "id": "xp-04",
@@ -4164,7 +4220,8 @@
           "roman": "wonsungido namueseo tteoreojinda",
           "english": "Even monkeys fall from trees. (everyone makes mistakes)",
           "level": "A saying. Quoted as is.",
-          "speak": "원숭이도 나무에서 떨어진다"
+          "speak": "원숭이도 나무에서 떨어진다",
+          "understandOnly": true
         },
         {
           "id": "xp-05",
@@ -4172,7 +4229,8 @@
           "roman": "horangido je mal hamyeon onda",
           "english": "Even a tiger comes when you talk about it. (speak of the devil)",
           "level": "A saying. Quoted as is.",
-          "speak": "호랑이도 제 말 하면 온다"
+          "speak": "호랑이도 제 말 하면 온다",
+          "understandOnly": true
         },
         {
           "id": "xp-06",
@@ -4181,7 +4239,8 @@
           "english": "Even Mount Geumgang is better after a meal. (food first)",
           "level": "A saying. Quoted as is.",
           "note": "Perfect just before dinner.",
-          "speak": "금강산도 식후경"
+          "speak": "금강산도 식후경",
+          "understandOnly": true
         },
         {
           "id": "xp-07",
@@ -4189,7 +4248,8 @@
           "roman": "ganeun mari gowaya oneun mari gopda",
           "english": "Kind words out bring kind words back.",
           "level": "A saying. Quoted as is.",
-          "speak": "가는 말이 고와야 오는 말이 곱다"
+          "speak": "가는 말이 고와야 오는 말이 곱다",
+          "understandOnly": true
         },
         {
           "id": "xp-08",
@@ -4197,7 +4257,8 @@
           "roman": "nanmareun saega deutgo bammareun jwiga deunneunda",
           "english": "Birds hear words by day, mice by night. (walls have ears)",
           "level": "A saying. Quoted as is.",
-          "speak": "낮말은 새가 듣고 밤말은 쥐가 듣는다"
+          "speak": "낮말은 새가 듣고 밤말은 쥐가 듣는다",
+          "understandOnly": true
         }
       ],
       "optional": true
@@ -4217,7 +4278,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 뭐라고 하는 거야?",
           "speak": "뭐라카노",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-02",
@@ -4227,7 +4289,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 그래? People say it just to show they're listening.",
           "speak": "맞나",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-03",
@@ -4237,7 +4300,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 아니다.",
           "speak": "아이다",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-04",
@@ -4247,7 +4311,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 아주, 정말.",
           "speak": "억수로",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-05",
@@ -4257,7 +4322,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 똑바로 해라.",
           "speak": "단디 해라",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-06",
@@ -4267,7 +4333,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 그만해라. Famous from the film Friend (친구).",
           "speak": "고마해라",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-07",
@@ -4277,7 +4344,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 밥 먹었니? It's a way of asking how you are.",
           "speak": "밥 뭇나?",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         },
         {
           "id": "xz-08",
@@ -4287,7 +4355,8 @@
           "level": "Busan dialect, casual. Recognize it; don't use it with elders.",
           "note": "Standard: 걔가 걔니? A famous joke: four identical syllables, one sentence.",
           "speak": "가가 가가?",
-          "noType": true
+          "noType": true,
+          "understandOnly": true
         }
       ],
       "optional": true
