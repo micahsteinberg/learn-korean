@@ -77,12 +77,15 @@
     <section id="view-practice" class="view" aria-label="Practice">
       <div id="practice-start" class="panel">
         <p class="summary">Practice</p>
+        <label class="pick">Practice from <select id="practice-from"></select></label>
         <p id="practice-info" class="muted"></p>
         <div class="stack">
           <button class="primary big" data-practice="mixed" type="button">Mixed</button>
           <button class="ghost big" data-practice="type" type="button">Type it</button>
           <button class="ghost big" data-practice="build" type="button">Arrange the words</button>
         </div>
+        <p id="no-build" class="hint" hidden>These are all single words, so there is nothing to arrange.</p>
+        <p class="hint">Practice never changes your review schedule.</p>
       </div>
       <div id="practice-session" class="panel" hidden>
         <div class="session-top">
@@ -91,6 +94,7 @@
         </div>
         <p id="practice-task" class="muted"></p>
         <p id="practice-prompt" class="prompt"></p>
+        <div id="practice-intro" class="intro" hidden></div>
         <div id="type-area">
           <input id="type-input" type="text" lang="ko" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Korean">
           <label class="check"><input id="kbd-toggle" type="checkbox"> Use the app’s Korean keyboard</label>
@@ -108,7 +112,11 @@
       </div>
       <div id="practice-done" class="panel" hidden>
         <p id="practice-score" class="summary"></p>
-        <button id="practice-again" class="primary big" type="button">Practice again</button>
+        <p id="practice-learned" class="muted" hidden></p>
+        <div class="stack">
+          <button id="practice-again" class="primary big" type="button">Another round</button>
+          <button id="practice-change" class="ghost big" type="button">Choose what to practice</button>
+        </div>
       </div>
     </section>
 
@@ -118,6 +126,11 @@
         <p id="due-summary" class="summary">Loading…</p>
         <button id="start-btn" class="primary big" type="button">Start review</button>
         <p class="hint">Show the Korean, say it out loud, then reveal the answer and rate how well you knew it.</p>
+      </div>
+
+      <div id="review-pick" class="panel">
+        <label class="pick">Or study one section <select id="review-section"></select></label>
+        <button id="study-section" class="ghost big" type="button" disabled>Study this section</button>
       </div>
 
       <div id="review-session" class="panel" hidden>
@@ -145,6 +158,10 @@
           <button class="rate-btn hard" data-rating="2" type="button"><span>Hard</span><small></small></button>
           <button class="rate-btn good" data-rating="3" type="button"><span>Good</span><small></small></button>
           <button class="rate-btn easy" data-rating="4" type="button"><span>Easy</span><small></small></button>
+        </div>
+        <div class="add-row">
+          <button id="add-cards" class="ghost" type="button"></button>
+          <p id="add-note" class="muted" role="status"></p>
         </div>
       </div>
 

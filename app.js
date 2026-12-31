@@ -6,6 +6,7 @@
 
   var STORAGE_KEY = 'korean-phase1-progress-v1';
   var NEW_PER_DAY = 10;
+  var ADD_CARDS = 5; // new cards added to a round per tap; few, because each one brings later reviews
   var RATING_NAMES = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -17,9 +18,10 @@
     cards: [],        // flattened course cards, in lesson order
     byId: {},         // id -> card
     progress: null,   // { version, cards: { id: { card, reviews, lastRating, lastReview } }, daily: { date, newCount } }
-    session: null,    // { queue: [ids], revealed: bool }
+    session: null,    // { queue: [ids], revealed: bool, unit: section it came from or null, added: last number added }
     goals: [],        // { title, cards: [ids] }
-    practice: null,   // { mode, queue, total, right, answered, picked, tiles }
+    practice: null,   // { mode, queue, total, right, fresh, met, intro, answered, picked, tiles }
+    practiceFrom: 'new', // what Practice draws on: 'new' (started words plus new ones), 'mine', or a unit id
     openUnits: { u1: true }, // unit id -> true while expanded in Lessons
     librarySort: 'use', // or 'difficulty'
     openCardId: null  // lesson detail currently open
@@ -269,8 +271,9 @@
   // Today's new cards: the core course, with up to 3 from extras mixed in while core cards remain.
   function newIds() { return pickNew(newAllowance()); }
 
-  function pickNew(room) {
-    var ids = unseenIds();
+  // keep(id), if given, narrows which unseen cards may be picked.
+  function pickNew(room, keep) {
+    var ids = unseenIds().filter(function (id) { return !keep || keep(id); });
     var extra = ids.filter(function (id) { return app.byId[id].optional; });
     var core = ids.filter(function (id) { return !app.byId[id].optional; });
     var fromExtra = extra.slice(0, Math.max(Math.min(3, room), room - core.length));
@@ -311,8 +314,24 @@
     return queue.length ? queue : seen.slice(0, NEW_PER_DAY);
   }
 
-  function startSession(ids) {
-    app.session = ids.length ? { queue: ids, revealed: false, total: ids.length } : null;
+  function startSession(ids, unit) {
+    app.session = ids.length ? { queue: ids, revealed: false, unit: unit || null, added: 0 } : null;
+    renderReview();
+  }
+
+  // New cards that could join the round in progress: from its own section first, then the rest of the course.
+  function addableIds() {
+    var sess = app.session;
+    function waiting(id) { return sess.queue.indexOf(id) < 0; }
+    var own = !sess.unit ? [] : sess.unit.cards.map(function (c) { return c.id; })
+      .filter(function (id) { return !app.progress.cards[id] && waiting(id); }).slice(0, ADD_CARDS);
+    return own.concat(pickNew(ADD_CARDS - own.length, function (id) { return waiting(id) && own.indexOf(id) < 0; }));
+  }
+
+  function addCards() {
+    var ids = addableIds();
+    app.session.queue = app.session.queue.concat(ids);
+    app.session.added = ids.length;
     renderReview();
   }
 
@@ -327,7 +346,7 @@
       saveProgress();
       preloadClips();
     }
-    startSession(unitIds(unit));
+    startSession(unitIds(unit), unit);
     showView('view-review');
   }
 
@@ -357,6 +376,7 @@
     sess.queue.shift();
     if (rating === 1) sess.queue.push(id); // "Again" comes back later in this session
     sess.revealed = false;
+    sess.added = 0;
     saveProgress();
     renderReview();
     renderStats();
@@ -371,6 +391,7 @@
     var start = $('#review-start');
     var sessionBox = $('#review-session');
     var doneBox = $('#review-done');
+    $('#review-pick').hidden = !!(app.session && app.session.queue.length);
 
     if (app.session && app.session.queue.length > 0) {
       start.hidden = true;
@@ -386,6 +407,11 @@
     setText('#due-summary',
       'Due today: ' + dueCount + ' review' + (dueCount === 1 ? '' : 's') + ', ' +
       newCount + ' new (up to ' + NEW_PER_DAY + ' new a day).');
+    fillSections($('#review-section'), 'Choose a section', function (unit) {
+      var fresh = unit.cards.filter(function (c) { return !app.progress.cards[c.id]; }).length;
+      return fresh ? fresh + ' new' : 'all started';
+    });
+    $('#study-section').disabled = !$('#review-section').value;
     $('#start-btn').textContent = dueCount + newCount === 0 ? moreLabel() : 'Start review';
 
     var studying = Object.keys(app.progress.cards).filter(function (id) { return isActive(app.byId[id]); });
@@ -399,6 +425,27 @@
       doneBox.hidden = true;
     }
   }
+
+  // Fill a section menu, keeping its choice. describe(unit) returns the count text, or '' if it can't be used here.
+  function fillSections(select, firstLabel, describe) {
+    var chosen = select.value;
+    select.innerHTML = '';
+    if (firstLabel) select.appendChild(new Option(firstLabel, ''));
+    ['Main course', 'Extras'].forEach(function (label, i) {
+      var group = document.createElement('optgroup');
+      group.label = label;
+      app.units.filter(function (u) { return u.optional === !!i; }).forEach(function (u) {
+        var text = describe(u);
+        var option = new Option(u.title + ' (' + (text || 'no typing, see Lessons') + ')', u.id);
+        option.disabled = !text;
+        group.appendChild(option);
+      });
+      select.appendChild(group);
+    });
+    select.value = chosen;
+  }
+
+  function unitById(id) { return app.units.filter(function (u) { return u.id === id; })[0]; }
 
   function renderCard(now) {
     var sess = app.session;
@@ -420,6 +467,10 @@
     $('#card-back').hidden = !sess.revealed;
     $('#reveal-btn').hidden = sess.revealed;
     $('#rate-row').hidden = !sess.revealed;
+    var more = addableIds().length;
+    $('#add-cards').hidden = !more;
+    setText('#add-cards', '+ Add ' + more + ' new card' + (more === 1 ? '' : 's'));
+    setText('#add-note', sess.added ? 'Added ' + sess.added + ' to the end of this round.' : '');
 
     if (sess.revealed) {
       var record = previewFor(id, now);
@@ -477,7 +528,7 @@
     var now = new Date();
     var due = dueReviewIds(now).length, fresh = newIds().length;
     var btn = $('#home-review');
-    btn.textContent = app.session ? 'Continue review' :
+    btn.textContent = app.session ? 'Continue review (' + app.session.queue.length + ' left)' :
       due + fresh === 0 ? moreLabel() : 'Start today’s ' + (due + fresh) + ' card' + (due + fresh === 1 ? '' : 's');
 
     var studied = 0;
@@ -548,25 +599,70 @@
   /* ---------- practice: typing and arranging ---------- */
 
   var PRACTICE_LENGTH = 8;
+  var MIN_FRESH = 3, MAX_FRESH = 5; // new words per practice round
   var KEY_ROWS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'];
   var SHIFTED = { 'ㅂ': 'ㅃ', 'ㅈ': 'ㅉ', 'ㄷ': 'ㄸ', 'ㄱ': 'ㄲ', 'ㅅ': 'ㅆ', 'ㅐ': 'ㅒ', 'ㅔ': 'ㅖ' };
   var shift = false;
 
+  // Words met before, in Review or in Practice.
+  function isMet(id) { return !!(app.progress.cards[id] || app.progress.produced[id]); }
+
+  // The words the chosen source offers: known ones, and new ones in course order.
   function practicePool(mode) {
-    var pool = app.cards.filter(function (c) {
-      return !c.noType && (mode !== 'build' || Hangul.words(c.speak).length > 1);
-    });
-    var seen = pool.filter(function (c) { return app.progress.cards[c.id] && isActive(c); });
-    return { cards: seen, all: pool };
+    var from = app.practiceFrom, unit = unitById(from);
+    function fits(c) { return !c.noType && (mode !== 'build' || Hangul.words(c.speak).length > 1); }
+    var cards = (unit ? unit.cards : app.cards.filter(isActive)).filter(fits);
+    return {
+      known: cards.filter(function (c) { return isMet(c.id); }),
+      fresh: unit ? cards.filter(function (c) { return !isMet(c.id); }) : from === 'mine' ? [] :
+        pickNew(MAX_FRESH, function (id) { return fits(app.byId[id]) && !isMet(id); }).map(function (id) { return app.byId[id]; })
+    };
+  }
+
+  // A full round if possible: always some new words, more of them while few are known.
+  function practiceRound(mode) {
+    var pool = practicePool(mode);
+    var fresh = pool.fresh.slice(0, Math.min(MAX_FRESH, Math.max(MIN_FRESH, PRACTICE_LENGTH - pool.known.length)));
+    // Least-produced first, so practice moves the goals forward.
+    var known = Hangul.shuffle(pool.known)
+      .sort(function (a, b) { return (app.progress.produced[a.id] || 0) - (app.progress.produced[b.id] || 0); })
+      .slice(0, PRACTICE_LENGTH - fresh.length);
+    return { known: known, fresh: fresh };
   }
 
   function startPractice(mode) {
-    var cards = Hangul.shuffle(practicePool(mode).cards);
-    // Least-produced first, so practice moves the goals forward.
-    cards.sort(function (a, b) { return (app.progress.produced[a.id] || 0) - (app.progress.produced[b.id] || 0); });
-    cards = cards.slice(0, PRACTICE_LENGTH);
+    var round = practiceRound(mode);
+    var cards = Hangul.shuffle(round.known.concat(round.fresh));
     if (!cards.length) return;
-    app.practice = { mode: mode, total: cards.length, right: 0, queue: Hangul.shuffle(cards) };
+    var fresh = {};
+    round.fresh.forEach(function (c) { fresh[c.id] = true; });
+    app.practice = { mode: mode, total: cards.length, right: 0, queue: cards, fresh: fresh, met: {} };
+    cards.forEach(function (c) { loadClip(clipName(c, false)).catch(function () { /* retried on tap */ }); });
+    nextQuestion();
+  }
+
+  // A new word is shown first, then tested after a couple of others.
+  function showIntro(card) {
+    setText('#practice-task', 'New: listen, then say it out loud');
+    var box = $('#practice-intro');
+    box.innerHTML = '';
+    var kr = line('kr', card.speak);
+    kr.lang = 'ko';
+    box.appendChild(kr);
+    box.appendChild(line('roman', card.roman.indexOf('___') < 0 ? card.roman : 'Pattern: ' + card.korean));
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.appendChild(speakButton(card, true, '▶ Slow'));
+    row.appendChild(speakButton(card, false, '▶ Speak'));
+    box.appendChild(row);
+    if (card.note) box.appendChild(line('note', card.note));
+    box.appendChild(line('level', card.level));
+  }
+
+  function finishIntro() {
+    var p = app.practice, card = p.queue.shift();
+    p.met[card.id] = true;
+    p.queue.splice(2, 0, card);
     nextQuestion();
   }
 
@@ -575,10 +671,11 @@
     var card = p.queue[0];
     p.answered = false;
     p.kind = null;
-    if (card) {
+    p.intro = !!card && !!p.fresh[card.id] && !p.met[card.id];
+    if (card && !p.intro) {
       var parts = Hangul.words(card.speak);
       p.kind = p.mode === 'type' || parts.length < 2 ? 'type' :
-        p.mode === 'build' || Math.random() < 0.5 ? 'build' : 'type';
+        p.mode === 'build' || p.fresh[card.id] || Math.random() < 0.5 ? 'build' : 'type'; // new phrases start easier
       p.picked = [];
       if (p.kind === 'build') {
         var others = [];
@@ -595,7 +692,33 @@
     }
     renderPractice();
     window.scrollTo(0, 0);
+    if (p.intro) playCard(card, false);
     if (p.kind === 'type' && !app.progress.appKeyboard) $('#type-input').focus();
+  }
+
+  function renderPracticeStart() {
+    var select = $('#practice-from');
+    fillSections(select, '', function (unit) {
+      var words = unit.cards.filter(function (c) { return !c.noType; });
+      var fresh = words.filter(function (c) { return !isMet(c.id); }).length;
+      return words.length ? words.length + (fresh ? ', ' + fresh + ' new' : ', none new') : '';
+    });
+    var mine = app.cards.filter(function (c) { return !c.noType && isActive(c) && isMet(c.id); }).length;
+    var only = new Option('Only my words (' + mine + ')', 'mine');
+    only.disabled = !mine;
+    select.insertBefore(only, select.firstChild);
+    select.insertBefore(new Option('My words, plus new ones', 'new'), only);
+    if (app.practiceFrom === 'mine' && !mine) app.practiceFrom = 'new';
+    select.value = app.practiceFrom;
+
+    var round = practiceRound('mixed'), fresh = round.fresh.length, known = round.known.length;
+    setText('#practice-info', 'Next round: ' + [known ? known + ' you’ve met' : '', fresh ? fresh + ' new' : ''].filter(Boolean).join(' and ') + '.' +
+      (fresh ? ' You’ll see each new one before you’re asked for it.' : ''));
+    $$('[data-practice]').forEach(function (b) {
+      var r = practiceRound(b.getAttribute('data-practice'));
+      b.disabled = !(r.known.length + r.fresh.length);
+    });
+    $('#no-build').hidden = !$('[data-practice="build"]').disabled;
   }
 
   function renderPractice() {
@@ -605,23 +728,29 @@
     $('#practice-session').hidden = !card;
     $('#practice-done').hidden = !p || !!card;
     if (!p) {
-      var pool = practicePool('mixed');
-      setText('#practice-info', pool.cards.length ?
-        'Produce the Korean yourself, using the ' + pool.cards.length + ' phrases you’ve started. It won’t change your review schedule.' :
-        'Do your first review to unlock practice. It uses only phrases you’ve already seen.');
-      $$('[data-practice]').forEach(function (b) {
-        b.disabled = !practicePool(b.getAttribute('data-practice')).cards.length;
-      });
+      renderPracticeStart();
       return;
     }
     if (!card) {
       setText('#practice-score', p.right + ' of ' + p.total + ' right the first time.');
+      var learned = Object.keys(p.met).length;
+      $('#practice-learned').hidden = !learned;
+      setText('#practice-learned', 'You met ' + learned + ' new word' + (learned === 1 ? '' : 's') +
+        '. Practice doesn’t add reviews. ' + (Object.keys(p.met).every(function (id) { return isActive(app.byId[id]); }) ?
+        'They’ll still come up as new cards in Review.' : 'To review them too, pick their section in Review.'));
       return;
     }
     var typing = p.kind === 'type';
     setText('#practice-left', p.queue.length + ' left');
-    setText('#practice-task', typing ? 'Type this in Korean' : 'Tap the words in order');
+    $('#practice-intro').hidden = !p.intro;
     setText('#practice-prompt', card.practice || card.english);
+    if (p.intro) {
+      showIntro(card);
+      ['#type-area', '#build-area', '#practice-skip', '#practice-result'].forEach(function (sel) { $(sel).hidden = true; });
+      setText('#practice-check', 'Got it');
+      return;
+    }
+    setText('#practice-task', typing ? 'Type this in Korean' : 'Tap the words in order');
     $('#type-area').hidden = !typing;
     $('#build-area').hidden = typing;
     $('#practice-skip').hidden = p.answered;
@@ -699,6 +828,7 @@
 
   function checkAnswer(giveUp) {
     var p = app.practice, card = p.queue[0];
+    if (p.intro) { finishIntro(); return; }
     if (p.answered) {
       p.queue.shift();
       if (!p.lastOk) p.queue.push(card);
@@ -1067,6 +1197,14 @@
 
     bindPractice();
     $('#start-btn').addEventListener('click', startToday);
+    $('#add-cards').addEventListener('click', addCards);
+    $('#review-section').addEventListener('change', function () { $('#study-section').disabled = !this.value; });
+    $('#study-section').addEventListener('click', function () {
+      var unit = unitById($('#review-section').value);
+      if (unit) startUnit(unit);
+    });
+    $('#practice-from').addEventListener('change', function () { app.practiceFrom = this.value; renderPractice(); });
+    $('#practice-change').addEventListener('click', function () { app.practice = null; renderPractice(); });
     $('#exit-btn').addEventListener('click', function () { app.session = null; renderReview(); });
     $('#reveal-btn').addEventListener('click', function () {
       if (app.session) { app.session.revealed = true; renderCard(new Date()); }
