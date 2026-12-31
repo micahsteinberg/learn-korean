@@ -51,6 +51,10 @@
   --bg: #241b26; --panel: #312534; --ink: #f4eaf2; --muted: #c2afc2; --line: #503f54; --soft: #3d2f41; --track: #4b3a4f;
   --brand: #8d4370; --accent: #f3a6c0; --brand-text: #f5b5d0;
 }
+:root[data-theme="ink"] {
+  --bg: #242c39; --panel: #303a49; --ink: #f7f4ee; --muted: #c3cbd6; --line: #4d596b; --soft: #3b4657; --track: #465265;
+  --brand: #a3341f; --accent: #7fd6c6; --brand-text: #f8c3b0;
+}
 /* In between: gray-toned, light text */
 :root[data-theme="rain"] {
   --bg: #3b4450; --panel: #47515f; --ink: #f4f6f9; --muted: #ced6e0; --line: #66727f; --soft: #525d6c; --track: #5d6878;
@@ -70,11 +74,11 @@
   --brand: #7a4427; --brand-text: #6e3a1f;
 }
 /* Shared by the groups above */
-:root:is([data-theme="night"], [data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="rain"], [data-theme="dusk"]) {
+:root:is([data-theme="night"], [data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="ink"], [data-theme="rain"], [data-theme="dusk"]) {
   color-scheme: dark;
   --note-bg: #4a3d1c; --note-ink: #fbeecb; --note-line: #7d6a35;
 }
-:root:is([data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="rain"], [data-theme="dusk"]) {
+:root:is([data-theme="hearth"], [data-theme="pine"], [data-theme="plum"], [data-theme="ink"], [data-theme="rain"], [data-theme="dusk"]) {
   --good-text: #9be3c8; --ok-bg: #1b4236; --bad-bg: #57282a; --info-bg: #263c63; --info-ink: #c6daff; --bad-ink: #ffc9c4;
 }
 :root:is([data-theme="mist"], [data-theme="clay"]) {
