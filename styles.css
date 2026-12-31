@@ -359,6 +359,15 @@ details.unit > summary {
 /* Practice */
 #practice-session[hidden], #type-area[hidden], #build-area[hidden], .result[hidden] { display: none; }
 .stack { display: grid; gap: 8px; }
+.pick { display: grid; gap: 6px; font-weight: 600; margin-bottom: 10px; }
+.pick select { width: 100%; font: inherit; font-weight: 400; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-overflow: ellipsis; }
+#review-pick[hidden], .intro[hidden] { display: none; }
+.intro { border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px dashed var(--line); }
+.intro p { margin: 4px 0; }
+.intro .kr { font-size: 1.8rem; font-weight: 700; word-break: keep-all; }
+.intro .roman { font-size: 1.1rem; }
+.add-row { margin-top: 18px; text-align: center; }
+.add-row p { margin: 6px 0 0; min-height: 1.5em; }
 .prompt { font-size: 1.35rem; font-weight: 600; margin: 4px 0 12px; }
 #type-input { width: 100%; font: inherit; font-size: 1.5rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
 .check { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 0.95rem; }
