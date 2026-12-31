@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node check-version.js"
+    "test": "node check-version.js && node check-breakdowns.js"
   },
   "keywords": [],
   "author": "",

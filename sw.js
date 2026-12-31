@@ -2,7 +2,7 @@
  * Whenever any precached file changes, bump the number in CACHE_NAME here and VERSION in update.js,
  * so devices pick up the new version. `npm test` checks that they match.
  */
-var CACHE_NAME = 'korean-phase1-v14';
+var CACHE_NAME = 'korean-phase1-v15';
 
 var PRECACHE_URLS = [
   './',
@@ -13,6 +13,7 @@ var PRECACHE_URLS = [
   './practice.js',
   './manifest.json',
   './data/phase1.json',
+  './data/breakdowns.json',
   './vendor/ts-fsrs.umd.js',
   './icons/icon-192.png',
   './icons/icon-512.png',

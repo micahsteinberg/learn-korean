@@ -241,6 +241,11 @@ button.link {
   gap: 8px;
   margin-top: 10px;
 }
+/* A long breakdown must not push the ratings off the screen. */
+.rate {
+  position: sticky; bottom: calc(61px + env(safe-area-inset-bottom)); z-index: 3;
+  background: var(--panel); padding: 8px 0;
+}
 .rate[hidden] { display: none; }
 .rate-btn {
   display: flex;
@@ -257,6 +262,38 @@ button.link {
 .rate-btn.hard { background: var(--hard); border-color: var(--hard); }
 .rate-btn.good { background: var(--good); border-color: var(--good); }
 .rate-btn.easy { background: var(--easy); border-color: var(--easy); }
+
+/* Part-by-part breakdowns: tappable Korean, its popup, and the full list */
+.tip-host { position: relative; }
+.word {
+  cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent;
+  text-decoration: underline dotted 2px var(--accent); text-underline-offset: 0.22em;
+}
+.word.on { background: var(--brand); color: var(--brand-ink); text-decoration-color: transparent; }
+.word:focus-visible { outline: 3px solid #5aa9ff; outline-offset: 2px; }
+.tip {
+  position: absolute; left: 8px; right: 8px; z-index: 4;
+  padding: 12px 14px; text-align: left; font-size: 1rem; font-weight: 400; line-height: 1.4;
+  background: var(--panel); color: var(--ink);
+  border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  scroll-margin: 90px 0 calc(150px + env(safe-area-inset-bottom)); /* clear of the header, rating buttons and tabs */
+}
+.tip p { margin: 0; }
+.tip-head { font-weight: 600; }
+.tip-kr { font-size: 1.3rem; font-weight: 700; margin-right: 6px; }
+.tip .tip-piece { display: flex; gap: 8px; margin-top: 6px; }
+.tip-form { flex: none; font-weight: 700; color: var(--brand-text); }
+.tip .tip-note { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.parts { text-align: left; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.parts p { margin: 0; }
+.parts .parts-title { color: var(--muted); font-size: 0.85rem; }
+.parts .part { margin-top: 6px; }
+.part-kr { font-weight: 700; margin-right: 4px; }
+.part-how { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.part-form { font-weight: 600; color: var(--ink); }
+.fold summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.fold .parts { border-top: 0; margin: 0; padding: 0 0 6px; }
+.fold .parts-title { display: none; }
 
 /* Lessons */
 details.unit {
@@ -297,6 +334,8 @@ details.unit > summary {
 }
 .lesson-kr { grid-area: kr; font-size: 1.25rem; font-weight: 600; }
 .lesson-en { grid-area: en; color: var(--muted); font-size: 0.95rem; }
+div.lesson-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.lesson-en { border: none; background: none; min-height: 0; padding: 0; text-align: left; }
 .badge {
   grid-area: badge;
   align-self: center;

@@ -1,0 +1,1174 @@
+{
+  "pieces": {
+    "안녕": "peace, well-being",
+    "-히": "makes it “in a … way”",
+    "-이{adv}": "makes it “in a … way”",
+    "-게": "makes it “in a … way”",
+    "-(으)세요{ask}": "polite “please do”",
+    "-(으)세요{hon}": "polite and respectful ending, for someone you look up to",
+    "-(이)세요": "respectful “is”",
+    "-(으)시-": "shows respect for the person doing it",
+    "-아/어요": "everyday polite ending",
+    "-에요": "polite ending used with 아니다",
+    "-았/었어요": "polite past: “did”",
+    "-았/었-": "past",
+    "-겠-": "“will”, intention",
+    "-습니다": "formal polite ending",
+    "-ㅂ니다": "formal polite ending",
+    "-아/어서": "“because”, “so”",
+    "-아/어 주세요": "“please do … for me”",
+    "-아/어 주다": "do it as a favor",
+    "-아/어 보다": "try doing",
+    "-아/어 봤어요": "“have tried doing”",
+    "-고 싶어요": "“want to”",
+    "-고 있어요": "“doing it right now”",
+    "-(으)ㄹ 거예요": "“will”, a future plan",
+    "-(으)ㄹ게요": "“I’ll …”, an offer or promise",
+    "-(으)ㄹ까요": "“shall we?”",
+    "-(으)ㄹ래요": "“do you want to?”",
+    "-(으)ㄹ 수 있어요": "“can”",
+    "-(으)ㄹ 것 같아요": "“I think … will”",
+    "-(으)ㄹ 줄 알다": "know how to",
+    "-아/어야 해요": "“have to”",
+    "-아/어도 돼요": "“may I?”, “it’s OK to”",
+    "-는 거예요": "explains the situation: “it’s that …”",
+    "-지만": "“but”",
+    "-네요": "shows you just noticed: “oh, wow”",
+    "-지 마세요": "“please don’t”",
+    "-지 마": "casual “don’t”",
+    "-자": "casual “let’s”",
+    "-아/어 죽겠어요": "“so much I could die”",
+    "-(으)ㄴ": "turns it into a describing word before a noun",
+    "-는": "“that is doing”, before a noun",
+    "-(으)면": "“if”, “when”",
+    "-아/어야": "“only if”",
+    "-아/어": "“and so”, joins two actions",
+    "-고": "“and”",
+    "-ㄴ/는다": "plain written ending, common in sayings",
+    "-아/어라": "blunt command, used by elders or close friends",
+    "-나": "casual question ending in Busan speech",
+    "예요": "am, is, are (after a vowel)",
+    "이에요": "am, is, are (after a consonant)",
+    "야": "casual “is” (after a vowel)",
+    "이야": "casual “is” (after a consonant)",
+    "이다": "plain “is”",
+    "요": "makes a short phrase polite",
+    "는": "topic marker, “as for” (after a vowel)",
+    "은": "topic marker, “as for” (after a consonant)",
+    "가{subj}": "subject marker (after a vowel)",
+    "이{subj}": "subject marker (after a consonant)",
+    "를": "object marker (after a vowel)",
+    "을": "object marker (after a consonant)",
+    "에{place}": "to, at or in a place",
+    "에{time}": "at, on (a time)",
+    "에{catch}": "marks the illness you catch",
+    "에서{from}": "from",
+    "에서{at}": "at, in (where something happens)",
+    "로{to}": "to, toward",
+    "로{pick}": "marks your choice",
+    "까지": "until, as far as",
+    "하고": "with, and",
+    "도{too}": "too, also",
+    "도{even}": "even",
+    "만{only}": "only",
+    "이{this}": "this",
+    "이{two}": "two",
+    "거": "thing, one",
+    "저": "I, me (humble)",
+    "한": "one (하나 before a counter)",
+    "두": "two (둘 before a counter)",
+    "세": "three (셋 before a counter)",
+    "개": "counter for things",
+    "번{time}": "counter for times",
+    "번{no}": "number",
+    "장": "counter for flat things",
+    "잔": "counter for glasses and cups",
+    "병": "counter for bottles",
+    "곡": "counter for songs",
+    "판{game}": "counter for games",
+    "판{board}": "board",
+    "수{move}": "a move in a board game",
+    "살": "counter for years of age",
+    "시": "o’clock",
+    "원": "won (money)",
+    "반": "half",
+    "차": "round, turn",
+    "분{person}": "person (respectful)",
+    "월": "moon",
+    "화": "fire",
+    "수{day}": "water",
+    "목": "wood, tree",
+    "금": "metal, gold",
+    "토": "earth",
+    "일{sun}": "sun",
+    "요일": "day of the week",
+    "일{matter}": "matter, something that happens",
+    "가{busan}": "that person (Busan for 걔)",
+    "가{q}": "Busan “is it?” ending",
+    "가다": "to go",
+    "오다": "to come",
+    "계시다": "to be, to stay (respectful form of 있다)",
+    "뵙다": "to meet, to see (humble)",
+    "만나다": "to meet",
+    "반갑다": "to be glad to see someone",
+    "부탁": "a favor, a request",
+    "드리다": "to give (humble)",
+    "하다": "to do",
+    "지내다": "to spend one’s days, to get along",
+    "말하다": "to speak, to say",
+    "주다": "to give",
+    "있다": "to be there, to have",
+    "없다": "to not be there, to not have",
+    "먹다": "to eat",
+    "맛": "taste",
+    "많다": "to be many, to be a lot",
+    "맵다": "to be spicy",
+    "포장하다": "to pack, to wrap",
+    "되다": "to become, to work out, to be OK",
+    "다니다": "to go regularly, to attend",
+    "어떻다": "to be how",
+    "살다": "to live",
+    "좋아하다": "to like",
+    "좋다": "to be good",
+    "배우다": "to learn",
+    "공부하다": "to study",
+    "마시다": "to drink",
+    "비싸다": "to be expensive",
+    "초대하다": "to invite",
+    "감사하다": "to be thankful",
+    "아니다": "to not be",
+    "벗다": "to take off (clothes, shoes)",
+    "편하다": "to be comfortable",
+    "드시다": "to eat, to drink (respectful)",
+    "예쁘다": "to be pretty",
+    "쓰다": "to use",
+    "찍다": "to take (a photo)",
+    "즐겁다": "to be enjoyable",
+    "주무시다": "to sleep (respectful)",
+    "내리다": "to get off, to let off",
+    "충전하다": "to charge, to top up",
+    "걸리다{take}": "to take (time)",
+    "걸리다{catch}": "to catch (an illness)",
+    "잃다": "to lose",
+    "잃어버리다": "to lose something completely",
+    "그렇다": "to be so",
+    "불다": "to blow",
+    "받다": "to receive",
+    "부르다": "to sing, to call",
+    "잘하다": "to do well, to be good at",
+    "늦다": "to be late",
+    "보다": "to see, to look, to watch",
+    "따뜻하다": "to be warm",
+    "빼다": "to take out",
+    "달다": "to be sweet",
+    "추천하다": "to recommend",
+    "데우다": "to heat up",
+    "다르다": "to be different",
+    "크다": "to be big",
+    "작다": "to be small",
+    "입다": "to wear, to put on",
+    "깎다": "to cut, to lower a price",
+    "환불하다": "to refund",
+    "아프다": "to hurt, to be sick",
+    "나다": "to come out, to come up",
+    "보내다": "to send",
+    "보내다{spend}": "to spend (time)",
+    "들리다": "to be heard",
+    "놀다": "to play",
+    "만지다": "to touch",
+    "웃다": "to smile, to laugh",
+    "한잔하다": "to have a drink together",
+    "알리다": "to let someone know",
+    "사귀다": "to be a couple, to date",
+    "이러다": "to act like this",
+    "걱정하다": "to worry",
+    "믿다": "to believe, to trust",
+    "배고프다": "to be hungry",
+    "축하하다": "to congratulate",
+    "두다": "to play (a board game)",
+    "모으다": "to gather",
+    "떨어지다": "to fall",
+    "곱다": "to be lovely, to be kind",
+    "듣다": "to hear, to listen",
+    "묵다": "to eat (Busan for 먹다)",
+    "이름": "name",
+    "뭐": "what",
+    "미국": "the United States",
+    "어디": "where",
+    "고기": "meat",
+    "메뉴": "menu",
+    "친구": "friend",
+    "누구": "who",
+    "나이": "age",
+    "어떻게": "how",
+    "사람": "person",
+    "처음": "first time",
+    "회사": "company",
+    "뉴욕": "New York",
+    "언제": "when",
+    "커피": "coffee",
+    "집": "home, house",
+    "카페": "café",
+    "한국어": "Korean (language)",
+    "음식": "food",
+    "시간": "time",
+    "선물": "gift",
+    "지하철": "subway",
+    "역": "station",
+    "여기": "here",
+    "몇": "how many, what number",
+    "출구": "exit",
+    "교통": "transport",
+    "카드": "card",
+    "서울": "Seoul",
+    "길": "road, way",
+    "날씨": "weather",
+    "비": "rain",
+    "눈": "snow",
+    "바람": "wind",
+    "조금": "a little",
+    "술": "alcohol",
+    "노래": "song",
+    "방": "room",
+    "주말": "weekend",
+    "나중": "later time",
+    "다음": "next",
+    "비밀": "secret",
+    "번호": "number",
+    "이거": "this one",
+    "머리": "head",
+    "배": "stomach",
+    "열": "heat, fever",
+    "감기": "a cold",
+    "알레르기": "allergy",
+    "약국": "pharmacy",
+    "병원": "hospital, clinic",
+    "여권": "passport",
+    "배터리": "battery",
+    "충전": "charging",
+    "기": "device, machine",
+    "모습": "look, appearance",
+    "말": "words, talk",
+    "취미": "hobby",
+    "최애": "favorite (fan slang)",
+    "콘서트": "concert",
+    "기력": "playing strength",
+    "시작": "start, beginning",
+    "끝": "end",
+    "낙": "joy, pleasure",
+    "원숭이": "monkey",
+    "나무": "tree",
+    "호랑이": "tiger",
+    "금강산": "Mount Geumgang",
+    "식후": "after a meal",
+    "경": "scenery, sightseeing",
+    "낮": "daytime",
+    "밤": "night",
+    "새": "bird",
+    "쥐": "mouse, rat"
+  },
+  "cards": {
+    "u2-08": [
+      "안녕히 | in peace, safely | 안녕 + -히",
+      "가세요 | please go | 가다 + -(으)세요{ask}"
+    ],
+    "u2-09": [
+      "안녕히 | in peace, safely | 안녕 + -히",
+      "계세요 | please stay | 계시다 + -아/어요 | 계시 + 어요 becomes 계세요."
+    ],
+    "u3-01": [
+      "저는 | as for me, I | 저 + 는",
+      "___예요/이에요 | am ___ |  | Put the word in the blank. Use 예요 after a vowel and 이에요 after a consonant."
+    ],
+    "u3-02": [
+      "제 | my |  | A shorter form of 저의.",
+      "이름은 | name (topic) | 이름 + 은",
+      "___예요 | is ___ |  | 예요 follows a vowel, as in 미나예요. After a consonant it is 이에요."
+    ],
+    "u3-03": [
+      "이름이 | name (subject) | 이름 + 이{subj}",
+      "뭐예요 | what is it? | 뭐 + 예요"
+    ],
+    "u3-04": [
+      "처음 | for the first time",
+      "뵙겠습니다 | I meet you (humble) | 뵙다 + -겠- + -습니다 | 겠 usually points to the future. Here it only adds courtesy."
+    ],
+    "u3-05": [
+      "만나서 | because we met | 만나다 + -아/어서",
+      "반갑습니다 | I’m glad | 반갑다 + -습니다"
+    ],
+    "u3-06": [
+      "만나서 | because we met | 만나다 + -아/어서",
+      "반가워요 | I’m glad | 반갑다 + -아/어요 | ㅂ changes to 우 before a vowel: 반갑 becomes 반가우, then 반가워요."
+    ],
+    "u3-07": [
+      "잘 | well, kindly",
+      "부탁드립니다 | I ask you (humble) | 부탁 + 드리다 + -ㅂ니다"
+    ],
+    "u3-08": [
+      "미국에서 | from the United States | 미국 + 에서{from}",
+      "왔어요 | came | 오다 + -았/었어요 | 오 + 았 shortens to 왔."
+    ],
+    "u3-09": [
+      "한국어 | Korean (language)",
+      "조금 | a little",
+      "해요 | I speak, I do | 하다 + -아/어요 | With a language, 하다 means “speak”. 하다 always becomes 해요."
+    ],
+    "u3-10": [
+      "잘 | well",
+      "지내요 | are you doing? | 지내다 + -아/어요"
+    ],
+    "u4-01": [
+      "천천히 | slowly",
+      "말해 주세요 | please speak | 말하다 + -아/어 주세요"
+    ],
+    "u4-02": [
+      "다시 | again",
+      "한번 | once | 한 + 번{time}",
+      "말해 주세요 | please say it | 말하다 + -아/어 주세요"
+    ],
+    "u4-03": [
+      "영어 | English (language)",
+      "하세요 | do you speak? (respectful) | 하다 + -(으)세요{hon} | With a language, 하다 means “speak”."
+    ],
+    "u4-05": [
+      "화장실 | bathroom",
+      "어디예요 | where is it? | 어디 + 예요"
+    ],
+    "u4-07": [
+      "이거 | this one | 이{this} + 거",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u4-10": [
+      "여기 | here",
+      "있어요 | it is, there is | 있다 + -아/어요"
+    ],
+    "u5-01": [
+      "잘 | well",
+      "먹겠습니다 | I will eat | 먹다 + -겠- + -습니다"
+    ],
+    "u5-02": [
+      "잘 | well",
+      "먹었습니다 | I ate | 먹다 + -았/었- + -습니다"
+    ],
+    "u5-04": [
+      "정말 | really",
+      "맛있어요 | it’s delicious | 맛 + 있다 + -아/어요"
+    ],
+    "u5-05": [
+      "더 | more",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u5-07": [
+      "많이 | a lot | 많다 + -이{adv}",
+      "먹었어요 | I ate | 먹다 + -았/었어요"
+    ],
+    "u5-08": [
+      "이거 | this one | 이{this} + 거",
+      "매워요 | is it spicy? | 맵다 + -아/어요 | ㅂ changes to 우 before a vowel: 맵 becomes 매우, then 매워요."
+    ],
+    "u5-09": [
+      "저는 | as for me, I | 저 + 는",
+      "고기를 | meat (object) | 고기 + 를",
+      "안 | not",
+      "먹어요 | eat | 먹다 + -아/어요"
+    ],
+    "u5-10": [
+      "물 | water",
+      "좀 | a little; softens the request |  | Short for 조금.",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u5-12": [
+      "메뉴판 | menu | 메뉴 + 판{board}",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u5-13": [
+      "이거 | this one | 이{this} + 거",
+      "두 개 | two (things) | 두 + 개",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u5-15": [
+      "포장해 주세요 | please pack it up | 포장하다 + -아/어 주세요"
+    ],
+    "u6-17": [
+      "저는 | as for me, I | 저 + 는",
+      "민수 | Minsu’s (a name) |  | Korean often leaves out the “’s”.",
+      "친구예요 | am a friend | 친구 + 예요"
+    ],
+    "u6-18": [
+      "이분은 | this person (topic) | 이{this} + 분{person} + 은",
+      "누구세요 | who is it? (respectful) | 누구 + -(이)세요"
+    ],
+    "u7-01": [
+      "하나 | one",
+      "둘 | two",
+      "셋 | three"
+    ],
+    "u7-02": [
+      "넷 | four",
+      "다섯 | five",
+      "여섯 | six"
+    ],
+    "u7-03": [
+      "일곱 | seven",
+      "여덟 | eight"
+    ],
+    "u7-04": [
+      "아홉 | nine",
+      "열 | ten"
+    ],
+    "u7-05": [
+      "스물 | twenty",
+      "서른 | thirty"
+    ],
+    "u7-06": [
+      "일 | one",
+      "이 | two",
+      "삼 | three"
+    ],
+    "u7-07": [
+      "사 | four",
+      "오 | five",
+      "육 | six"
+    ],
+    "u7-08": [
+      "칠 | seven",
+      "팔 | eight",
+      "구 | nine",
+      "십 | ten"
+    ],
+    "u7-09": [
+      "백 | hundred",
+      "천 | thousand",
+      "만 | ten thousand"
+    ],
+    "u7-10": [
+      "만 | ten thousand",
+      "원이에요 | it’s … won | 원 + 이에요"
+    ],
+    "u7-11": [
+      "나이가 | age (subject) | 나이 + 가{subj}",
+      "어떻게 되세요 | what is it? (respectful) | 어떻게 + 되다 + -(으)세요{hon} | Literally “how does it come to be?”. A set, respectful way to ask for a personal detail."
+    ],
+    "u7-12": [
+      "저는 | as for me, I | 저 + 는",
+      "서른 | thirty",
+      "살이에요 | am … years old | 살 + 이에요"
+    ],
+    "u7-13": [
+      "지금 | now",
+      "몇 | what, how many",
+      "시예요 | o’clock is it? | 시 + 예요"
+    ],
+    "u7-14": [
+      "세 시 | three o’clock | 세 + 시",
+      "반이에요 | it’s half past | 반 + 이에요"
+    ],
+    "u7-15": [
+      "몇 | how many",
+      "개요 | things? (polite) | 개 + 요"
+    ],
+    "u8-01": [
+      "어디에서 | from where | 어디 + 에서{from}",
+      "왔어요 | did you come? | 오다 + -았/었어요 | 오 + 았 shortens to 왔."
+    ],
+    "u8-02": [
+      "저는 | as for me, I | 저 + 는",
+      "미국 | the United States",
+      "사람이에요 | am a person | 사람 + 이에요"
+    ],
+    "u8-03": [
+      "한국 | Korea",
+      "처음이에요 | is it the first time? | 처음 + 이에요"
+    ],
+    "u8-04": [
+      "네 | yes",
+      "처음이에요 | it’s the first time | 처음 + 이에요"
+    ],
+    "u8-05": [
+      "한국 | Korea",
+      "어때요 | how is it? | 어떻다 + -아/어요 | Irregular: 어떻 + 어요 becomes 어때요."
+    ],
+    "u8-06": [
+      "무슨 | what kind of",
+      "일 | work",
+      "하세요 | do you do? (respectful) | 하다 + -(으)세요{hon}"
+    ],
+    "u8-07": [
+      "회사에 | to a company | 회사 + 에{place}",
+      "다녀요 | I go regularly | 다니다 + -아/어요 | 다니 + 어요 shortens to 다녀요."
+    ],
+    "u8-08": [
+      "어디에 | in what place | 어디 + 에{place}",
+      "살아요 | do you live? | 살다 + -아/어요"
+    ],
+    "u8-09": [
+      "뉴욕에 | in New York | 뉴욕 + 에{place}",
+      "살아요 | I live | 살다 + -아/어요"
+    ],
+    "u8-11": [
+      "아직 | yet, still",
+      "안 | not",
+      "했어요 | did | 하다 + -았/었어요 | 하다 always becomes 했어요 in the past."
+    ],
+    "u8-12": [
+      "한국 | Korean, Korea",
+      "음식 | food",
+      "좋아해요 | do you like it? | 좋아하다 + -아/어요"
+    ],
+    "u8-13": [
+      "네 | yes",
+      "정말 | really",
+      "좋아해요 | I like it | 좋아하다 + -아/어요"
+    ],
+    "u8-14": [
+      "한국어 | Korean (language)",
+      "어디서 | where, at what place | 어디 + 에서{at} | 어디에서 is usually shortened to 어디서.",
+      "배웠어요 | did you learn? | 배우다 + -았/었어요 | 배우 + 었 shortens to 배웠."
+    ],
+    "u8-15": [
+      "혼자 | alone, by myself",
+      "공부했어요 | I studied | 공부하다 + -았/었어요"
+    ],
+    "u8-16": [
+      "언제까지 | until when | 언제 + 까지",
+      "있어요 | are you here? | 있다 + -아/어요"
+    ],
+    "u9-01": [
+      "저는 | as for me, I | 저 + 는",
+      "커피를 | coffee (object) | 커피 + 를",
+      "마셔요 | drink | 마시다 + -아/어요 | 마시 + 어요 shortens to 마셔요."
+    ],
+    "u9-02": [
+      "저도 | me too, I also | 저 + 도{too}",
+      "좋아해요 | like it | 좋아하다 + -아/어요"
+    ],
+    "u9-03": [
+      "집에 | to home | 집 + 에{place}",
+      "가요 | I go, I’m going | 가다 + -아/어요 | 가 + 아요 shortens to 가요."
+    ],
+    "u9-04": [
+      "카페에서 | at the café | 카페 + 에서{at}",
+      "만나요 | let’s meet | 만나다 + -아/어요 | The same form can mean “we meet” or “let’s meet”."
+    ],
+    "u9-05": [
+      "친구하고 | with a friend | 친구 + 하고",
+      "왔어요 | I came | 오다 + -았/었어요 | 오 + 았 shortens to 왔."
+    ],
+    "u9-06": [
+      "안 | not",
+      "가요 | I’m going | 가다 + -아/어요 | 가 + 아요 shortens to 가요."
+    ],
+    "u9-07": [
+      "어제 | yesterday",
+      "먹었어요 | I ate | 먹다 + -았/었어요"
+    ],
+    "u9-08": [
+      "내일 | tomorrow",
+      "갈 거예요 | I will go | 가다 + -(으)ㄹ 거예요"
+    ],
+    "u9-09": [
+      "먹고 싶어요 | I want to eat | 먹다 + -고 싶어요"
+    ],
+    "u9-10": [
+      "한국어를 | Korean (object) | 한국어 + 를",
+      "배우고 싶어요 | I want to learn | 배우다 + -고 싶어요"
+    ],
+    "u9-11": [
+      "할 수 있어요 | I can do it | 하다 + -(으)ㄹ 수 있어요"
+    ],
+    "u9-12": [
+      "매운 | spicy | 맵다 + -(으)ㄴ | ㅂ changes to 우: 맵 becomes 매우, then 매운.",
+      "음식을 | food (object) | 음식 + 을",
+      "못 | can’t",
+      "먹어요 | eat | 먹다 + -아/어요"
+    ],
+    "u9-13": [
+      "가야 해요 | I have to go | 가다 + -아/어야 해요"
+    ],
+    "u9-14": [
+      "먹어 봤어요 | I’ve tried eating it | 먹다 + -아/어 봤어요"
+    ],
+    "u9-15": [
+      "지금 | now",
+      "공부하고 있어요 | I’m studying | 공부하다 + -고 있어요"
+    ],
+    "u9-16": [
+      "비싸지만 | it’s expensive, but | 비싸다 + -지만",
+      "좋아요 | it’s good | 좋다 + -아/어요"
+    ],
+    "u9-17": [
+      "시간이 | time (subject) | 시간 + 이{subj}",
+      "없어요 | there isn’t, I don’t have | 없다 + -아/어요"
+    ],
+    "u10-01": [
+      "초대해 주셔서 | because you kindly invited me | 초대하다 + -아/어 주다 + -(으)시- + -아/어서 | 주 + 시 + 어서 becomes 주셔서.",
+      "감사합니다 | I’m thankful | 감사하다 + -ㅂ니다"
+    ],
+    "u10-02": [
+      "이거 | this one | 이{this} + 거",
+      "선물이에요 | is a gift | 선물 + 이에요"
+    ],
+    "u10-03": [
+      "별거 | anything special",
+      "아니에요 | it isn’t | 아니다 + -에요"
+    ],
+    "u10-04": [
+      "신발 | shoes",
+      "벗어요 | do I take them off? | 벗다 + -아/어요"
+    ],
+    "u10-06": [
+      "편하게 | comfortably | 편하다 + -게",
+      "계세요 | please stay | 계시다 + -아/어요 | 계시 + 어요 becomes 계세요."
+    ],
+    "u10-07": [
+      "많이 | a lot | 많다 + -이{adv}",
+      "드세요 | please eat (respectful) | 드시다 + -아/어요 | 드시 + 어요 becomes 드세요."
+    ],
+    "u10-08": [
+      "집이 | home, house (subject) | 집 + 이{subj}",
+      "정말 | really",
+      "예뻐요 | is pretty | 예쁘다 + -아/어요 | ㅡ drops before a vowel: 예쁘 + 어요 becomes 예뻐요."
+    ],
+    "u10-10": [
+      "제가 | I (subject) | 저 + 가{subj} | 저 changes to 제 before 가.",
+      "할게요 | I’ll do it | 하다 + -(으)ㄹ게요"
+    ],
+    "u10-11": [
+      "화장실 | bathroom",
+      "좀 | a little; softens the request |  | Short for 조금.",
+      "써도 돼요 | may I use it? | 쓰다 + -아/어도 돼요 | ㅡ drops before a vowel: 쓰 + 어도 becomes 써도."
+    ],
+    "u10-12": [
+      "사진 | photo",
+      "찍어도 돼요 | may I take one? | 찍다 + -아/어도 돼요"
+    ],
+    "u10-13": [
+      "정말 | really",
+      "즐거웠어요 | it was enjoyable | 즐겁다 + -았/었어요 | ㅂ changes to 우 before a vowel: 즐겁 becomes 즐거우, then 즐거웠어요."
+    ],
+    "u10-14": [
+      "이제 | now, at this point",
+      "가 볼게요 | I’ll be going | 가다 + -아/어 보다 + -(으)ㄹ게요 | 보다 literally means “try”. Here it only softens saying that you’re leaving."
+    ],
+    "u10-15": [
+      "또 | again",
+      "올게요 | I’ll come | 오다 + -(으)ㄹ게요"
+    ],
+    "u10-16": [
+      "안녕히 | in peace, well | 안녕 + -히",
+      "주무세요 | please sleep (respectful) | 주무시다 + -아/어요 | 주무시 + 어요 becomes 주무세요."
+    ],
+    "u11-01": [
+      "지하철역이 | subway station (subject) | 지하철 + 역 + 이{subj}",
+      "어디예요 | where is it? | 어디 + 예요"
+    ],
+    "u11-02": [
+      "여기로 | to here | 여기 + 로{to}",
+      "가 주세요 | please go (for me) | 가다 + -아/어 주세요"
+    ],
+    "u11-03": [
+      "여기서 | here, at this place | 여기 + 에서{at} | 여기에서 is usually shortened to 여기서.",
+      "내려 주세요 | please let me off | 내리다 + -아/어 주세요 | 내리 + 어 shortens to 내려."
+    ],
+    "u11-04": [
+      "몇 번 | what number | 몇 + 번{no}",
+      "출구예요 | exit is it? | 출구 + 예요"
+    ],
+    "u11-07": [
+      "똑바로 | straight",
+      "가세요 | please go | 가다 + -(으)세요{ask}"
+    ],
+    "u11-10": [
+      "버스 | bus",
+      "정류장 | stop"
+    ],
+    "u11-12": [
+      "표 | ticket",
+      "두 장 | two (flat things) | 두 + 장",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "u11-13": [
+      "교통카드 | transit card | 교통 + 카드",
+      "충전해 주세요 | please top it up | 충전하다 + -아/어 주세요"
+    ],
+    "u11-14": [
+      "서울역까지 | as far as Seoul Station | 서울 + 역 + 까지",
+      "얼마나 | how long, how much",
+      "걸려요 | does it take? | 걸리다{take} + -아/어요 | 걸리 + 어요 shortens to 걸려요."
+    ],
+    "u11-15": [
+      "길을 | the way (object) | 길 + 을",
+      "잃었어요 | I lost | 잃다 + -았/었어요"
+    ],
+    "xr-01": [
+      "아 | oh",
+      "그래요 | is that so? | 그렇다 + -아/어요 | Irregular: 그렇 + 어요 becomes 그래요."
+    ],
+    "xr-14": [
+      "이해 | understanding",
+      "못 | couldn’t",
+      "했어요 | did | 하다 + -았/었어요 | 이해하다 means “to understand”. 못 goes in the middle, right before 하다."
+    ],
+    "xg-07": [
+      "영업 | business",
+      "중 | in the middle of, in progress"
+    ],
+    "xw-01": [
+      "오늘 | today",
+      "날씨 | weather",
+      "어때요 | how is it? | 어떻다 + -아/어요 | Irregular: 어떻 + 어요 becomes 어때요."
+    ],
+    "xw-02": [
+      "날씨가 | weather (subject) | 날씨 + 가{subj}",
+      "좋아요 | is good | 좋다 + -아/어요"
+    ],
+    "xw-06": [
+      "비가 | rain (subject) | 비 + 가{subj}",
+      "와요 | comes | 오다 + -아/어요 | 오 + 아요 shortens to 와요."
+    ],
+    "xw-07": [
+      "눈이 | snow (subject) | 눈 + 이{subj}",
+      "와요 | comes | 오다 + -아/어요 | 오 + 아요 shortens to 와요."
+    ],
+    "xw-08": [
+      "바람이 | wind (subject) | 바람 + 이{subj}",
+      "불어요 | blows | 불다 + -아/어요"
+    ],
+    "xw-10": [
+      "봄 | spring",
+      "여름 | summer"
+    ],
+    "xw-11": [
+      "가을 | autumn",
+      "겨울 | winter"
+    ],
+    "xn-04": [
+      "한 잔 | one glass | 한 + 잔",
+      "받으세요 | please receive it | 받다 + -(으)세요{ask}"
+    ],
+    "xn-05": [
+      "조금만 | just a little | 조금 + 만{only}",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xn-06": [
+      "저는 | as for me, I | 저 + 는",
+      "술을 | alcohol (object) | 술 + 을",
+      "못 | can’t",
+      "마셔요 | drink | 마시다 + -아/어요 | 마시 + 어요 shortens to 마셔요."
+    ],
+    "xn-07": [
+      "소주 | soju",
+      "한 병 | one bottle | 한 + 병",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xn-08": [
+      "노래방 | karaoke room | 노래 + 방",
+      "갈래요 | do you want to go? | 가다 + -(으)ㄹ래요"
+    ],
+    "xn-09": [
+      "한 곡 | one song | 한 + 곡",
+      "불러 주세요 | please sing it for us | 부르다 + -아/어 주세요 | Irregular: 부르 + 어 becomes 불러."
+    ],
+    "xn-10": [
+      "노래 | song, singing",
+      "잘하시네요 | wow, you do it well | 잘하다 + -(으)시- + -네요"
+    ],
+    "xn-11": [
+      "이차 | second round | 이{two} + 차",
+      "갈까요 | shall we go? | 가다 + -(으)ㄹ까요"
+    ],
+    "xy-04": [
+      "월요일 | Monday | 월 + 요일",
+      "화요일 | Tuesday | 화 + 요일",
+      "수요일 | Wednesday | 수{day} + 요일"
+    ],
+    "xy-05": [
+      "목요일 | Thursday | 목 + 요일",
+      "금요일 | Friday | 금 + 요일"
+    ],
+    "xy-06": [
+      "토요일 | Saturday | 토 + 요일",
+      "일요일 | Sunday | 일{sun} + 요일"
+    ],
+    "xy-07": [
+      "주말에 | on the weekend | 주말 + 에{time}",
+      "뭐 | what",
+      "해요 | do you do? | 하다 + -아/어요 | This ending also covers plans: “what are you doing?”."
+    ],
+    "xy-08": [
+      "시간 | time",
+      "있어요 | do you have it? | 있다 + -아/어요"
+    ],
+    "xy-09": [
+      "몇 시에 | at what time | 몇 + 시 + 에{time}",
+      "만날까요 | shall we meet? | 만나다 + -(으)ㄹ까요"
+    ],
+    "xy-10": [
+      "세 시 | three o’clock | 세 + 시",
+      "어때요 | how is it? | 어떻다 + -아/어요 | Irregular: 어떻 + 어요 becomes 어때요."
+    ],
+    "xy-11": [
+      "좀 | a little |  | Short for 조금.",
+      "늦을 것 같아요 | I think I’ll be late | 늦다 + -(으)ㄹ 것 같아요"
+    ],
+    "xy-12": [
+      "나중에 | later | 나중 + 에{time}",
+      "봐요 | see you | 보다 + -아/어요 | 보 + 아요 shortens to 봐요. The same form can mean “let’s …”."
+    ],
+    "xy-13": [
+      "다음에 | next time | 다음 + 에{time}",
+      "또 | again",
+      "만나요 | let’s meet | 만나다 + -아/어요 | The same form can mean “we meet” or “let’s meet”."
+    ],
+    "xe-01": [
+      "아이스 | iced",
+      "아메리카노 | americano",
+      "한 잔 | one glass, one cup | 한 + 잔",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xe-02": [
+      "따뜻한 | warm, hot | 따뜻하다 + -(으)ㄴ",
+      "걸로 | the … one | 거 + 로{pick} | A spoken short form of 것으로.",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xe-03": [
+      "여기서 | here, at this place | 여기 + 에서{at} | 여기에서 is usually shortened to 여기서.",
+      "먹을게요 | I’ll eat | 먹다 + -(으)ㄹ게요"
+    ],
+    "xe-05": [
+      "얼음 | ice",
+      "빼 주세요 | please leave it out | 빼다 + -아/어 주세요"
+    ],
+    "xe-06": [
+      "덜 | less",
+      "달게 | sweet, sweetly | 달다 + -게",
+      "해 주세요 | please make it | 하다 + -아/어 주세요"
+    ],
+    "xe-07": [
+      "추천해 주세요 | please recommend | 추천하다 + -아/어 주세요"
+    ],
+    "xe-08": [
+      "자리 | seat, spot",
+      "있어요 | is there one? | 있다 + -아/어요"
+    ],
+    "xe-09": [
+      "와이파이 | Wi-Fi",
+      "비밀번호가 | password (subject) | 비밀 + 번호 + 가{subj}",
+      "뭐예요 | what is it? | 뭐 + 예요"
+    ],
+    "xe-10": [
+      "데워 주세요 | please heat it up | 데우다 + -아/어 주세요 | 데우 + 어 shortens to 데워."
+    ],
+    "xe-11": [
+      "젓가락 | chopsticks",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xm-01": [
+      "그냥 | just, simply",
+      "보는 거예요 | I’m looking | 보다 + -는 거예요"
+    ],
+    "xm-02": [
+      "다른 | different, other | 다르다 + -(으)ㄴ",
+      "색 | color",
+      "있어요 | is there one? | 있다 + -아/어요"
+    ],
+    "xm-03": [
+      "더 | more",
+      "큰 | big | 크다 + -(으)ㄴ",
+      "거 | one, thing",
+      "있어요 | is there one? | 있다 + -아/어요"
+    ],
+    "xm-04": [
+      "더 | more",
+      "작은 | small | 작다 + -(으)ㄴ",
+      "거 | one, thing",
+      "있어요 | is there one? | 있다 + -아/어요"
+    ],
+    "xm-05": [
+      "입어 봐도 돼요 | may I try it on? | 입다 + -아/어 보다 + -아/어도 돼요 | 보 + 아도 shortens to 봐도."
+    ],
+    "xm-06": [
+      "너무 | too, too much",
+      "비싸요 | it’s expensive | 비싸다 + -아/어요 | 비싸 + 아요 shortens to 비싸요."
+    ],
+    "xm-07": [
+      "좀 | a little; softens the request |  | Short for 조금.",
+      "깎아 주세요 | please cut the price | 깎다 + -아/어 주세요"
+    ],
+    "xm-08": [
+      "이걸로 | this one | 이거 + 로{pick} | A spoken short form of 이것으로.",
+      "할게요 | I’ll go with | 하다 + -(으)ㄹ게요"
+    ],
+    "xm-09": [
+      "카드 | card",
+      "돼요 | does it work? | 되다 + -아/어요 | 되 + 어요 shortens to 돼요."
+    ],
+    "xm-11": [
+      "봉투 | bag",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xm-12": [
+      "영수증 | receipt",
+      "주세요 | please give me | 주다 + -(으)세요{ask}"
+    ],
+    "xm-13": [
+      "환불해 주세요 | please refund it | 환불하다 + -아/어 주세요"
+    ],
+    "xh-02": [
+      "머리가 | head (subject) | 머리 + 가{subj}",
+      "아파요 | hurts | 아프다 + -아/어요 | ㅡ drops before a vowel: 아프 + 아요 becomes 아파요."
+    ],
+    "xh-03": [
+      "배가 | stomach (subject) | 배 + 가{subj}",
+      "아파요 | hurts | 아프다 + -아/어요 | ㅡ drops before a vowel: 아프 + 아요 becomes 아파요."
+    ],
+    "xh-04": [
+      "열이 | fever, heat (subject) | 열 + 이{subj}",
+      "나요 | comes up | 나다 + -아/어요 | 나 + 아요 shortens to 나요."
+    ],
+    "xh-05": [
+      "감기에 | a cold | 감기 + 에{catch}",
+      "걸렸어요 | I caught | 걸리다{catch} + -았/었어요 | 걸리 + 었 shortens to 걸렸."
+    ],
+    "xh-06": [
+      "알레르기가 | allergy (subject) | 알레르기 + 가{subj}",
+      "있어요 | I have, there is | 있다 + -아/어요"
+    ],
+    "xh-08": [
+      "약국이 | pharmacy (subject) | 약국 + 이{subj}",
+      "어디예요 | where is it? | 어디 + 예요"
+    ],
+    "xh-09": [
+      "병원에 | to the hospital | 병원 + 에{place}",
+      "가야 해요 | I have to go | 가다 + -아/어야 해요"
+    ],
+    "xh-12": [
+      "구급차 | ambulance",
+      "불러 주세요 | please call | 부르다 + -아/어 주세요 | Irregular: 부르 + 어 becomes 불러."
+    ],
+    "xh-13": [
+      "경찰 | police",
+      "불러 주세요 | please call | 부르다 + -아/어 주세요 | Irregular: 부르 + 어 becomes 불러."
+    ],
+    "xh-14": [
+      "여권을 | passport (object) | 여권 + 을",
+      "잃어버렸어요 | I lost | 잃어버리다 + -았/었어요 | 버리 + 었 shortens to 버렸."
+    ],
+    "xt-02": [
+      "카톡 | KakaoTalk message |  | Short for 카카오톡.",
+      "보낼게요 | I’ll send | 보내다 + -(으)ㄹ게요"
+    ],
+    "xt-03": [
+      "카톡 | KakaoTalk |  | Short for 카카오톡.",
+      "아이디 | ID",
+      "있어요 | do you have one? | 있다 + -아/어요"
+    ],
+    "xt-05": [
+      "사진 | photo",
+      "보내 주세요 | please send it | 보내다 + -아/어 주세요"
+    ],
+    "xt-08": [
+      "인스타 | Instagram |  | Short for 인스타그램.",
+      "하세요 | do you do it? (respectful) | 하다 + -(으)세요{hon}"
+    ],
+    "xt-09": [
+      "잘 | well",
+      "안 | not",
+      "들려요 | it can be heard | 들리다 + -아/어요 | 들리 + 어요 shortens to 들려요."
+    ],
+    "xt-10": [
+      "배터리가 | battery (subject) | 배터리 + 가{subj}",
+      "없어요 | there isn’t any | 없다 + -아/어요"
+    ],
+    "xt-11": [
+      "충전기 | charger | 충전 + 기",
+      "있어요 | do you have one? | 있다 + -아/어요"
+    ],
+    "xi-02": [
+      "이름이 | name (subject) | 이름 + 이{subj}",
+      "뭐야 | what is it? (casual) | 뭐 + 야"
+    ],
+    "xi-03": [
+      "몇 | how many",
+      "살이야 | years old are you? (casual) | 살 + 이야"
+    ],
+    "xi-06": [
+      "같이 | together",
+      "놀자 | let’s play (casual) | 놀다 + -자"
+    ],
+    "xi-11": [
+      "만져도 돼요 | may I touch it? | 만지다 + -아/어도 돼요 | 만지 + 어도 shortens to 만져도."
+    ],
+    "xl-01": [
+      "보고 싶어요 | I want to see you, I miss you | 보다 + -고 싶어요"
+    ],
+    "xl-04": [
+      "오늘 | today",
+      "예뻐요 | you’re pretty | 예쁘다 + -아/어요 | ㅡ drops before a vowel: 예쁘 + 어요 becomes 예뻐요."
+    ],
+    "xl-06": [
+      "웃는 | smiling | 웃다 + -는",
+      "모습이 | look, appearance (subject) | 모습 + 이{subj}",
+      "예뻐요 | is pretty | 예쁘다 + -아/어요 | ㅡ drops before a vowel: 예쁘 + 어요 becomes 예뻐요."
+    ],
+    "xl-07": [
+      "커피 | coffee",
+      "한잔할래요 | do you want to have a cup? | 한잔하다 + -(으)ㄹ래요"
+    ],
+    "xl-08": [
+      "같이 | together",
+      "영화 | movie",
+      "볼래요 | do you want to watch? | 보다 + -(으)ㄹ래요"
+    ],
+    "xl-09": [
+      "번호 | number",
+      "좀 | a little; softens the request |  | Short for 조금.",
+      "알려 주세요 | please tell me | 알리다 + -아/어 주세요 | 알리 + 어 shortens to 알려."
+    ],
+    "xl-10": [
+      "만나는 | that you’re seeing | 만나다 + -는",
+      "사람 | person",
+      "있어요 | is there one? | 있다 + -아/어요"
+    ],
+    "xl-11": [
+      "우리 | we, us",
+      "사귈래요 | do you want to be a couple? | 사귀다 + -(으)ㄹ래요"
+    ],
+    "xd-01": [
+      "말도 | even words | 말 + 도{even}",
+      "안 | not",
+      "돼요 | work, come to be | 되다 + -아/어요 | The whole phrase is a set expression: it doesn’t even make sense as words."
+    ],
+    "xd-02": [
+      "가지 마 | don’t go (casual) | 가다 + -지 마"
+    ],
+    "xd-03": [
+      "왜 | why",
+      "이래요 | are you acting like this? | 이러다 + -아/어요 | Irregular: 이러 + 어요 becomes 이래요."
+    ],
+    "xd-04": [
+      "무슨 | what, what kind of",
+      "일이에요 | matter is it? | 일{matter} + 이에요"
+    ],
+    "xd-05": [
+      "걱정하지 마세요 | please don’t worry | 걱정하다 + -지 마세요"
+    ],
+    "xd-08": [
+      "믿어 주세요 | please believe me | 믿다 + -아/어 주세요"
+    ],
+    "xd-10": [
+      "배고파 죽겠어요 | I’m so hungry I could die | 배고프다 + -아/어 죽겠어요 | ㅡ drops before a vowel: 배고프 + 아 becomes 배고파."
+    ],
+    "xj-03": [
+      "즐거운 | enjoyable, happy | 즐겁다 + -(으)ㄴ | ㅂ changes to 우: 즐겁 becomes 즐거우, then 즐거운.",
+      "추석 | Chuseok",
+      "보내세요 | please spend it | 보내다{spend} + -(으)세요{ask}"
+    ],
+    "xj-04": [
+      "새해 | new year",
+      "복 | luck, blessings",
+      "많이 | a lot | 많다 + -이{adv}",
+      "받으세요 | please receive | 받다 + -(으)세요{ask}"
+    ],
+    "xj-05": [
+      "생일 | birthday",
+      "축하해요 | congratulations | 축하하다 + -아/어요"
+    ],
+    "xo-01": [
+      "취미가 | hobby (subject) | 취미 + 가{subj}",
+      "뭐예요 | what is it? | 뭐 + 예요"
+    ],
+    "xo-02": [
+      "음악 | music",
+      "좋아해요 | I like it | 좋아하다 + -아/어요"
+    ],
+    "xo-04": [
+      "제 | my |  | A shorter form of 저의.",
+      "최애예요 | is the favorite | 최애 + 예요"
+    ],
+    "xo-05": [
+      "콘서트에 | to a concert | 콘서트 + 에{place}",
+      "가고 싶어요 | I want to go | 가다 + -고 싶어요"
+    ],
+    "xb-02": [
+      "바둑 | baduk",
+      "둘 줄 아세요 | do you know how to play? (respectful) | 두다 + -(으)ㄹ 줄 알다 + -(으)세요{hon} | The ㄹ of 알다 drops before 세요: 아세요."
+    ],
+    "xb-03": [
+      "한 판 | one game | 한 + 판{game}",
+      "두실래요 | would you like to play? (respectful) | 두다 + -(으)시- + -(으)ㄹ래요"
+    ],
+    "xb-13": [
+      "기력이 | playing strength (subject) | 기력 + 이{subj}",
+      "어떻게 되세요 | what is it? (respectful) | 어떻게 + 되다 + -(으)세요{hon} | Literally “how does it come to be?”. A set, respectful way to ask for a personal detail."
+    ],
+    "xb-14": [
+      "한 수 | one move | 한 + 수{move}",
+      "배웠습니다 | I learned | 배우다 + -았/었- + -습니다 | 배우 + 었 shortens to 배웠."
+    ],
+    "xb-16": [
+      "잘 | well",
+      "뒀습니다 | I played, we played | 두다 + -았/었- + -습니다 | 두 + 었 shortens to 뒀."
+    ],
+    "xp-01": [
+      "시작이 | the start (subject) | 시작 + 이{subj}",
+      "반이다 | is half | 반 + 이다"
+    ],
+    "xp-02": [
+      "티끌 | dust, a speck",
+      "모아 | gather, and | 모으다 + -아/어 | ㅡ drops before a vowel: 모으 + 아 becomes 모아.",
+      "태산 | a huge mountain"
+    ],
+    "xp-03": [
+      "고생 | hardship",
+      "끝에 | at the end of | 끝 + 에{time}",
+      "낙이 | joy (subject) | 낙 + 이{subj}",
+      "온다 | comes | 오다 + -ㄴ/는다"
+    ],
+    "xp-04": [
+      "원숭이도 | even a monkey | 원숭이 + 도{even}",
+      "나무에서 | from a tree | 나무 + 에서{from}",
+      "떨어진다 | falls | 떨어지다 + -ㄴ/는다"
+    ],
+    "xp-05": [
+      "호랑이도 | even a tiger | 호랑이 + 도{even}",
+      "제 | its own |  | Usually 제 means “my”. Here it means “its own”.",
+      "말 | talk, words",
+      "하면 | if you do | 하다 + -(으)면",
+      "온다 | comes | 오다 + -ㄴ/는다"
+    ],
+    "xp-06": [
+      "금강산도 | even Mount Geumgang | 금강산 + 도{even}",
+      "식후경 | sightseeing after a meal | 식후 + 경"
+    ],
+    "xp-07": [
+      "가는 | going | 가다 + -는",
+      "말이 | words (subject) | 말 + 이{subj}",
+      "고와야 | only if they’re kind | 곱다 + -아/어야 | ㅂ changes before a vowel: 곱 + 아야 becomes 고와야.",
+      "오는 | coming | 오다 + -는",
+      "말이 | words (subject) | 말 + 이{subj}",
+      "곱다 | are kind, lovely |  | The dictionary form, used here as a plain statement."
+    ],
+    "xp-08": [
+      "낮말은 | daytime words (topic) | 낮 + 말 + 은",
+      "새가 | a bird (subject) | 새 + 가{subj}",
+      "듣고 | hears, and | 듣다 + -고",
+      "밤말은 | nighttime words (topic) | 밤 + 말 + 은",
+      "쥐가 | a mouse (subject) | 쥐 + 가{subj}",
+      "듣는다 | hears | 듣다 + -ㄴ/는다"
+    ],
+    "xz-05": [
+      "단디 | properly, carefully |  | Busan word. Standard Korean says 똑바로 or 단단히.",
+      "해라 | do it (blunt) | 하다 + -아/어라"
+    ],
+    "xz-07": [
+      "밥 | rice, a meal",
+      "뭇나 | did you eat? | 묵다 + -았/었- + -나 | 묵었나 is squeezed together into 뭇나."
+    ],
+    "xz-08": [
+      "가가 | that person (subject) | 가{busan} + 가{subj}",
+      "가가 | is it that person? | 가{busan} + 가{q}"
+    ]
+  }
+}

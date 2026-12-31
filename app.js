@@ -250,6 +250,131 @@
     return true;
   }
 
+  /* ---------- word-by-word breakdowns ---------- */
+
+  // data/breakdowns.json: "cards" holds one line per part of a phrase, "text | meaning | piece + piece | note";
+  // the last two are optional. "pieces" explains each piece. A {tag} tells look-alike pieces apart and is never shown.
+  var breakdowns = { pieces: {}, cards: {} };
+
+  function breakdownFor(card) {
+    return (breakdowns.cards[card.id] || []).map(function (row) {
+      var f = row.split(' | ');
+      return {
+        text: f[0], meaning: f[1], note: f[3] || '',
+        pieces: (f[2] ? f[2].split(' + ') : []).map(function (key) {
+          return { form: key.replace(/\{.*\}/, ''), gloss: breakdowns.pieces[key] || '' };
+        })
+      };
+    });
+  }
+
+  function span(cls, text, korean) {
+    var el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    if (korean) el.lang = 'ko';
+    return el;
+  }
+
+  // Write Korean into el with each part tappable. If the parts don't match the text, it stays plain.
+  // Only call this once the answer may be seen.
+  function fillTappable(el, text, card) {
+    var at = 0, nodes = [];
+    var ok = breakdownFor(card).every(function (part) {
+      var start = text.indexOf(part.text, at);
+      if (start < 0) return false;
+      nodes.push(document.createTextNode(text.slice(at, start)), tappable(part));
+      at = start + part.text.length;
+      return true;
+    });
+    el.textContent = ok ? '' : text;
+    if (!ok) return;
+    nodes.push(document.createTextNode(text.slice(at)));
+    nodes.forEach(function (n) { el.appendChild(n); });
+  }
+
+  function tappable(part) {
+    var el = span('word', part.text, true);
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-expanded', 'false');
+    el.addEventListener('click', function (e) {
+      e.stopPropagation(); // in Lessons, a tap on the row around it closes the card
+      var wasOpen = el.classList.contains('on');
+      closeTip();
+      if (!wasOpen) openTip(el, part);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+    return el;
+  }
+
+  function closeTip() {
+    $$('.tip').forEach(function (t) { t.remove(); });
+    $$('.word.on').forEach(function (w) { w.classList.remove('on'); w.setAttribute('aria-expanded', 'false'); });
+  }
+
+  function openTip(el, part) {
+    var host = el.closest('.tip-host');
+    var tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.setAttribute('role', 'status');
+    var head = line('tip-head', '');
+    head.appendChild(span('tip-kr', part.text, true));
+    head.appendChild(document.createTextNode(' ' + part.meaning));
+    tip.appendChild(head);
+    part.pieces.forEach(function (piece) {
+      var row = line('tip-piece', '');
+      row.appendChild(span('tip-form', piece.form, true));
+      row.appendChild(span('', piece.gloss));
+      tip.appendChild(row);
+    });
+    if (part.note) tip.appendChild(line('tip-note', part.note));
+    var lines = el.getClientRects();
+    tip.style.top = lines[lines.length - 1].bottom - host.getBoundingClientRect().top + 8 + 'px';
+    host.appendChild(tip);
+    el.classList.add('on');
+    el.setAttribute('aria-expanded', 'true');
+    tip.scrollIntoView({ block: 'nearest' });
+  }
+
+  // The full breakdown, for a card's description. Returns null for cards that have none.
+  function breakdownList(card) {
+    var parts = breakdownFor(card);
+    if (!parts.length) return null;
+    var box = document.createElement('div');
+    box.className = 'parts';
+    box.appendChild(line('parts-title', 'Part by part'));
+    parts.forEach(function (part) {
+      var head = line('part', '');
+      head.appendChild(span('part-kr', part.text, true));
+      head.appendChild(document.createTextNode(' ' + part.meaning));
+      box.appendChild(head);
+      if (!part.pieces.length && !part.note) return;
+      var how = line('part-how', '');
+      part.pieces.forEach(function (piece, i) {
+        if (i) how.appendChild(document.createTextNode(' + '));
+        how.appendChild(span('part-form', piece.form, true));
+        how.appendChild(document.createTextNode(' ' + piece.gloss));
+      });
+      if (part.note) how.appendChild(document.createTextNode((part.pieces.length ? '. ' : '') + part.note));
+      box.appendChild(how);
+    });
+    return box;
+  }
+
+  // For Practice: folded, so the button below stays in reach.
+  function addFoldedBreakdown(box, card) {
+    var list = breakdownList(card);
+    if (!list) return;
+    var fold = document.createElement('details');
+    fold.className = 'fold';
+    fold.appendChild(document.createElement('summary')).textContent = 'Part by part';
+    fold.appendChild(list);
+    box.appendChild(fold);
+  }
+
   /* ---------- scheduling ---------- */
 
   // Extras that are switched off are paused: no new cards and no reviews, but progress is kept.
@@ -385,6 +510,7 @@
   /* ---------- rendering: review ---------- */
 
   function renderReview() {
+    closeTip();
     var now = new Date();
     var dueCount = dueReviewIds(now).length;
     var newCount = newIds().length;
@@ -456,7 +582,13 @@
     [false, true].forEach(function (slow) { loadClip(clipName(card, slow)).catch(function () { /* retried on tap */ }); });
     setText('#session-left', sess.queue.length + ' left' + (seen ? '' : ' · new'));
     setText('#card-unit', (card.optional ? 'Extra' : 'Unit ' + card.unitNumber) + ' · ' + card.unitTitle);
-    setText('#card-korean', card.korean);
+    closeTip();
+    // Tapping a part shows its meaning, so parts are tappable only after the answer is.
+    if (sess.revealed) fillTappable($('#card-korean'), card.korean, card);
+    else setText('#card-korean', card.korean);
+    var parts = $('#card-parts'), list = sess.revealed && breakdownList(card);
+    parts.innerHTML = '';
+    if (list) parts.appendChild(list);
     setText('#card-roman', card.roman);
     setText('#card-english', card.english);
     setText('#card-level', card.level);
@@ -646,8 +778,9 @@
     setText('#practice-task', 'New: listen, then say it out loud');
     var box = $('#practice-intro');
     box.innerHTML = '';
-    var kr = line('kr', card.speak);
+    var kr = line('kr', '');
     kr.lang = 'ko';
+    fillTappable(kr, card.speak, card); // the meaning is already on screen here
     box.appendChild(kr);
     box.appendChild(line('roman', card.roman.indexOf('___') < 0 ? card.roman : 'Pattern: ' + card.korean));
     var row = document.createElement('div');
@@ -657,6 +790,7 @@
     box.appendChild(row);
     if (card.note) box.appendChild(line('note', card.note));
     box.appendChild(line('level', card.level));
+    addFoldedBreakdown(box, card);
   }
 
   function finishIntro() {
@@ -722,6 +856,7 @@
   }
 
   function renderPractice() {
+    closeTip();
     var p = app.practice;
     var card = p && p.queue[0];
     $('#practice-start').hidden = !!p;
@@ -855,10 +990,11 @@
 
     var box = $('#practice-result');
     box.innerHTML = '';
-    box.className = 'result' + (ok ? ' ok' : '');
+    box.className = 'result tip-host' + (ok ? ' ok' : '');
     box.appendChild(line('verdict', ok ? 'Right!' : giveUp ? 'Here it is. You’ll see it again in a moment.' : 'Not quite. You’ll see it again in a moment.'));
-    var kr = line('kr', card.speak);
+    var kr = line('kr', '');
     kr.lang = 'ko';
+    fillTappable(kr, card.speak, card);
     box.appendChild(kr);
     box.appendChild(line('muted', card.roman.indexOf('___') < 0 ? card.roman : 'Pattern: ' + card.korean));
     var row = document.createElement('div');
@@ -866,6 +1002,7 @@
     row.appendChild(speakButton(card, true, '▶ Slow'));
     row.appendChild(speakButton(card, false, '▶ Speak'));
     box.appendChild(row);
+    addFoldedBreakdown(box, card);
     box.hidden = false;
     renderPractice();
     playCard(card, false);
@@ -970,6 +1107,7 @@
   }
 
   function renderLessons() {
+    closeTip();
     var list = $('#unit-list');
     list.innerHTML = '';
     var now = new Date();
@@ -1013,17 +1151,21 @@
 
       unit.cards.forEach(function (card) {
         var wrap = document.createElement('div');
-        wrap.className = 'lesson-card' + (app.openCardId === card.id ? ' open' : '');
+        var isOpen = app.openCardId === card.id;
+        wrap.className = 'lesson-card tip-host' + (isOpen ? ' open' : '');
 
-        var head = document.createElement('button');
-        head.type = 'button';
+        // An open card's Korean has tappable parts, which can't sit inside a button, so its English is the button.
+        var head = document.createElement(isOpen ? 'div' : 'button');
+        if (!isOpen) head.type = 'button';
         head.className = 'lesson-head';
         head.setAttribute('data-card', card.id);
         var kr = document.createElement('span');
         kr.className = 'lesson-kr';
         kr.lang = 'ko';
-        kr.textContent = card.korean;
-        var en = document.createElement('span');
+        if (isOpen) fillTappable(kr, card.korean, card);
+        else kr.textContent = card.korean;
+        var en = document.createElement(isOpen ? 'button' : 'span');
+        if (isOpen) { en.type = 'button'; en.setAttribute('aria-expanded', 'true'); }
         en.className = 'lesson-en';
         en.textContent = card.english;
         var st = statusFor(card.id, now);
@@ -1035,13 +1177,15 @@
         head.appendChild(badge);
         wrap.appendChild(head);
 
-        if (app.openCardId === card.id) {
+        if (isOpen) {
           var body = document.createElement('div');
           body.className = 'lesson-body';
           body.appendChild(line('roman', card.roman));
           body.appendChild(line('english', card.english));
           body.appendChild(line('level', card.level));
           if (card.note) body.appendChild(line('note', card.note));
+          var parts = breakdownList(card);
+          if (parts) body.appendChild(parts);
           var row = document.createElement('div');
           row.className = 'row';
           row.appendChild(speakButton(card, true, '▶ Slow'));
@@ -1180,6 +1324,7 @@
   /* ---------- navigation and events ---------- */
 
   function showView(id) {
+    closeTip();
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === id); });
     $$('.tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-view') === id); });
     window.scrollTo(0, 0);
@@ -1194,6 +1339,12 @@
     $$('.tab').forEach(function (t) {
       t.addEventListener('click', function () { showView(t.getAttribute('data-view')); });
     });
+
+    // pointerdown, because iPhones don't send a click for taps on plain parts of the page.
+    document.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.tip, .word')) closeTip();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTip(); });
 
     bindPractice();
     $('#start-btn').addEventListener('click', startToday);
@@ -1293,12 +1444,20 @@
     }
     scheduler = FSRS.fsrs();
 
-    fetch('data/phase1.json', { cache: 'no-cache' })
-      .then(function (r) {
+    function load(url) {
+      return fetch(url, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
-      .then(function (course) {
+      });
+    }
+
+    Promise.all([
+      load('data/phase1.json'),
+      load('data/breakdowns.json').catch(function () { return breakdowns; }) // cards still work without them
+    ])
+      .then(function (files) {
+        var course = files[0];
+        breakdowns = files[1];
         app.units = course.units.map(function (u, i) {
           return { id: u.id, number: i + 1, title: u.title, optional: !!u.optional, difficulty: u.difficulty, use: u.use, blurb: u.blurb, cards: [] };
         });
