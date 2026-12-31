@@ -99,7 +99,7 @@
           <div id="build-answer" class="tiles answer" aria-label="Your answer"></div>
           <div id="build-bank" class="tiles" aria-label="Words to use"></div>
         </div>
-        <div id="practice-result" class="result" role="status" hidden></div>
+        <div id="practice-result" class="result tip-host" role="status" hidden></div>
         <div class="row">
           <button id="practice-skip" class="ghost" type="button">Show me</button>
           <button id="practice-check" class="primary" type="button">Check</button>
@@ -124,7 +124,7 @@
           <span id="session-left" class="muted"></span>
           <button id="exit-btn" class="link" type="button">End session</button>
         </div>
-        <div class="card">
+        <div class="card tip-host">
           <p id="card-unit" class="unit-tag"></p>
           <p id="card-korean" class="korean" lang="ko"></p>
           <div class="row">
@@ -135,6 +135,7 @@
             <p id="card-roman" class="roman"></p>
             <p id="card-english" class="english"></p>
             <p id="card-note" class="note" hidden></p>
+            <div id="card-parts"></div>
             <p id="card-level" class="level"></p>
           </div>
         </div>
@@ -156,7 +157,7 @@
     <!-- LESSONS -->
     <section id="view-lessons" class="view" aria-label="Lessons">
       <h2>Lessons</h2>
-      <p class="hint">Units are the main course, in order. Extras are optional: “Study this section” starts one any time and adds it to your reviews. Tap a card for details and audio.</p>
+      <p class="hint">Units are the main course, in order. Extras are optional: “Study this section” starts one any time and adds it to your reviews. Tap a card for details and audio, then tap any underlined Korean to see how it works.</p>
       <div class="sort" role="group" aria-label="Sort modules">
         <button data-sort="use" aria-pressed="true" type="button">Most useful</button>
         <button data-sort="difficulty" aria-pressed="false" type="button">Easiest</button>
