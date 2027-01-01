@@ -172,7 +172,8 @@
   var clips = {};     // file name -> object URL
   var lastTap = 0;
 
-  function clipName(card, slow) { return card.id + (slow ? '-slow' : '') + '.mp3'; }
+  // '-slow2' clips come from make-slow.py. They replaced the faster '-slow' ones in version 18.
+  function clipName(card, slow) { return card.id + (slow ? '-slow2' : '') + '.mp3'; }
 
   function loadClip(name) {
     if (clips[name]) return Promise.resolve(clips[name]);
@@ -211,7 +212,13 @@
           .then(function () { done++; }, function () { failed++; })
           .then(function () { report(); return next(); });
       }
-      return Promise.all([next(), next(), next(), next(), next(), next()]);
+      return Promise.all([next(), next(), next(), next(), next(), next()]).then(function () {
+        // The faster slow clips used before version 18 only take up space now.
+        return cache.keys().then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return /-slow\.mp3$/.test(new URL(k.url).pathname); })
+            .map(function (k) { return cache.delete(k); }));
+        });
+      });
     }).catch(function () { setText('#audio-state', 'This browser could not save audio for offline use.'); })
       .then(function () { saving = false; });
   }
@@ -231,8 +238,9 @@
     audioNote('');
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-    function start(url) {
+    function start(url, rate) {
       if (tap !== lastTap) return undefined; // a newer tap replaced this one
+      player.defaultPlaybackRate = rate || 1; // setting src resets the speed to this
       player.src = url;
       return player.play();
     }
@@ -240,13 +248,19 @@
       if (tap !== lastTap || (err && err.name === 'AbortError')) return;
       if (err && err.name === 'NotAllowedError') {
         audioNote('Your browser blocked the sound. Tap the button again.');
-      } else if (!speakWithDevice(card.speak, slow ? 0.6 : 0.9)) {
+      } else if (!speakWithDevice(card.speak, slow ? 0.4 : 0.9)) {
         audioNote('Could not play this recording. Check your connection, then tap again.');
       }
     }
 
     if (clips[name]) Promise.resolve(start(clips[name])).catch(failed);
-    else loadClip(name).then(start).catch(failed);
+    else {
+      loadClip(name).then(function (url) { return start(url); }, function (err) {
+        if (!slow) throw err;
+        // Offline before the slow clip was saved: slow the normal one down instead.
+        return loadClip(clipName(card, false)).then(function (url) { return start(url, 0.55); });
+      }).catch(failed);
+    }
   }
 
   // Fallback only. Returns false when the device has no Korean voice.
